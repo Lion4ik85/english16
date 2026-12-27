@@ -1,3 +1,4 @@
+import { MORE, SETS, GENERATED } from './drills-more.js'
 // Вправи до правил. Рядок: речення з пропуском ___ | переклад або підказка | правильно / хибно / хибно.
 // Без пропуску варіанти — цілі речення. Перший варіант завжди правильний, на екрані вони перемішані.
 const TEXT = `
@@ -464,11 +465,41 @@ Is it ___ now?|Зараз іде дощ?|raining/rain/rains
 It ___ yesterday.|Учора йшов сніг.|snowed/snowy/snows
 Take an umbrella, it's ___ now.|Візьми парасолю, зараз іде дощ.|raining/rains/rain
 `
-export const DRILLS = {}
-for (const block of TEXT.split('\n# ').slice(1)) {
+const byTitle = {}
+for (const block of `\n${(TEXT + MORE).trim()}`.split('\n# ').slice(1)) {
   const [title, ...lines] = block.trim().split('\n')
-  DRILLS[title] = lines.map(l => {
-    const [gap, uk, opts] = l.split('|'), options = opts.split('/')
-    return { gap, uk, options, right: options[0], full: gap ? gap.replace('___', options[0]) : options[0] }
+  ;(byTitle[title] ??= []).push(...lines.flatMap(expand))
+}
+function parse(s) { return s.split(';').map(x => x.split('=')) }
+// Посеред речення «Мій брат», «He» пишемо з малої, імена лишаються.
+function low(s) { return s.replace(/^(Він|Вона|Вони|Мій|Моя|Мої|Наш|Наші|Діти|Її|Його|Водій|He|She|They|My|Our|The|Her|His)(?= |$)/, w => w.toLowerCase()) }
+function up(s) { return s.replace(/^\p{Ll}/u, c => c.toUpperCase()) }
+// Рядок-шаблон → кілька завдань: у кожному всі підстановки з тим самим номером.
+function expand(line) {
+  const own = line.match(/<[^<>|]+=[^<>|]*>|\{[A-Za-z]\}/g) ?? []
+  const lists = Object.fromEntries(own.map(t => [t, t[0] === '{' ? parse(SETS[t[1]]) : parse(t.slice(1, -1))]))
+  const size = own.length ? Math.max(...Object.values(lists).map(l => l.length)) : 1
+  // у реченні список записано «англійська=українська», у перекладі навпаки
+  const main = own.find(t => t[0] === '<'), inUk = main && line.split('|')[1].includes(main) && !line.split('|')[0].includes(main)
+  return Array.from({ length: size }, (_, i) => {
+    const [gap, uk, opts] = line.split('|').map((part, n) => {
+      const col = n === 1 ? 1 : 0
+      let s = part
+      for (const t in lists) {
+        const p = lists[t][i % lists[t].length]
+        s = t[0] === '{' ? s.replaceAll(t, (_, at) => at && !/[.?!\/] ?$/.test(s.slice(0, at)) ? low(p[col]) : p[col]) : s.replaceAll(t, n === 1 && inUk ? p[0] : p[col])
+      }
+      if (main) { const p = lists[main][i % lists[main].length]; s = s.replaceAll('<>', inUk ? p[n === 1 ? 0 : 1] : p[col]) }
+      return s
+    })
+    return { gap, uk: up(uk), options: opts.split('/') }
   })
+}
+for (const [title, list] of Object.entries(GENERATED)) byTitle[title].push(...list)
+
+export const DRILLS = {}
+for (const [title, list] of Object.entries(byTitle)) {
+  const seen = new Set()
+  DRILLS[title] = list.map((d, i) => ({ ...d, uk: up(d.uk), right: d.options[0], full: d.gap ? d.gap.replace('___', d.options[0]) : d.options[0] }))
+    .filter(d => { const k = d.gap ? d.full : d.full + d.uk; return !seen.has(k) && seen.add(k) })
 }

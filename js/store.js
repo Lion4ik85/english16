@@ -14,6 +14,7 @@ const fresh = () => ({
   verbs: {}, // 'come': '1101…'
   sent: {}, // '3/5': '01…'
   rules: {}, // '2/0': { b: коробка, d: дата повтору }
+  seen: {}, // '2/0': [номери вже пройдених речень]
   accept: {}, // '3/5': [власні варіанти перекладу]
   lessons: {}, // 3: { r: {}, v: {}, p: {}, s: null }
   days: {}, // '2026-12-27': { a: відповідей, ok, n: нових слів, part, sec, done }
@@ -87,7 +88,12 @@ export function acceptSentence(lesson, i, text, again) {
   save()
 }
 
-export function recordDrill(ok) { answered(ok); save() }
+export function recordDrill(key, n, ok) {
+  answered(ok)
+  const seen = state.seen[key] ??= []
+  if (!seen.includes(n)) seen.push(n)
+  save()
+}
 // Правило повертається за тим самим розкладом, що й слова.
 export function gradeRule(key, ok) {
   const [lesson, i] = key.split('/').map(Number), today = ymd(), c = state.rules[key] ??= { b: 0, d: today }

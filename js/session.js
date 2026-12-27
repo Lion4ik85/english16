@@ -304,7 +304,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
       if (d.gap) $('.ask', cardEl).innerHTML = gap(`<span class="filled">${esc(d.right)}</span>`)
       sh.table(forRule(title))
       autoSay(d.full)
-      recordDrill(ok)
+      recordDrill(k.rule, k.n, ok)
       ruleOk.set(k.rule, (ruleOk.get(k.rule) ?? true) && ok)
       const go = () => { count(ok, opts[i]); next() }
       if (ok) { wait = setTimeout(go, 1100); return }

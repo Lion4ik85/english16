@@ -2,7 +2,7 @@
 const CACHE = 'english16-v1'
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'data/english16-data.json',
-  'js/english16-trainer.js', 'js/app.js', 'js/core.js', 'js/store.js', 'js/tasks.js', 'js/mini.js', 'js/pics.js', 'js/drills.js', 'js/session.js', 'js/views.js',
+  'js/english16-trainer.js', 'js/app.js', 'js/core.js', 'js/store.js', 'js/tasks.js', 'js/mini.js', 'js/pics.js', 'js/drills.js', 'js/drills-more.js', 'js/session.js', 'js/views.js',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'
 ]
 

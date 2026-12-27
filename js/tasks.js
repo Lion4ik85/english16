@@ -273,7 +273,19 @@ export const currentLesson = () => LESSONS.find(l => progress(l.id).pct < 100)?.
 // Вправи до правил
 export const ruleTitle = key => { const [l, i] = key.split('/'); return LESSONS[l - 1].rules[i].title }
 export const drillOf = k => DRILLS[ruleTitle(k.rule)][k.n]
-export const drills = (key, n = 9) => shuffle(DRILLS[ruleTitle(key)].map((_, i) => ({ kind: 'drill', rule: key, n: i }))).slice(0, n)
+// Спершу речення, яких ще не було. Коли закінчаться, коло починається знову, крім щойно пройдених.
+export function drills(key, n = 6) {
+  const all = DRILLS[ruleTitle(key)].map((_, i) => i)
+  let seen = state.seen[key] ?? []
+  if (all.length - seen.length < n) seen = state.seen[key] = seen.slice(-n)
+  const fresh = shuffle(all.filter(i => !seen.includes(i))), out = []
+  // сусідні номери — той самий шаблон, тому беремо з різних місць
+  for (const far of [5, 2, 0]) for (const i of fresh) {
+    if (out.length < n && !out.includes(i) && out.every(j => Math.abs(i - j) >= far)) out.push(i)
+  }
+  return out.map(i => ({ kind: 'drill', rule: key, n: i }))
+}
+
 export const dueRules = () => Object.keys(state.rules).filter(k => state.rules[k].d <= ymd()).sort((a, b) => state.rules[a].d < state.rules[b].d ? -1 : 1).slice(0, 5)
 
 const COST = { rule: 3.5, group: 5, sentence: 0.5 }
