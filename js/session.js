@@ -1,8 +1,8 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
 import { $, $$, ipaHtml, picHtml, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { mini, forRule } from './mini.js'
-import { state, save, secs, median, GOAL_MS, introduce, gradeCard, lessonState } from './store.js'
-import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, groupTasks, groupChoices, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
+import { state, save, recordDrill, gradeRule, secs, median, GOAL_MS, introduce, gradeCard, lessonState } from './store.js'
+import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, drillOf, ruleTitle, nineForms, groupTasks, groupChoices, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
 
 const isEnter = e => e.key === 'Enter' && !e.isComposing && !e.repeat
 // Місце для повтору: через 3–5 завдань і після попередніх повторів, щоб їх не відсунути далі.
@@ -206,6 +206,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
   const sh = shell({ exit, skip })
   const pend = [...queue], stats = { first: 0, ok: 0, all: 0, right: 0, done: 0, wrong: [], times: [] }
   let cur, el = spent, over = false, redo = null
+  const ruleOk = new Map()
 
   sh.body.innerHTML = '<div class="prompt"></div>'
   const box = answerBox({ onShow: (k, a) => sh.show(k, a), onResult, onFlip, onNext: next, quick: speed })
@@ -244,7 +245,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     cur = pend.shift()
     if (!cur) return finish()
     draw()
-    const isCard = ['card', 'new', 'pairs'].includes(cur.kind)
+    const isCard = ['card', 'new', 'pairs', 'drill'].includes(cur.kind)
     box.el.hidden = isCard
     cardEl.hidden = !isCard
     prompt.innerHTML = isCard ? '' : promptHtml(cur)
@@ -255,6 +256,8 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     if (over) return
     over = true
     leave()
+    // правило зараховане, коли пройдено всю вправу; з помилкою воно повернеться завтра
+    for (const [key, ok] of ruleOk) gradeRule(key, ok)
     onDone(stats)
   }
 
@@ -277,6 +280,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
   const full = w => `<p class="answer">${picHtml(w)} <b>${esc(w.en)}</b> ${speaker(w.en)} ${ipaHtml(w)} <span>${esc(w.uk)}</span></p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}`
   function showCard() {
     if (cur.kind === 'pairs') return showPairs()
+    if (cur.kind === 'drill') return showDrill()
     const w = WORD[cur.key], where = cur.kind === 'new' ? '<p class="ask-top">Нове слово</p>' : ''
     if (cur.kind === 'new') {
       const k = cur
@@ -285,6 +289,31 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
       return button('Далі', () => { introduce(w.key); if (!k.solo) pend.splice(slot(pend), 0, { ...card(w.key), back: true }); next() })
     }
     ({ cards: showFlip, quiz: showQuiz, build: showBuild })[wordMode(w)](w, where)
+  }
+  // Завдання до правила. До відповіді таблиця чиста, після неї показує місце правила.
+  function showDrill() {
+    const k = cur, d = drillOf(k), title = ruleTitle(k.rule), opts = shuffle(d.options), long = opts.some(o => o.length > 15)
+    const gap = fill => esc(d.gap).replace('___', fill)
+    cardEl.innerHTML = `<p class="ask-top">${d.gap ? esc(d.uk) : 'Виберіть правильне речення'}</p><p class="ask">${d.gap ? gap('<span class="gap"></span>') : esc(d.uk)}</p>
+      <div class="quiz ${long ? 'long' : 'three'}">${opts.map((o, i) => `<button type="button"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="btns"></div>`
+    const bs = $$('.quiz button', cardEl)
+    const choose = i => {
+      const ok = opts[i] === d.right
+      onCardKey = () => {}
+      bs.forEach((b, n) => { b.disabled = true; if (opts[n] === d.right) b.classList.add('ok'); else if (n === i) b.classList.add('no') })
+      if (d.gap) $('.ask', cardEl).innerHTML = gap(`<span class="filled">${esc(d.right)}</span>`)
+      sh.table(forRule(title))
+      autoSay(d.full)
+      recordDrill(ok)
+      ruleOk.set(k.rule, (ruleOk.get(k.rule) ?? true) && ok)
+      const go = () => { count(ok, opts[i]); next() }
+      if (ok) { wait = setTimeout(go, 1100); return }
+      const r = LESSONS.flatMap(l => l.rules).find(r => r.title === title)
+      $('.fb', cardEl).innerHTML = `<p class="rule-why"><b>${esc(title)}.</b> ${esc(r.text)}</p>`
+      button('Далі', go)
+    }
+    bs.forEach((b, i) => { b.onclick = () => choose(i) })
+    onCardKey = e => { if (/^[1-3]$/.test(e.key) && bs[e.key - 1]) choose(e.key - 1) }
   }
   function showFlip(w, where) {
     const side = cur.again ? 'uk' : cardSide(w.key)
@@ -388,7 +417,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     if (e.key === 'Escape') return exit()
     if (e.target.closest?.('#run-exit, #run-skip')) return
     if (cardEl.hidden) return box.key(e)
-    if (/^[sі]$/i.test(e.key) && $('.say', cardEl) && !$('.letters:not([hidden])', cardEl)) return say(WORD[cur.key].en)
+    if (/^[sі]$/i.test(e.key) && cur.key && $('.say', cardEl) && !$('.letters:not([hidden])', cardEl)) return say(WORD[cur.key].en)
     if (e.target.closest?.('.say, [data-g=no]') && isEnter(e)) return
     onCardKey(e)
   })
@@ -481,13 +510,11 @@ export function rules({ lesson, idx, exit, skip, onDone }) {
   const show = () => {
     sh.bar(i / idx.length, `${i + 1} з ${idx.length}`)
     sh.table(forRule(LESSONS[lesson - 1].rules[idx[i]].title))
-    sh.body.innerHTML = `<article class="rule"><p class="ask-top">Урок ${lesson}, правило</p>${ruleHtml(LESSONS[lesson - 1].rules[idx[i]])}<div class="btns"><button type="button" class="main">Зрозуміло</button></div></article>`
+    sh.body.innerHTML = `<article class="rule"><p class="ask-top">Урок ${lesson}, правило</p>${ruleHtml(LESSONS[lesson - 1].rules[idx[i]])}<div class="btns"><button type="button" class="main">До вправи</button></div></article>`
     $('.main', sh.body).onclick = go
     scrollTo(0, 0)
   }
   const go = () => {
-    lessonState(lesson).r[idx[i]] = 1
-    save()
     if (++i < idx.length) show()
     else { leave(); onDone() }
   }
@@ -498,7 +525,7 @@ export function rules({ lesson, idx, exit, skip, onDone }) {
   show()
 }
 
-const taskName = k => k.kind === 'form' || k.kind === 'sentence' ? answersOf(k)[0] : `${WORD[k.key].en}: ${WORD[k.key].uk}`
+const taskName = k => k.kind === 'drill' ? drillOf(k).full : k.kind === 'form' || k.kind === 'sentence' ? answersOf(k)[0] : `${WORD[k.key].en}: ${WORD[k.key].uk}`
 // Підсумок заняття. Перша кнопка головна, на ній стоїть фокус.
 export function result({ title, text = '', stats, buttons }) {
   leave()

@@ -13,6 +13,7 @@ const fresh = () => ({
   times: {}, // 'past?': [мс правильних відповідей]
   verbs: {}, // 'come': '1101…'
   sent: {}, // '3/5': '01…'
+  rules: {}, // '2/0': { b: коробка, d: дата повтору }
   accept: {}, // '3/5': [власні варіанти перекладу]
   lessons: {}, // 3: { r: {}, v: {}, p: {}, s: null }
   days: {}, // '2026-12-27': { a: відповідей, ok, n: нових слів, part, sec, done }
@@ -86,6 +87,15 @@ export function acceptSentence(lesson, i, text, again) {
   save()
 }
 
+export function recordDrill(ok) { answered(ok); save() }
+// Правило повертається за тим самим розкладом, що й слова.
+export function gradeRule(key, ok) {
+  const [lesson, i] = key.split('/').map(Number), today = ymd(), c = state.rules[key] ??= { b: 0, d: today }
+  if (!ok) { c.b = 1; c.d = addDays(today, 1) }
+  else if (c.d <= today) { c.b = Math.min(5, c.b + 1); c.d = addDays(today, INTERVALS[c.b - 1]) }
+  lessonState(lesson).r[i] = 1
+  save()
+}
 export const newLeft = () => Math.max(0, state.settings.newPerDay - day().n)
 export function introduce(key) {
   if (state.srs[key]) return

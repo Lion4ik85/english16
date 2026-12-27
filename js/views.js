@@ -9,6 +9,7 @@ import {
   isDue, wordPlan, mixWords, cardQueue, WORD_MODES, progress, currentLesson, stepOf, todayStep, summaryQueue
 } from './tasks.js'
 import { mini, forRule } from './mini.js'
+import { drills, dueRules } from './tasks.js'
 import { run, sheet, rules, result, ruleHtml } from './session.js'
 
 const app = $('#app')
@@ -77,7 +78,7 @@ export function today() {
   const sample = verbs[Math.floor(date.getTime() / 864e5) % verbs.length], byExample = state.settings.schema === 'example'
   const parts = [
     ['Схема', d.part === 0 && d.sec ? `лишилося ${Math.ceil((300 - d.sec) / 60)} хв` : '5 хвилин дев\'яти форм'],
-    ['Слова', [words.due.length && num(words.due.length, ...WORD_F) + ' повторити', words.fresh.length && num(words.fresh.length, 'нове', 'нові', 'нових')].filter(Boolean).join(', ') || 'на сьогодні все'],
+    ['Слова й правила', [dueRules().length && num(dueRules().length, ...RULE_F) + ' повторити', words.due.length && num(words.due.length, ...WORD_F) + ' повторити', words.fresh.length && num(words.fresh.length, 'нове', 'нові', 'нових')].filter(Boolean).join(', ') || 'на сьогодні все'],
     [`Урок ${st.lesson}. ${LESSONS[st.lesson - 1].title}`, stepText(st) || 'усі уроки пройдено']
   ]
   const started = !d.done && (d.part > 0 || d.sec > 0)
@@ -111,7 +112,7 @@ export function todayGo() {
       })
     }
     if (d.part === 1) {
-      const w = wordPlan(todayStep().lesson), queue = cardQueue(w.due, w.fresh)
+      const w = wordPlan(todayStep().lesson), queue = [...shuffle(dueRules().flatMap(k => drills(k, 3))), ...cardQueue(w.due, w.fresh)]
       if (!queue.length) return nextPart()
       return run({ queue, exit, skip: { text: 'До уроку', go: nextPart }, onDone(stats) { d.part = 2; save(); between('Слова зроблено', stats, 'Далі: урок') } })
     }
@@ -135,7 +136,11 @@ function runSteps(steps, exit, done) {
   const [s, ...rest] = steps
   if (!s) return done()
   const onDone = () => runSteps(rest, exit, done)
-  if (s.kind === 'rules') rules({ ...s, exit, onDone })
+  if (s.kind === 'rules') {
+    // правило, одразу вправа на нього, потім наступне
+    const [i, ...more] = s.idx
+    rules({ lesson: s.lesson, idx: [i], exit, onDone: () => run({ queue: drills(`${s.lesson}/${i}`), exit, onDone: () => runSteps([...more.length ? [{ ...s, idx: more }] : [], ...rest], exit, done) }) })
+  }
   else if (s.kind === 'group') sheet({ group: s.group, exit, onDone })
   else if (s.kind === 'practice') run({ queue: s.idx.map(i => sentence(s.lesson, i)), exit, onDone })
   else run({
@@ -171,8 +176,8 @@ export function lesson(id) {
     <div class="chips">${secs.map(([k, t]) => `<button type="button" data-to="${k}">${t} <small>${of(p[k])}</small></button>`).join('')}</div>
 
     <div class="fix" id="l-table">${mini({})}</div>
-    <section id="s-rules"><div class="sec"><h2>Правила</h2><button type="button" class="link" id="tr" aria-pressed="false">Сховати переклад</button></div>
-      <div class="rules">${l.rules.map((r, i) => `<article>${ruleHtml(r)}<label class="check"><input type="checkbox" id="rule-${i}" data-r="${i}"${s.r[i] ? ' checked' : ''}> Зрозуміло</label></article>`).join('')}</div></section>
+    <section id="s-rules"><div class="sec"><h2>Правила</h2><div class="row"><button type="button" class="link" id="tr" aria-pressed="false">Сховати переклад</button><button type="button" data-go="rules">Усі впереміш</button></div></div>
+      <div class="rules">${l.rules.map((r, i) => `<article>${ruleHtml(r)}<div class="btns"><button type="button" class="${state.rules[`${id}/${i}`] ? '' : 'main'}" data-go="rule/${i}">${state.rules[`${id}/${i}`] ? 'Вправа ще раз' : 'Вправа'}</button>${s.r[i] ? '<span class="passed">✓ пройдено</span>' : ''}</div></article>`).join('')}</div></section>
     ${l.topics.length ? `<section id="s-words"><div class="sec"><h2>Слова</h2><button type="button" class="${p.words[0] < p.words[1] ? 'main' : ''}" data-go="words">${p.words[0] < p.words[1] ? `Вчити всі (${p.words[1] - p.words[0]})` : 'Повторити всі'}</button></div>
       <p>Усі слова уроку впереміш. Можна вийти будь-коли, пройдене збережеться.</p>
       <ul class="words">${l.topics.flatMap(t => t.words).map(wordRow).join('')}</ul>
@@ -211,15 +216,6 @@ export function lesson(id) {
       b.textContent = hide ? 'Показати переклад' : 'Сховати переклад'
     }
   }
-  $('.rules').onchange = e => {
-    const i = e.target.dataset.r
-    e.target.checked ? s.r[i] = 1 : delete s.r[i]
-    save()
-    const q = progress(id)
-    $('.lead .bar i').style.width = q.pct + '%'
-    $('.lead .pct').textContent = q.pct + '%'
-    $('[data-to=rules] small').textContent = of(q.rules)
-  }
 }
 
 export function lessonGo(id, what, arg) {
@@ -227,6 +223,8 @@ export function lessonGo(id, what, arg) {
   if (!l) return go('lessons')
   const end = (title, again) => stats => result({ title, stats, buttons: [{ text: 'До уроку', go: exit }, ...again ? [{ text: 'Ще раз', go: again }] : []] })
   if (what === 'next') return runSteps(stepOf(id), exit, () => result({ title: 'Крок зроблено', text: `Урок пройдено на ${progress(id).pct}%.`, buttons: [{ text: 'До уроку', go: exit }] }))
+  if (what === 'rule' && l.rules[arg]) return run({ queue: drills(`${id}/${arg}`), exit, onDone: end(l.rules[arg].title, () => lessonGo(id, 'rule', arg)) })
+  if (what === 'rules') return run({ queue: shuffle(l.rules.flatMap((_, i) => drills(`${id}/${i}`, 3))), exit, onDone: end('Правила уроку', () => lessonGo(id, 'rules')) })
   if (what === 'words') return studyWords(l.topics.flatMap(t => t.words), exit, true)
   if (what === 'group' && verbGroups(l.verbs)[arg]) return groupSheet(verbGroups(l.verbs), Number(arg), exit)
   if (what === 'verb' && VERB[arg]) return verbSheet(VERB[arg], exit, l.verbs)

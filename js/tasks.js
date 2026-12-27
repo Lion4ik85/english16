@@ -1,6 +1,7 @@
 // Завдання: з чого складаються, що вважаємо правильним, чому помилка.
 // build, buildUk, ukPresent, check, normalize, PRONOUNS, TENSES, TYPES, UK, cap — з english16-trainer.js.
 import { verbKey, picHtml, LESSONS, VERBS, VERB, WORDS, WORD, BE_OBJECT, esc, pick, rnd, shuffle, weighted } from './core.js'
+import { DRILLS } from './drills.js'
 import { state, median, GOAL_MS, ymd, errorRate, newLeft, lessonState, recordForm, recordSentence, acceptSentence } from './store.js'
 
 export const TENSE_UK = { future: 'майбутнє', present: 'теперішнє', past: 'минуле' }
@@ -269,7 +270,13 @@ export function progress(id) {
 export const currentLesson = () => LESSONS.find(l => progress(l.id).pct < 100)?.id ?? LESSONS.length
 
 // Порція уроку приблизно на 10 хвилин. Слова йдуть окремою частиною заняття.
-const COST = { rule: 1, group: 5, sentence: 0.5 }
+// Вправи до правил
+export const ruleTitle = key => { const [l, i] = key.split('/'); return LESSONS[l - 1].rules[i].title }
+export const drillOf = k => DRILLS[ruleTitle(k.rule)][k.n]
+export const drills = (key, n = 9) => shuffle(DRILLS[ruleTitle(key)].map((_, i) => ({ kind: 'drill', rule: key, n: i }))).slice(0, n)
+export const dueRules = () => Object.keys(state.rules).filter(k => state.rules[k].d <= ymd()).sort((a, b) => state.rules[a].d < state.rules[b].d ? -1 : 1).slice(0, 5)
+
+const COST = { rule: 3.5, group: 5, sentence: 0.5 }
 export function stepOf(id, budget = 10) {
   const l = LESSONS[id - 1], s = lessonState(id), pr = progress(id), out = []
   const add = (list, cost, make) => {
@@ -295,6 +302,6 @@ export function summaryQueue(id) {
   const l = LESSONS[id - 1], words = shuffle(l.topics.flatMap(t => t.words).filter(w => state.srs[w.key])).slice(0, 4)
   const forms = makeForms(words.length ? 6 : 8, { pool: l.verbs })
   const sents = shuffle(l.practice.map((_, i) => i)).slice(0, 4).map(i => sentence(id, i))
-  return shuffle([...forms, ...sents, ...words.map(w => card(w.key))])
+  return shuffle([...forms, ...sents, ...shuffle(l.rules.map((_, i) => `${id}/${i}`)).slice(0, 4).flatMap(k => drills(k, 1)), ...words.map(w => card(w.key))])
 }
 export const gap = () => 3 + rnd(3) // через скільки завдань повертається помилка

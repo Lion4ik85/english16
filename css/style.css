@@ -354,6 +354,13 @@ body:has(.hero) main { padding-bottom: 0 }
 .rows .en { display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: var(--t) }
 .rows .done .uk::before { content: "✓ "; color: var(--ok); font-weight: 700 }
 .rows .done.no .uk::before { content: "✕ "; color: var(--no) }
+.quiz.three { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.quiz.long { grid-template-columns: minmax(0, 1fr) }
+.quiz.long button { min-height: 52px }
+.gap { display: inline-block; min-width: 2.2em; border-bottom: 3px solid var(--acc-t) }
+.filled { color: var(--acc-t) }
+.card .rule-why { text-align: left; max-width: 66ch; margin-inline: auto }
+.passed { align-self: center; color: var(--ok); font-weight: 700 }
 .peek summary { cursor: pointer; color: var(--dim); padding: 4px 0 }
 .peek li { display: flex; align-items: center; gap: 8px }
 .group { margin-top: 22px }
