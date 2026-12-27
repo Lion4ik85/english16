@@ -57,7 +57,15 @@ const pronouns = cur => `<div class="seg" role="group" aria-label="Займен�
 const verbSelect = cur => LESSONS.map(l => `<optgroup label="Урок ${l.id}">${l.verbs.map(v => opt(v.en, `${v.en}: ${v.uk}`, cur)).join('')}</optgroup>`).join('')
 const lessonOptions = (cur, prefix = '') => LESSONS.map(l => opt(prefix + l.id, `Урок ${l.id}. ${l.title}`, cur)).join('')
 const dots = c => `<span class="dots" role="img" aria-label="${c ? `коробка ${c.b} з 5` : 'ще не вчили'}">${[1, 2, 3, 4, 5].map(i => `<i class="${c && c.b >= i ? 'on' : ''}"></i>`).join('')}</span>`
-const wordRow = w => `<li>${speaker(w.en)}<span><b>${esc(w.en)}</b> ${ipaHtml(w)}</span><span class="tr">${picHtml(w)} ${esc(w.uk)}</span>${dots(state.srs[w.key])}</li>`
+// Стан слова словами: ✓ пройдено, а поруч — коли воно повернеться.
+function wordState(w) {
+  const c = state.srs[w.key]
+  if (!c) return '<small class="st">нове</small>'
+  const days = Math.round((toDate(c.d) - toDate(ymd())) / 864e5)
+  if (days <= 0) return '<small class="st now">повторити</small>'
+  return `<small class="st ok">✓ ${days === 1 ? 'завтра' : 'за ' + num(days, ...DAY_F)}</small>`
+}
+const wordRow = w => `<li>${speaker(w.en)}<span><b>${esc(w.en)}</b> ${ipaHtml(w)}</span><span class="tr">${picHtml(w)} ${esc(w.uk)}</span><span class="mark">${dots(state.srs[w.key])}${wordState(w)}</span></li>`
 
 // ---------- Сьогодні ----------
 
@@ -270,7 +278,7 @@ function studyWords(words, exit, every = false) {
   if (!queue.length) return result({ title: 'Продовжимо завтра', text: limit, buttons: [{ text: 'Назад', go: exit }] })
   run({
     queue, exit,
-    onDone(stats) { result({ title: 'Слова зроблено', text: all.length > fresh.length ? limit : '', stats, buttons: [{ text: 'Готово', go: exit }] }) }
+    onDone(stats) { result({ title: 'Слова зроблено', text: all.length > fresh.length ? limit : fresh.length ? `Нових слів зараховано: ${fresh.length}. Повторення завтра.` : due.length ? '' : 'Ці слова вже були зараховані, тож риски не змінилися. Нова риска додається в день повторення.', stats, buttons: [{ text: 'Готово', go: exit }] }) }
   })
 }
 
@@ -395,10 +403,11 @@ export function words() {
     <div class="filters"><input type="search" id="w-q" placeholder="Пошук англійською чи українською" aria-label="Пошук слова" value="${esc(wf.q)}">
       <select id="w-lesson" aria-label="Урок">${opt('', 'Усі уроки', wf.lesson)}${LESSONS.filter(l => l.topics.length).map(l => opt(l.id, `Урок ${l.id}. ${l.title}`, wf.lesson)).join('')}</select>
       <select id="w-status" aria-label="Стан">${Object.entries(STATUS).map(([k, t]) => opt(k, t, wf.status)).join('')}</select></div>
+    <p class="legend"><b>✓ завтра</b> – слово пройдене, повторення завтра. Риски показують міцність: нова додається за правильну відповідь у день повторення.</p>
     <div class="sec"><p id="w-n"></p><button type="button" id="w-set">Вчити показані</button></div><ul class="words" id="w-list"></ul></div>`
   const draw = () => {
     const f = found()
-    $('#w-n').textContent = f.length ? `Показано ${num(f.length, ...WORD_F)}` : 'Нічого не знайшлося. Спробуйте інше слово або зніміть фільтр.'
+    $('#w-n').textContent = f.length ? `Показано ${num(f.length, ...WORD_F)}, пройдено ${f.filter(w => state.srs[w.key]).length}.` : 'Нічого не знайшлося. Спробуйте інше слово або зніміть фільтр.'
     $('#w-set').hidden = !f.length
     $('#w-list').innerHTML = f.map(wordRow).join('')
   }
