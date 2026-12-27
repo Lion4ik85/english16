@@ -1,7 +1,7 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
-import { $, $$, esc, onKey, onLeave, leave, say, speaker, WORD, pastSound, LESSONS } from './core.js'
+import { $, $$, esc, shuffle, onKey, onLeave, leave, say, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { state, save, introduce, gradeCard, lessonState } from './store.js'
-import { answersOf, isRight, record, accept, reason, options, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide } from './tasks.js'
+import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, SIGN, TYPE_UK, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide } from './tasks.js'
 
 const isEnter = e => e.key === 'Enter' && !e.isComposing && !e.repeat
 // Місце для повтору: через 3–5 завдань і після попередніх повторів, щоб їх не відсунути далі.
@@ -33,53 +33,88 @@ export function shell({ exit, skip }) {
   }
 }
 
-// Поле відповіді. Один і той самий input живе все заняття, щоб телефон не ховав клавіатуру.
+// Відповідь. Зазвичай її вибирають: форму — у таблиці «? + −», речення — складають зі слів.
+// Хто хоче писати, перемикається на поле. Воно одне на все заняття, щоб телефон не ховав клавіатуру.
+const FLASH = 350 // мс, поки видно зелену клітинку
 function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false }) {
   const el = document.createElement('div')
   el.className = 'ans'
   el.innerHTML = `<form autocomplete="off"><input id="answer" type="text" lang="en" aria-label="Відповідь англійською" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
       <button class="main">Перевірити</button></form>
-    <div class="opts"></div><div class="fb" aria-live="polite"></div>
+    <div class="pick"></div><div class="fb" aria-live="polite"></div>
     <div class="tools"><button type="button" class="link" data-a="dunno">Не знаю</button><button type="button" class="link" data-a="mode"></button></div>`
-  const input = $('input', el), go = $('form button', el), opts = $('.opts', el), fb = $('.fb', el), tools = $('.tools', el)
-  let task, phase = 'ask', given = ''
+  const input = $('input', el), go = $('form button', el), pick = $('.pick', el), fb = $('.fb', el), tools = $('.tools', el)
+  let task, phase = 'ask', given = '', timer, built = [], bank = []
+  onLeave(() => clearTimeout(timer))
 
-  const byChoice = () => state.settings.input === 'choice' && task.kind === 'form'
+  const picking = () => state.settings.answer === 'pick'
+  const isForm = () => task.kind === 'form'
   function draw() {
-    const c = byChoice()
-    $('form', el).hidden = c
-    opts.hidden = !c
-    $('[data-a=mode]', el).textContent = c ? 'Вводити з клавіатури' : 'Вибір із чотирьох'
-    $('[data-a=mode]', el).hidden = task.kind !== 'form'
-    if (c) opts.innerHTML = options(task).map((o, i) => `<button type="button" data-o="${esc(o)}"><kbd>${i + 1}</kbd>${esc(o)}</button>`).join('')
-    else input.focus({ preventScroll: true })
+    const p = picking()
+    $('form', el).hidden = p
+    pick.hidden = !p
+    $('[data-a=mode]', el).textContent = p ? 'Вводити з клавіатури' : 'Вибирати'
+    if (!p) input.focus({ preventScroll: true })
+    else if (isForm()) drawTable()
+    else { built = []; bank = shuffle(wordsOf(task)); drawWords() }
   }
+  function drawTable() {
+    const { lead, rows } = choices(task)
+    pick.className = 'pick table'
+    pick.innerHTML = COLS.map(y => `<div class="lead"><b role="img" aria-label="${TYPE_UK[y]}">${SIGN[y]}</b><span>${esc(lead[y])}</span></div>`).join('')
+      + rows.map((r, i) => COLS.map(y => `<button type="button" class="${r.t}" data-y="${y}" data-o="${esc(r.cells[y][1])}" aria-label="${esc(r.cells[y][1])}"><kbd>${i + 1}</kbd><span>${esc(r.cells[y][0])}</span></button>`).join('')).join('')
+  }
+  function drawWords() {
+    pick.className = 'pick words-pick'
+    pick.innerHTML = `<p class="line">${built.map((b, n) => `<button type="button" data-back="${n}">${esc(bank[b])}</button>`).join('') || '<span>Натискайте слова по черзі</span>'}</p>
+      <div class="bank">${bank.map((w, n) => `<button type="button" data-w="${n}"${built.includes(n) ? ' class="used" disabled' : ''}>${n < 9 ? `<kbd>${n + 1}</kbd>` : ''}${esc(w)}</button>`).join('')}</div>`
+  }
+  function addWord(n) {
+    if (n >= bank.length || built.includes(n)) return
+    built.push(n)
+    drawWords()
+    if (built.length === bank.length) check(built.map(b => bank[b]).join(' '))
+  }
+  // Зелена правильна клітинка, червона вибрана помилково.
+  function mark(best) {
+    for (const b of $$('button', pick)) {
+      b.disabled = true
+      if (!b.dataset.o) continue
+      const right = same(b.dataset.o, best)
+      if (right && (b.classList.contains(task.t) || b.dataset.o === given)) b.classList.add('ok')
+      else if (b.dataset.o === given) b.classList.add('no')
+    }
+  }
+  const spoken = best => `<b>${esc(best)}</b>${speaker(isForm() ? soundOf(task) : best, best)}`
   function check(text) {
     given = text.trim()
     const ok = given !== '' && isRight(task, given)
-    if (instantOk && ok || quick) { onResult(ok, given); return onNext(ok) }
+    const right = answersOf(task), best = right.find(a => same(a, given)) ?? right[0]
+    if (quick || ok && (instantOk || picking())) {
+      phase = 'wait'
+      const note = ok ? `<p class="said ok">✓ ${spoken(best)}</p>` : `<p class="said no">✕ Правильно: ${spoken(best)}</p>`
+      const move = () => { onNext(ok); if (!instantOk) fb.innerHTML = note }
+      onResult(ok, given)
+      if (quick || instantOk) return move()
+      mark(best)
+      timer = setTimeout(move, FLASH)
+      return
+    }
     phase = 'done'
     tools.hidden = true
     go.textContent = 'Далі'
-    const right = answersOf(task)
-    const best = right.find(a => same(a, given)) ?? right[0]
-    const t = task.kind === 'form' ? task.t : ''
     fb.className = 'fb ' + (ok ? 'ok' : 'no')
     fb.innerHTML = `<p class="verdict">${ok ? 'Правильно' : given ? 'Не так' : 'Запам\'ятайте'}</p>
-      <p class="right ${t}"><span>${esc(best)}</span>${speaker(task.kind === 'form' ? soundOf(task) : best, best)}</p>
+      <p class="right ${isForm() ? task.t : ''}"><span>${esc(best)}</span>${speaker(isForm() ? soundOf(task) : best, best)}</p>
       ${!ok && right.length > 1 ? `<p>Або: ${right.filter(a => a !== best).map(esc).join(' / ')}</p>` : ''}
-      ${!ok && task.kind === 'form' ? `<p>${esc(reason(task))}</p>` : ''}
+      ${!ok && isForm() ? `<p>${esc(reason(task))}</p>` : ''}
       ${!ok && given ? `<p class="yours">Ваша відповідь: <s>${esc(given)}</s></p>` : ''}
-      ${!ok && given && task.kind === 'sentence' ? '<button type="button" id="mine">Мій варіант теж правильний</button>' : ''}`
-    if (byChoice()) {
-      for (const b of $$('button', opts)) {
-        b.disabled = true
-        if (same(b.dataset.o, best)) b.classList.add('ok')
-        else if (b.dataset.o === given) b.classList.add('no')
-      }
+      ${!ok && given && !isForm() ? '<button type="button" id="mine">Мій варіант теж правильний</button>' : ''}`
+    if (picking()) {
+      mark(best)
       fb.insertAdjacentHTML('beforeend', '<button type="button" class="main" id="next">Далі</button>')
-      $('#next', fb).onclick = next
-      $('#next', fb).focus()
+      $('#next', fb).onclick = () => next()
+      $('#next', fb).focus({ preventScroll: true })
     }
     const mine = $('#mine', fb)
     if (mine) mine.onclick = () => { onFlip(given); next(true) }
@@ -97,11 +132,32 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
   }
   // Після перевірки текст не змінюється, але клавіатура лишається відкритою.
   input.addEventListener('beforeinput', e => { if (phase === 'done' && e.inputType !== 'insertLineBreak') e.preventDefault() })
-  opts.onclick = e => { const b = e.target.closest('[data-o]'); if (b && phase === 'ask') check(b.dataset.o) }
+  pick.onclick = e => {
+    const b = e.target.closest('button')
+    if (!b || phase !== 'ask') return
+    if (b.dataset.o) check(b.dataset.o)
+    else if (b.dataset.w) addWord(Number(b.dataset.w))
+    else if (b.dataset.back) { built.splice(Number(b.dataset.back), 1); drawWords() }
+  }
   tools.onclick = e => {
     const a = e.target.dataset.a
+    if (phase !== 'ask') return
     if (a === 'dunno') check('')
-    if (a === 'mode') { state.settings.input = state.settings.input === 'choice' ? 'type' : 'choice'; save(); draw() }
+    if (a === 'mode') { state.settings.answer = picking() ? 'type' : 'pick'; save(); draw() }
+  }
+  // Клавіатура: цифра — рядок у стовпці потрібного знака або слово, стрілки — рух таблицею, Enter — вибір.
+  function pickKey(e) {
+    if (/^[1-9]$/.test(e.key)) {
+      if (!isForm()) return addWord(Number(e.key) - 1)
+      const b = $$(`[data-y="${task.y}"]`, pick)[e.key - 1]
+      return b && check(b.dataset.o)
+    }
+    if (!isForm()) { if (e.key === 'Backspace' && built.length) { built.pop(); drawWords() } return }
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[e.key]
+    if (!step) return
+    e.preventDefault()
+    const all = $$('button', pick), at = all.indexOf(document.activeElement)
+    all[at < 0 ? 0 : Math.max(0, Math.min(all.length - 1, at + step))].focus()
   }
   return {
     el,
@@ -111,17 +167,20 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
       input.placeholder = askFor(k)
       go.textContent = 'Перевірити'
       tools.hidden = false
-      if (!quick) { fb.className = 'fb'; fb.innerHTML = '' }
+      fb.className = 'fb'
+      fb.innerHTML = ''
       draw()
     },
-    note(html) { fb.className = 'fb'; fb.innerHTML = html },
     key(e) {
-      if (phase === 'ask' && byChoice() && /^[1-4]$/.test(e.key)) { const b = $$('button', opts)[e.key - 1]; if (b) { e.preventDefault(); check(b.dataset.o) } }
-      else if (isEnter(e) && !onButton(e) && e.target !== input) { e.preventDefault(); phase === 'done' ? next() : input.focus() }
+      if (isEnter(e)) {
+        if (onButton(e) || e.target === input) return
+        e.preventDefault()
+        if (phase === 'done') next()
+        else if (!picking()) input.focus()
+      } else if (phase === 'ask' && picking()) pickKey(e)
     }
   }
 }
-
 const cardHtml = (w, side) => side === 'en'
   ? `<p class="big">${esc(w.en)} ${speaker(w.en)}</p><p class="ipa">/${esc(w.ipa)}/</p>`
   : `<p class="big">${esc(w.uk)}</p>`
@@ -148,7 +207,6 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
   function onResult(ok, given) {
     record(cur, ok)
     count(ok, given)
-    if (speed) box.note(ok ? '<p class="verdict ok">Правильно</p>' : `<p>Правильно було: <b>${esc(answersOf(cur)[0])}</b></p>`)
     draw()
   }
   function onFlip(given) {
@@ -269,6 +327,7 @@ export function sheet({ verb, exit, skip, onDone }) {
     },
     onNext() {
       const k = tasks[i], en = answersOf(k)[0]
+      k.li.style.order = 1000 - i // останні відповіді одразу під завданням
       k.li.className = `done ${k.t} ${k.ok ? 'ok' : 'no'}`
       k.li.insertAdjacentHTML('beforeend', `<p class="en"><span>${esc(en)}</span>${speaker(soundOf(k), en)}</p>`)
       next()
@@ -286,9 +345,10 @@ export function sheet({ verb, exit, skip, onDone }) {
     }
     const { li } = tasks[i]
     li.classList.add('on')
+    li.style.order = 0
     li.append(box.el)
     box.ask(tasks[i])
-    li.scrollIntoView({ block: i ? 'center' : 'nearest' })
+    scrollTo(0, 0)
   }
   onKey(e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return

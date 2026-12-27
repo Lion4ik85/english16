@@ -6,6 +6,7 @@ import { state, ymd, errorRate, newLeft, lessonState, recordForm, recordSentence
 export const TENSE_UK = { future: 'майбутнє', present: 'теперішнє', past: 'минуле' }
 export const TYPE_UK = { '+': 'ствердження', '-': 'заперечення', '?': 'питання' }
 export const SIGN = { '+': '+', '-': '−', '?': '?' }
+export const COLS = ['?', '+', '-'] // порядок стовпців, як у підручнику
 
 // ---------- дев'ять форм ----------
 
@@ -52,30 +53,33 @@ export function reason({ verb, p, t, y }) {
   return `${who}: ${aux}, а ${v} лишається в початковій формі.`
 }
 
-// Одна правильна й три схожі відповіді: інший час і типові помилки.
-export function options(k) {
-  const { verb, p, t, y } = k, right = enOf(k), o = objOf(k), v = verb.en, wrong = []
-  const say = (a, b) => cap(y === '?' ? `${a} ${p} ${b}?` : `${p} ${a}${y === '-' ? ' not' : ''} ${b}.`)
-  if (v === 'be') {
-    const all = t === 'past' ? ['was', 'were', 'did be'] : t === 'present' ? ['am', 'is', 'are', 'do be'] : ['will be', 'will is', 'is be']
-    for (const a of all) {
-      const [x, z = ''] = a.split(' ')
-      wrong.push(say(x, `${z} ${o}`.trim()))
+// Таблиця вибору: стовпець — вид речення, рядок — час. Займенник уже вписаний, лишається обрати клітинку.
+// cells[вид] = [що на кнопці, яке речення вийде]
+export function choices({ verb, p, x }) {
+  const v = verb.en, P = cap(p)
+  if (v === 'be' || v === 'can') {
+    const o = x ? x[0] : BE_OBJECT
+    const forms = v === 'can'
+      ? [['future', 'will be able to', 'will not be able to'], ['present', 'can', 'can\'t'], ['past', 'could', 'couldn\'t']]
+      : [['future', 'will be', 'will not be'], ['present', 'am', 'am not'], ['present', 'is', 'isn\'t'], ['present', 'are', 'aren\'t'], ['past', 'was', 'wasn\'t'], ['past', 'were', 'weren\'t']]
+    return {
+      lead: { '?': `… ${p} ${o}?`, '+': `${P} … ${o}.`, '-': `${P} … ${o}.` },
+      rows: forms.map(([t, yes, no]) => {
+        const [aux, ...rest] = yes.split(' ')
+        return { t, cells: {
+          '?': [cap(aux) + (rest.length ? ' … ' + rest.join(' ') : ''), `${[cap(aux), p, ...rest, o].join(' ')}?`],
+          '+': [yes, `${P} ${yes} ${o}.`],
+          '-': [no, `${P} ${no} ${o}.`]
+        } }
+      })
     }
-  } else if (v === 'can') {
-    wrong.push(say(t === 'past' ? 'can' : 'could', o), say('will can', o), say(t === 'present' ? 'does can' : 'did can', o))
-  } else if (y === '+') {
-    wrong.push(cap(`${p} ${t === 'present' && isThird(p) ? v : addS(v)}.`), cap(`${p} will ${t === 'future' ? addS(v) : v}.`))
-    wrong.push(cap(`${p} ${verb.regular ? 'did ' + verb.past : v.replace(/e$/, '') + 'ed'}.`))
-  } else {
-    wrong.push(say(isThird(p) ? 'do' : 'does', v), say('did', verb.past), say(t === 'present' && isThird(p) ? 'does' : 'will', addS(v)))
   }
-  for (const t2 of shuffle(TENSES)) if (t2 !== t) wrong.push(enOf({ ...k, t: t2 }))
-  const out = [right]
-  for (const w of shuffle(wrong)) if (out.length < 4 && !out.some(x => normalize(x) === normalize(w))) out.push(w)
-  return shuffle(out)
+  const forms = [['future', 'will', `will ${v}`, 'will not'], ['present', 'do', v, 'don\'t'], ['present', 'does', addS(v), 'doesn\'t'], ['past', 'did', verb.past, 'didn\'t']]
+  return {
+    lead: { '?': `… ${p} ${v}?`, '+': `${P} …`, '-': `${P} … ${v}.` },
+    rows: forms.map(([t, aux, yes, no]) => ({ t, cells: { '?': [cap(aux), `${cap(aux)} ${p} ${v}?`], '+': [yes, `${P} ${yes}.`], '-': [no, `${P} ${no} ${v}.`] } }))
+  }
 }
-
 // ---------- перевірка ----------
 
 const SAME = [['learnt', 'learned'], ['dreamt', 'dreamed'], ['spoilt', 'spoiled'], ['traveled', 'travelled'], ['apologise', 'apologize'], ['apologises', 'apologizes'], ['apologised', 'apologized'], ['everyone', 'everybody'], ['no one', 'nobody']]
@@ -92,6 +96,9 @@ export const hasCyrillic = s => /[а-яіїєґ]/i.test(s)
 
 export const sentence = (lesson, i) => ({ kind: 'sentence', lesson, i })
 const sentData = k => LESSONS[k.lesson - 1].practice[k.i]
+// Слова зразка для складання речення: без розділових знаків і без великої літери на початку.
+export const wordsOf = k => sentData(k).en[0].replace(/[–—]/g, ' ').replace(/[.,?!…]/g, '').split(/\s+/).filter(Boolean)
+  .map((w, i) => i || /^I('|$)/.test(w) ? w : w[0].toLowerCase() + w.slice(1))
 export const answersOf = k => k.kind === 'form' ? [enOf(k)] : sentData(k).en
 export const isRight = (k, text) => [...answersOf(k), ...(k.kind === 'sentence' ? state.accept[`${k.lesson}/${k.i}`] ?? [] : [])].some(a => same(text, a))
 export const record = (k, ok) => k.kind === 'form' ? recordForm(k.verb.en, k.t, k.y, ok, k.again) : recordSentence(k.lesson, k.i, ok, k.again)

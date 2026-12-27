@@ -6,7 +6,7 @@ const DAY_GOAL = 10 // стільки відповідей зараховуют�
 
 const fresh = () => ({
   v: 1,
-  settings: { newPerDay: 20, rate: 1, dir: 'mix', theme: 'auto', input: 'type', schema: 'formula' },
+  settings: { newPerDay: 20, rate: 1, dir: 'mix', theme: 'auto', answer: 'pick', schema: 'formula' },
   trainer: { mode: 'scheme', verbs: 'l1', tenses: ['future', 'present', 'past'], types: ['+', '-', '?'], count: 20, verb: '', pronoun: 'she' },
   srs: {}, // 'урок/тема/слово': { b: коробка, d: дата повтору, e: помилок, n: відповідей }
   forms: {}, // 'past?': '1101…'
@@ -15,7 +15,7 @@ const fresh = () => ({
   accept: {}, // '3/5': [власні варіанти перекладу]
   lessons: {}, // 3: { r: {}, v: {}, p: {}, s: null }
   days: {}, // '2026-12-27': { a: відповідей, ok, n: нових слів, part, sec, done }
-  best: { type: 0, choice: 0 }
+  best: { pick: 0, type: 0 }
 })
 
 const isObj = x => x && typeof x === 'object' && !Array.isArray(x)

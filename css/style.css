@@ -222,10 +222,26 @@ body:has(.hero) main { padding-bottom: 0 }
 .ans form { display: flex; gap: 10px }
 .ans form .main { min-width: 140px }
 .ans input { flex: 1; font-size: 20px; min-height: 52px }
-.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px }
-.opts button { justify-content: flex-start; text-align: left; min-height: 56px; font-size: 18px; font-weight: 500 }
-.opts .ok { border: 2px solid var(--ok); color: var(--ok); font-weight: 700 }
-.opts .no { border: 2px solid var(--no); color: var(--no) }
+.pick button { display: flex; gap: 8px; font-size: 18px; line-height: 1.2 }
+.pick.table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px }
+.pick .lead { display: grid; grid-template-rows: auto 1fr; align-items: stretch; gap: 0; margin: 0; text-align: center }
+.pick .lead b { background: var(--head); color: #fff; font-size: 26px; line-height: 1; padding: 6px 0; border-radius: 8px 8px 0 0 }
+.pick .lead span { padding: 8px 4px; font-weight: 600; background: var(--soft); display: grid; place-items: center; line-height: 1.2 }
+.pick.table button { min-height: 54px; padding: 6px 8px; border: 3px solid transparent; border-radius: 6px; justify-content: center; text-align: center }
+.pick.table .future { background: var(--future-b) }
+.pick.table .present { background: var(--present-b) }
+.pick.table .past { background: var(--past-b) }
+.pick.table button:hover:enabled { border-color: var(--t) }
+.pick.table .ok { background: var(--ok); color: var(--bg); border-color: var(--ok) }
+.pick.table .no { border-color: var(--no); color: var(--no); text-decoration: line-through }
+.pick kbd { font-size: 12px; padding: 0 4px }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 60px; padding: 7px 0; border-bottom: 2px solid var(--ink); margin-bottom: 14px; max-width: none }
+.line span { color: var(--dim) }
+.bank { display: flex; flex-wrap: wrap; gap: 8px }
+.bank .used { visibility: hidden }
+.said { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px }
+.said.ok { color: var(--ok) }
+.said.no { color: var(--no) }
 .tools { display: flex; justify-content: space-between; margin: 6px -8px 0 }
 .fb { margin-top: 16px }
 .fb p { margin-bottom: 6px }
@@ -244,19 +260,21 @@ body:has(.hero) main { padding-bottom: 0 }
 .card p { max-width: none }
 .card .two { display: grid; grid-template-columns: 1fr 1fr; max-width: 460px; margin-inline: auto }
 .card .two button { min-height: 56px; padding-inline: 8px }
-@media (pointer: coarse) { .card kbd, .opts kbd { display: none } }
+@media (pointer: coarse) { .card kbd, .pick kbd { display: none } }
 #run-b:has(.verb-h) { padding-top: 16px }
 .verb-h .big { margin-left: 0 }
 .verb-h summary { cursor: pointer; color: var(--dim); padding: 8px 0 }
 .verb-h details p { font-size: 20px; font-weight: 700; margin: 0 }
-.rows { margin-top: 12px; border-top: 1px solid var(--line) }
+.rows { display: flex; flex-direction: column; margin-top: 12px; border-top: 1px solid var(--line) }
 .rows li { padding: 12px 0; border-bottom: 1px solid var(--line) }
 .rows p { margin: 0 }
 .rows .uk { color: var(--dim); display: flex; align-items: center; gap: 10px }
 .rows .sign { width: 28px; height: 28px; font-size: 20px; border-radius: 6px }
 .rows .on .sign { width: 48px; height: 48px; font-size: 34px; border-radius: 8px }
 .rows .done .sign { display: none }
-.rows .on { padding: 18px 0 }
+.rows li { order: 2000 }
+.rows .on { padding: 14px 0 }
+.run:has(.pick:not([hidden])) .verb-h details { display: none }
 .rows .on .uk { font-size: 24px; font-weight: 700; color: var(--ink); margin-bottom: 12px }
 .rows .again:not(.on, .done) .uk::after { content: " (ще раз)" }
 .rows .done { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 4px 16px; padding: 2px 0 }
@@ -341,6 +359,11 @@ body:has(.hero) main { padding-bottom: 0 }
   .tabs [aria-pressed=true] { background: var(--ink); color: var(--bg); box-shadow: none }
   .lead .main { margin-left: 0 }
   .boxes li { grid-template-columns: 160px minmax(0, 1fr) 36px }
+  .pick.table button { font-size: 16px; padding: 4px 2px; min-height: 48px }
+  #run-b, #run-b:has(.verb-h) { padding-top: 12px }
+  .pick kbd { display: none }
+  .pick .lead span { font-size: 14px }
+  .ask-form { margin-bottom: 14px }
   .ans form { flex-wrap: wrap }
   .ans input { flex-basis: 100% }
   .ans form .main { flex: 1 }

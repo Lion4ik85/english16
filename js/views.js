@@ -5,7 +5,7 @@ import {
   INTERVALS, exportText, parseImport, replaceState
 } from './store.js'
 import {
-  TENSE_UK, TYPE_UK, SIGN, form, enOf, ukOf, soundOf, sentence, makeForms, verbPool, weakVerbs, weakForms, weakWords,
+  TENSE_UK, TYPE_UK, SIGN, COLS, form, enOf, ukOf, soundOf, sentence, makeForms, verbPool, weakVerbs, weakForms, weakWords,
   isDue, wordPlan, cardQueue, progress, currentLesson, stepOf, todayStep, summaryQueue
 } from './tasks.js'
 import { run, sheet, rules, result, ruleHtml } from './session.js'
@@ -20,7 +20,6 @@ const bar = pct => `<span class="bar"><i style="width:${pct}%"></i></span>`
 const pctOk = bits => Math.round((1 - errorRate(bits)) * 100)
 
 // Розташування як у підручнику: рядок — час, стовпець — питання, ствердження, заперечення.
-const COLS = ['?', '+', '-']
 
 // Дев'ять готових речень для одного займенника.
 function grid(verb, p, { uk = true, acc = false } = {}) {
@@ -260,11 +259,11 @@ export function trainer() {
   const redraw = () => { save(); trainer() }
   const pool = `<label for="t-verbs">Дієслова</label><select id="t-verbs">${opt('all', 'Усі', c.verbs)}${opt('irregular', 'Лише неправильні', c.verbs)}${weakVerbs(1).length ? opt('weak', 'Слабкі місця', c.verbs) : ''}${lessonOptions(c.verbs, 'l')}</select>`
   const chips = (name, list, label) => list.map(x => `<button type="button" class="chip ${name === 'tenses' ? x : ''}" data-${name}="${x}" aria-pressed="${c[name].includes(x)}">${label(x)}</button>`).join('')
-  const input = `<span class="lab">Відповідь</span><div class="seg">${[['type', 'Вводити'], ['choice', 'Вибір із чотирьох']].map(([k, t]) => `<button type="button" data-input="${k}" aria-pressed="${state.settings.input === k}">${t}</button>`).join('')}</div>`
+  const input = `<span class="lab">Відповідь</span><div class="seg">${[['pick', 'Вибирати'], ['type', 'Вводити']].map(([k, t]) => `<button type="button" data-answer="${k}" aria-pressed="${state.settings.answer === k}">${t}</button>`).join('')}</div>`
   const cells = `<span class="lab">Часи</span><div class="row">${chips('tenses', TENSES, x => cap1(TENSE_UK[x]))}</div>
     <span class="lab">Речення</span><div class="row">${chips('types', COLS, x => `${SIGN[x]} ${TYPE_UK[x]}`)}</div>`
   const start = '<div class="btns"><button type="button" class="main" id="t-go">Почати</button></div>'
-  const best = state.best[state.settings.input]
+  const best = state.best[state.settings.answer]
   const body = {
     scheme: () => `<div class="set">${pool}${cells}<label for="t-count">Завдань</label><select id="t-count">${[10, 20, 40, 60].map(n => opt(n, n, c.count)).join('')}</select>${input}</div>${start}`,
     speed: () => `<p class="record">Рекорд: <b>${Number(best) || 0}</b> ${plural(Number(best) || 0, 'правильна відповідь', 'правильні відповіді', 'правильних відповідей')} за хвилину</p><div class="set">${pool}${cells}${input}</div>${start}`,
@@ -280,7 +279,7 @@ export function trainer() {
     const b = e.target.closest('button'), x = b?.dataset
     if (!b) return
     if (x.mode) { c.mode = x.mode; redraw() }
-    if (x.input) { state.settings.input = x.input; redraw() }
+    if (x.answer) { state.settings.answer = x.answer; redraw() }
     if (x.p) { c.pronoun = x.p; redraw() }
     for (const name of ['tenses', 'types']) if (x[name]) {
       const on = c[name].includes(x[name])
@@ -311,7 +310,7 @@ export function trainerGo(what, arg) {
     onDone: stats => result({ title: 'Схему зроблено', stats, buttons: [{ text: 'Ще раз', go: () => trainerGo(what) }, { text: 'Готово', go: exit }] })
   })
   if (what === 'speed') {
-    const mode = state.settings.input
+    const mode = state.settings.answer
     return run({
       make: n => makeForms(n, conf), seconds: 60, speed: true, exit,
       onDone(stats) {
