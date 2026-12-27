@@ -2,7 +2,7 @@
 import { $, $$, ipaHtml, picHtml, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { mini, forRule } from './mini.js'
 import { state, save, secs, median, GOAL_MS, introduce, gradeCard, lessonState } from './store.js'
-import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
+import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, groupTasks, groupChoices, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
 
 const isEnter = e => e.key === 'Enter' && !e.isComposing && !e.repeat
 // Місце для повтору: через 3–5 завдань і після попередніх повторів, щоб їх не відсунути далі.
@@ -30,7 +30,8 @@ export function shell({ exit, skip }) {
     // У завданні: чиста схема. Після відповіді: це дієслово в ній і підсвічена клітинка.
     show(k, answered) {
       if (k.kind !== 'form') return this.table({})
-      const own = ['be', 'can'].includes(k.verb.en)
+      // у групі дієслово треба згадати самому, тому його таблицю наперед не показуємо
+      const own = !k.group && ['be', 'can'].includes(k.verb.en)
       this.table(answered ? { verb: k.verb, x: k.x, marks: [{ t: [k.t], y: [k.y], p: [k.p] }] } : { verb: own ? k.verb : null })
     },
     bar(share, text) {
@@ -69,9 +70,10 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
   }
   // Колонки без підписів, у кожній порядок щоразу інший. Кольори часів з'являються лише після відповіді.
   function drawTable() {
-    const rows = choices(task), cols = COLS.map(y => shuffle(rows).map(r => ({ t: r.t, y, text: r.cells[y] })))
+    const rows = task.group ? null : choices(task)
+    const cols = COLS.map(y => task.group ? groupChoices(task, y).map(o => ({ ...o, y })) : shuffle(rows).map(r => ({ t: r.t, y, text: r.cells[y] })))
     pick.className = 'pick table'
-    pick.innerHTML = rows.map((_, i) => cols.map(c => c[i]).map(c => `<button type="button" class="${c.t}" data-y="${c.y}" data-o="${esc(c.text)}"><kbd>${i + 1}</kbd><span>${esc(task.verb.en === 'be' ? c.text.replace(' at home', '') : c.text)}</span></button>`).join('')).join('')
+    pick.innerHTML = cols[0].map((_, i) => cols.map(c => c[i]).map(c => `<button type="button" class="${c.t}" data-y="${c.y}" data-o="${esc(c.text)}"><kbd>${i + 1}</kbd><span>${esc(task.verb.en === 'be' && !task.group ? c.text.replace(' at home', '') : c.text)}</span></button>`).join('')).join('')
   }  function drawWords() {
     pick.className = 'pick words-pick'
     pick.innerHTML = `<p class="line">${built.map((b, n) => `<button type="button" data-back="${n}">${esc(bank[b])}</button>`).join('') || '<span>Натискайте слова по черзі</span>'}</p>
@@ -119,7 +121,7 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
       <p class="right ${isForm() ? task.t : ''}"><span>${esc(best)}</span>${speaker(isForm() ? soundOf(task) : best, best)}</p>
       ${isForm() ? `<p class="tr">${esc(ukOf(task))}</p>` : ''}
       ${!ok && right.length > 1 ? `<p>Або: ${right.filter(a => a !== best).map(esc).join(' / ')}</p>` : ''}
-      ${!ok && isForm() ? `<p>${esc(reason(task))}</p>` : ''}
+      ${!ok && isForm() ? `${task.group ? `<p><b>${esc(task.verb.en)}</b> – ${esc(task.verb.uk)}</p>` : ''}<p>${esc(reason(task))}</p>` : ''}
       ${!ok && given && !(picking() && isForm()) ? `<p class="yours">Ваша відповідь: <s>${esc(given)}</s></p>` : ''}
       ${!ok && given && !isForm() ? '<button type="button" id="mine">Мій варіант теж правильний</button>' : ''}`
     if (picking()) {
@@ -406,11 +408,12 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
 }
 
 // Одне дієслово, дев'ять українських речень.
-export function sheet({ verb, exit, skip, onDone }) {
+// Або group: чотири дієслова впереміш, і яке з них потрібне, видно лише з українського речення.
+export function sheet({ verb, group, exit, skip, onDone }) {
   const sh = shell({ exit, skip })
-  const tasks = nineForms(verb), stats = { first: 0, ok: 0, all: 0, wrong: [], times: [] }
+  const tasks = group ? groupTasks(group) : nineForms(verb), stats = { first: 0, ok: 0, all: 0, wrong: [], times: [] }
   let i = -1
-  sh.body.innerHTML = `<div class="verb-h"><p class="big">${esc(verb.en)} ${speaker(verb.en)}</p><p><span class="ipa">/${esc(verb.ipa)}/</span> ${esc(verb.uk)}</p>
+  sh.body.innerHTML = group ? `<details class="peek"><summary>Підглянути дієслова</summary><ul>${group.map(v => `<li>${speaker(v.en)}<b>${esc(v.en)}</b> <span class="tr">${esc(v.uk)}</span></li>`).join('')}</ul></details><ol class="rows"></ol>` : `<div class="verb-h"><p class="big">${esc(verb.en)} ${speaker(verb.en)}</p><p><span class="ipa">/${esc(verb.ipa)}/</span> ${esc(verb.uk)}</p>
     <details><summary>Підглянути форми</summary><p>${[verb.en, verb.past, verb.participle].filter(Boolean).map(esc).join(' – ')} ${speaker(pastSound(verb), verb.past)}</p></details></div>
     <ol class="rows"></ol>`
   const list = $('.rows', sh.body)
@@ -448,7 +451,7 @@ export function sheet({ verb, exit, skip, onDone }) {
     sh.bar(i / tasks.length, `${Math.min(i + 1, tasks.length)} з ${tasks.length}`)
     if (i >= tasks.length) {
       box.el.remove()
-      lessonState(verb.lesson).v[verb.en] = 1
+      for (const v of group ?? [verb]) lessonState(v.lesson).v[v.en] = 1
       save()
       leave()
       return onDone(stats)

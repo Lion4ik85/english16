@@ -5,7 +5,7 @@ import {
   INTERVALS, exportText, parseImport, replaceState
 } from './store.js'
 import {
-  TENSE_UK, TYPE_UK, SIGN, COLS, form, enOf, ukOf, soundOf, sentence, makeForms, verbPool, weakVerbs, weakForms, weakWords,
+  TENSE_UK, TYPE_UK, SIGN, COLS, form, enOf, ukOf, soundOf, sentence, makeForms, verbGroups, groupName, verbPool, weakVerbs, weakForms, weakWords,
   isDue, wordPlan, cardQueue, WORD_MODES, progress, currentLesson, stepOf, todayStep, summaryQueue
 } from './tasks.js'
 import { mini, forRule } from './mini.js'
@@ -64,7 +64,7 @@ function stepText({ step }) {
   const n = k => step.filter(s => s.kind === k)
   const out = []
   if (n('rules').length) out.push(num(n('rules')[0].idx.length, ...RULE_F))
-  if (n('verb').length) out.push(n('verb').map(s => s.verb.en).join(', '))
+  if (n('group').length) out.push(n('group').map(s => groupName(s.group)).join(', '))
   if (n('practice').length) out.push(num(n('practice')[0].idx.length, ...SENT_F) + ' на переклад')
   if (n('summary').length) out.push('підсумкова перевірка')
   return out.join('; ')
@@ -136,7 +136,7 @@ function runSteps(steps, exit, done) {
   if (!s) return done()
   const onDone = () => runSteps(rest, exit, done)
   if (s.kind === 'rules') rules({ ...s, exit, onDone })
-  else if (s.kind === 'verb') sheet({ verb: s.verb, exit, onDone })
+  else if (s.kind === 'group') sheet({ group: s.group, exit, onDone })
   else if (s.kind === 'practice') run({ queue: s.idx.map(i => sentence(s.lesson, i)), exit, onDone })
   else run({
     queue: summaryQueue(s.lesson), exit,
@@ -177,8 +177,9 @@ export function lesson(id) {
       const fresh = t.words.filter(w => !state.srs[w.key]).length
       return `<div class="sec"><h3>${esc(t.title)}</h3><button type="button" data-go="words/${i}">${fresh ? `Вчити (${fresh})` : 'Повторити'}</button></div><ul class="words">${t.words.map(wordRow).join('')}</ul>`
     }).join('')}</section>` : ''}
-    <section id="s-verbs"><h2>Дієслова</h2><p>Для кожного дієслова дев'ять українських речень, по одному на форму.</p>
-      <ul class="verbs">${l.verbs.map(v => `<li class="${s.v[v.en] ? 'done' : ''}">${speaker(v.en)}<span><b><a href="#/verbs/${v.en}">${esc(v.en)}</a></b> <span class="ipa">/${esc(v.ipa)}/</span><span class="tr">${esc(v.uk)}</span></span><button type="button" data-go="verb/${v.en}">${s.v[v.en] ? 'Ще раз' : 'Тренувати'}</button></li>`).join('')}</ul></section>
+    <section id="s-verbs"><h2>Дієслова</h2><p>По чотири разом. За українським реченням згадайте, яке дієслово потрібне й у якій формі.</p>
+      ${verbGroups(l.verbs).map((g, i) => `<div class="sec group"><h3>${esc(groupName(g))}</h3><button type="button" class="${g.every(v => s.v[v.en]) ? '' : 'main'}" data-go="group/${i}">${g.every(v => s.v[v.en]) ? 'Ще раз' : 'Тренувати'}</button></div>
+      <ul class="verbs">${g.map(v => `<li class="${s.v[v.en] ? 'done' : ''}">${speaker(v.en)}<span><b><a href="#/verbs/${v.en}">${esc(v.en)}</a></b> <span class="ipa">/${esc(v.ipa)}/</span><span class="tr">${esc(v.uk)}</span></span></li>`).join('')}</ul>`).join('')}</section>
     <section id="s-practice"><h2>Переклад речень</h2><p>Перекладено ${of(p.practice)}. ${p.practice[0] === p.practice[1] ? 'Можна пройти всі ще раз.' : 'Скорочення приймаються, а якщо ваш варіант теж правильний, його можна зарахувати.'}</p>
       <button type="button" data-go="practice">${p.practice[0] === p.practice[1] ? 'Пройти ще раз' : 'Перекладати'}</button></section>
     <section id="s-summary"><h2>Підсумок</h2><p>${s.s ? `Останній результат: ${s.s.ok} з ${s.s.total} з першого разу, ${toDate(s.s.d).toLocaleDateString('uk')}.` : 'Форми, слова й речення уроку впереміш.'}</p>
@@ -227,6 +228,7 @@ export function lessonGo(id, what, arg) {
   const end = (title, again) => stats => result({ title, stats, buttons: [{ text: 'До уроку', go: exit }, ...again ? [{ text: 'Ще раз', go: again }] : []] })
   if (what === 'next') return runSteps(stepOf(id), exit, () => result({ title: 'Крок зроблено', text: `Урок пройдено на ${progress(id).pct}%.`, buttons: [{ text: 'До уроку', go: exit }] }))
   if (what === 'words' && l.topics[arg]) return studyWords(l.topics[arg].words, exit)
+  if (what === 'group' && verbGroups(l.verbs)[arg]) return groupSheet(verbGroups(l.verbs), Number(arg), exit)
   if (what === 'verb' && VERB[arg]) return verbSheet(VERB[arg], exit, l.verbs)
   if (what === 'practice') {
     const all = l.practice.map((_, i) => i), left = all.filter(i => !lessonState(id).p[i])
@@ -237,6 +239,16 @@ export function lessonGo(id, what, arg) {
     result({ title: `Урок ${id}: ${r.ok} з ${r.total}`, text: r.ok >= r.total * 0.8 ? 'Схема й слова тримаються. Можна йти далі.' : 'Помилки повернуться в повтореннях. За день-два спробуйте ще раз.', buttons: [{ text: 'До уроку', go: exit }, { text: 'Ще раз', go: () => lessonGo(id, 'summary') }] })
   })
   exit()
+}
+
+function groupSheet(groups, i, exit) {
+  sheet({
+    group: groups[i], exit,
+    onDone(stats) {
+      const next = i + 1 < groups.length
+      result({ title: groupName(groups[i]), stats, buttons: [...next ? [{ text: 'Наступні дієслова', go: () => groupSheet(groups, i + 1, exit) }] : [], { text: 'Ще раз', go: () => groupSheet(groups, i, exit) }, { text: 'Готово', go: exit }] })
+    }
+  })
 }
 
 function verbSheet(verb, exit, list) {
@@ -265,10 +277,10 @@ function studyWords(words, exit) {
 
 // ---------- Тренажер ----------
 
-const MODES = [['scheme', 'Схема'], ['translate', 'Переклад дієслова'], ['table', 'Таблиця'], ['speed', 'На швидкість']]
+const MODES = [['scheme', 'Схема'], ['translate', 'Чотири дієслова'], ['table', 'Таблиця'], ['speed', 'На швидкість']]
 const HINT = {
   scheme: 'Знак каже, що написати: ? питання, + ствердження, − заперечення. Колір знака означає час.',
-  translate: 'Одне дієслово й дев\'ять українських речень, по одному на кожну форму.',
+  translate: 'Українські речення з чотирма дієсловами впереміш. Згадайте дієслово й виберіть форму.',
   table: 'Усі дев\'ять форм разом. Натисніть на форму, щоб її почути.',
   speed: 'Щоб відповідати не задумуючись. 60 секунд. Правильна відповідь одразу дає наступне завдання.'
 }
@@ -287,7 +299,7 @@ export function trainer() {
   const body = {
     scheme: () => `<div class="set">${pool}${cells}<label for="t-count">Завдань</label><select id="t-count">${[10, 20, 40, 60].map(n => opt(n, n, c.count)).join('')}</select>${input}</div>${start}`,
     speed: () => `<p class="record">Рекорд: <b>${Number(best) || 0}</b> ${plural(Number(best) || 0, 'правильна відповідь', 'правильні відповіді', 'правильних відповідей')} за хвилину</p><div class="set">${pool}${cells}${input}</div>${start}`,
-    translate: () => `<div class="set"><label for="t-verb">Дієслово</label><div class="row"><select id="t-verb">${verbSelect(c.verb)}</select><button type="button" id="t-rnd">Випадкове</button></div>${input}</div>${start}`,
+    translate: () => `<div class="set"><label for="t-group">Дієслова</label><select id="t-group">${opt('random', 'Випадкові чотири', c.group)}${LESSONS.map(l => `<optgroup label="Урок ${l.id}">${verbGroups(l.verbs).map((g, i) => opt(`${l.id}-${i}`, groupName(g), c.group)).join('')}</optgroup>`).join('')}</select>${input}</div>${start}`,
     table: () => `<div class="set"><label for="t-verb">Дієслово</label><div class="row"><select id="t-verb">${verbSelect(c.verb)}</select><button type="button" id="t-rnd">Випадкове</button></div><span class="lab">Займенник</span>${pronouns(c.pronoun)}</div>`
   }[c.mode]()
   app.innerHTML = `<div class="wrap trainer"><h1>Тренажер схеми</h1>
@@ -309,10 +321,11 @@ export function trainer() {
       redraw()
     }
     if (b.id === 't-rnd') { c.verb = pick(VERBS).en; redraw() }
-    if (b.id === 't-go') go(c.mode === 'translate' ? `trainer/verb/${c.verb}` : `trainer/${c.mode}`)
+    if (b.id === 't-go') go(c.mode === 'translate' ? `trainer/group/${c.group}` : `trainer/${c.mode}`)
   }
   wrap.onchange = e => {
     if (e.target.id === 't-verbs') c.verbs = e.target.value
+    if (e.target.id === 't-group') c.group = e.target.value
     if (e.target.id === 't-verb') c.verb = e.target.value
     if (e.target.id === 't-count') c.count = Number(e.target.value)
     redraw()
@@ -324,6 +337,10 @@ export function trainerGo(what, arg) {
   let pool = verbPool(c.verbs)
   if (!pool.length) pool = VERBS
   const conf = { pool, tenses: c.tenses, types: c.types }
+  if (what === 'group') {
+    const [l, i] = String(arg).split('-').map(Number), own = LESSONS[l - 1] && verbGroups(LESSONS[l - 1].verbs)
+    return own?.[i] ? groupSheet(own, i, exit) : groupSheet(verbGroups(shuffle(VERBS)).slice(0, 1), 0, exit)
+  }
   if (what === 'verb' && VERB[arg]) return verbSheet(VERB[arg], exit, LESSONS[VERB[arg].lesson - 1].verbs)
   if (what === 'scheme') return run({
     queue: makeForms(c.count, conf), exit,

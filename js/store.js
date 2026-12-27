@@ -7,7 +7,7 @@ const DAY_GOAL = 10 // стільки відповідей зараховуют�
 const fresh = () => ({
   v: 1,
   settings: { newPerDay: 20, rate: 1, dir: 'mix', theme: 'auto', answer: 'pick', words: 'quiz', sound: true, schema: 'formula' },
-  trainer: { mode: 'scheme', verbs: 'l1', tenses: ['future', 'present', 'past'], types: ['+', '-', '?'], count: 20, verb: '', pronoun: 'she' },
+  trainer: { mode: 'scheme', verbs: 'l1', tenses: ['future', 'present', 'past'], types: ['+', '-', '?'], count: 20, verb: '', group: '1-0', pronoun: 'she' },
   srs: {}, // 'урок/тема/слово': { b: коробка, d: дата повтору, e: помилок, n: відповідей }
   forms: {}, // 'past?': '1101…'
   times: {}, // 'past?': [мс правильних відповідей]

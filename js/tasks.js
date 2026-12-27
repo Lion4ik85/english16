@@ -128,6 +128,55 @@ export function nineForms(verb) {
   return shuffle(TENSES.flatMap(t => TYPES.map(y => [t, y]))).map(([t, y], i) => form(verb, ps[i], t, y))
 }
 
+// ---------- чотири дієслова разом ----------
+
+const meaning = v => v.ukForms?.inf ?? v.en
+// По чотири, без двох дієслів з однаковим перекладом (cook і prepare), бо їх за реченням не розрізнити.
+export function verbGroups(verbs) {
+  const out = Array.from({ length: Math.ceil(verbs.length / 4) }, () => [])
+  const fits = (g, v) => !g.some(x => meaning(x) === meaning(v)), open = g => g.length < 4
+  for (const v of verbs) {
+    const g = out.find(g => open(g) && fits(g, v))
+    if (g) { g.push(v); continue }
+    // Вільна лише група з таким самим перекладом: міняємось місцями з дієсловом з іншої групи.
+    const free = out.find(open), donor = out.find(g => fits(g, v) && g.some(m => fits(free, m)))
+    if (!donor) { out.push([v]); continue }
+    const m = donor.findLastIndex(m => fits(free, m))
+    free.push(donor[m])
+    donor[m] = v
+  }
+  return out.filter(g => g.length)
+}
+export const groupName = g => g.map(v => v.en).join(', ')
+// 18 речень: кожна форма двічі, дієслова порівну й ніколи те саме двічі поспіль.
+export function groupTasks(group) {
+  const cells = [0, 1].flatMap(() => shuffle(TENSES.flatMap(t => TYPES.map(y => [t, y]))))
+  let round = []
+  return cells.map(([t, y]) => {
+    if (!round.length) {
+      round = shuffle(group)
+      if (group.length > 1 && round[0] === groupTasks.last) round.push(round.shift())
+    }
+    const v = groupTasks.last = round.shift()
+    return { ...form(v, pronoun(), t, y), group }
+  })
+}
+// Варіанти стовпця: потрібне дієслово й форма, інші дієслова в тій самій формі, потрібне дієслово в хибній формі.
+export function groupChoices(k, y) {
+  const { verb: v, p, t, group } = k, P = cap(p)
+  const say = (verb, tense) => ({ t: tense, text: enOf(form(verb, p, tense, y, verb === v ? k.x : undefined)) })
+  const near = [...shuffle(group), ...shuffle(LESSONS[v.lesson - 1].verbs), ...shuffle(VERBS)]
+  const others = near.filter((x, i) => meaning(x) !== meaning(v) && near.findIndex(z => meaning(z) === meaning(x)) === i).slice(0, 3)
+  const tenses = shuffle(TENSES.filter(x => x !== t))
+  const plain = v.en !== 'be' && v.en !== 'can', third = isThird(p)
+  const mistake = plain && t === 'present' && rnd(2) ? { t, text: y === '+' ? `${P} ${third ? v.en : addS(v.en)}.` : y === '-' ? `${P} ${third ? 'don\'t' : 'doesn\'t'} ${v.en}.` : `${third ? 'Do' : 'Does'} ${p} ${v.en}?` } : say(v, tenses[0])
+  const out = []
+  for (const o of [say(v, t), say(others[0], t), say(others[1], t), mistake, say(v, tenses[1]), say(v, tenses[0]), say(others[2], t), say(others[0], tenses[0])]) {
+    if (out.length < 4 && !out.some(x => same(x.text, o.text))) out.push(o)
+  }
+  return shuffle(out)
+}
+
 export function verbPool(id) {
   if (id === 'irregular') return VERBS.filter(v => !v.regular)
   if (id === 'weak') return weakVerbs(10).map(v => VERB[v])
@@ -211,7 +260,7 @@ export function progress(id) {
 export const currentLesson = () => LESSONS.find(l => progress(l.id).pct < 100)?.id ?? LESSONS.length
 
 // Порція уроку приблизно на 10 хвилин. Слова йдуть окремою частиною заняття.
-const COST = { rule: 1, verb: 2.5, sentence: 0.5 }
+const COST = { rule: 1, group: 5, sentence: 0.5 }
 export function stepOf(id, budget = 10) {
   const l = LESSONS[id - 1], s = lessonState(id), pr = progress(id), out = []
   const add = (list, cost, make) => {
@@ -221,7 +270,7 @@ export function stepOf(id, budget = 10) {
     return got.length === list.length
   }
   const all = add(l.rules.map((_, i) => i).filter(i => !s.r[i]), COST.rule, idx => [{ kind: 'rules', lesson: id, idx }])
-    && add(l.verbs.filter(v => !s.v[v.en]), COST.verb, vs => vs.map(v => ({ kind: 'verb', lesson: id, verb: v })))
+    && add(verbGroups(l.verbs).filter(g => g.some(v => !s.v[v.en])), COST.group, gs => gs.map(group => ({ kind: 'group', lesson: id, group })))
     && add(l.practice.map((_, i) => i).filter(i => !s.p[i]), COST.sentence, idx => [{ kind: 'practice', lesson: id, idx }])
   if (all && !out.length && !s.s && pr.words[0] === pr.words[1]) out.push({ kind: 'summary', lesson: id })
   return out
