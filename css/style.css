@@ -224,15 +224,13 @@ body:has(.hero) main { padding-bottom: 0 }
 .ans input { flex: 1; font-size: 20px; min-height: 52px }
 .pick button { display: flex; gap: 8px; font-size: 18px; line-height: 1.2 }
 .pick.table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px }
-.pick .lead { display: grid; grid-template-rows: auto 1fr; align-items: stretch; gap: 0; margin: 0; text-align: center }
-.pick .lead b { background: var(--head); color: #fff; font-size: 26px; line-height: 1; padding: 6px 0; border-radius: 8px 8px 0 0 }
-.pick .lead span { padding: 8px 4px; font-weight: 600; background: var(--soft); display: grid; place-items: center; line-height: 1.2 }
 .pick.table button { min-height: 54px; padding: 6px 8px; border: 3px solid transparent; border-radius: 6px; justify-content: center; text-align: center }
-.pick.table .future { background: var(--future-b) }
-.pick.table .present { background: var(--present-b) }
-.pick.table .past { background: var(--past-b) }
-.pick.table button:hover:enabled { border-color: var(--t) }
-.pick.table .ok { background: var(--ok); color: var(--bg); border-color: var(--ok) }
+.pick.table button { background: var(--soft) }
+.pick.table .future:disabled { background: var(--future-b) }
+.pick.table .present:disabled { background: var(--present-b) }
+.pick.table .past:disabled { background: var(--past-b) }
+.pick.table button:hover:enabled { border-color: var(--ink) }
+.pick.table .ok:disabled { background: var(--ok); color: var(--bg); border-color: var(--ok) }
 .pick.table .no { border-color: var(--no); color: var(--no); text-decoration: line-through }
 .pick kbd { font-size: 12px; padding: 0 4px }
 .line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 60px; padding: 7px 0; border-bottom: 2px solid var(--ink); margin-bottom: 14px; max-width: none }
@@ -362,7 +360,6 @@ body:has(.hero) main { padding-bottom: 0 }
   .pick.table button { font-size: 16px; padding: 4px 2px; min-height: 48px }
   #run-b, #run-b:has(.verb-h) { padding-top: 12px }
   .pick kbd { display: none }
-  .pick .lead span { font-size: 14px }
   .ask-form { margin-bottom: 14px }
   .ans form { flex-wrap: wrap }
   .ans input { flex-basis: 100% }

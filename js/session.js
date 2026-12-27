@@ -1,7 +1,7 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
 import { $, $$, esc, shuffle, onKey, onLeave, leave, say, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { state, save, introduce, gradeCard, lessonState } from './store.js'
-import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, SIGN, TYPE_UK, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide } from './tasks.js'
+import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide } from './tasks.js'
 
 const isEnter = e => e.key === 'Enter' && !e.isComposing && !e.repeat
 // Місце для повтору: через 3–5 завдань і після попередніх повторів, щоб їх не відсунути далі.
@@ -33,7 +33,7 @@ export function shell({ exit, skip }) {
   }
 }
 
-// Відповідь. Зазвичай її вибирають: форму — у таблиці «? + −», речення — складають зі слів.
+// Відповідь. Зазвичай її вибирають: форму — у трьох колонках: питання, ствердження, заперечення, речення — складають зі слів.
 // Хто хоче писати, перемикається на поле. Воно одне на все заняття, щоб телефон не ховав клавіатуру.
 const FLASH = 350 // мс, поки видно зелену клітинку
 function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false }) {
@@ -58,13 +58,12 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
     else if (isForm()) drawTable()
     else { built = []; bank = shuffle(wordsOf(task)); drawWords() }
   }
+  // Колонки без підписів, у кожній порядок щоразу інший. Кольори часів з'являються лише після відповіді.
   function drawTable() {
-    const { lead, rows } = choices(task)
+    const rows = choices(task), cols = COLS.map(y => shuffle(rows).map(r => ({ t: r.t, y, text: r.cells[y] })))
     pick.className = 'pick table'
-    pick.innerHTML = COLS.map(y => `<div class="lead"><b role="img" aria-label="${TYPE_UK[y]}">${SIGN[y]}</b><span>${esc(lead[y])}</span></div>`).join('')
-      + rows.map((r, i) => COLS.map(y => `<button type="button" class="${r.t}" data-y="${y}" data-o="${esc(r.cells[y][1])}" aria-label="${esc(r.cells[y][1])}"><kbd>${i + 1}</kbd><span>${esc(r.cells[y][0])}</span></button>`).join('')).join('')
-  }
-  function drawWords() {
+    pick.innerHTML = rows.map((_, i) => cols.map(c => c[i]).map(c => `<button type="button" class="${c.t}" data-y="${c.y}" data-o="${esc(c.text)}"><kbd>${i + 1}</kbd><span>${esc(c.text)}</span></button>`).join('')).join('')
+  }  function drawWords() {
     pick.className = 'pick words-pick'
     pick.innerHTML = `<p class="line">${built.map((b, n) => `<button type="button" data-back="${n}">${esc(bank[b])}</button>`).join('') || '<span>Натискайте слова по черзі</span>'}</p>
       <div class="bank">${bank.map((w, n) => `<button type="button" data-w="${n}"${built.includes(n) ? ' class="used" disabled' : ''}>${n < 9 ? `<kbd>${n + 1}</kbd>` : ''}${esc(w)}</button>`).join('')}</div>`
@@ -80,8 +79,7 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
     for (const b of $$('button', pick)) {
       b.disabled = true
       if (!b.dataset.o) continue
-      const right = same(b.dataset.o, best)
-      if (right && (b.classList.contains(task.t) || b.dataset.o === given)) b.classList.add('ok')
+      if (same(b.dataset.o, best)) b.classList.add('ok')
       else if (b.dataset.o === given) b.classList.add('no')
     }
   }

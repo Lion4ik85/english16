@@ -53,8 +53,7 @@ export function reason({ verb, p, t, y }) {
   return `${who}: ${aux}, а ${v} лишається в початковій формі.`
 }
 
-// Таблиця вибору: стовпець — вид речення, рядок — час. Займенник уже вписаний, лишається обрати клітинку.
-// cells[вид] = [що на кнопці, яке речення вийде]
+// Варіанти для вибору: у кожному виді речення по одному на кожну форму, займенник уже вписаний.
 export function choices({ verb, p, x }) {
   const v = verb.en, P = cap(p)
   if (v === 'be' || v === 'can') {
@@ -62,23 +61,15 @@ export function choices({ verb, p, x }) {
     const forms = v === 'can'
       ? [['future', 'will be able to', 'will not be able to'], ['present', 'can', 'can\'t'], ['past', 'could', 'couldn\'t']]
       : [['future', 'will be', 'will not be'], ['present', 'am', 'am not'], ['present', 'is', 'isn\'t'], ['present', 'are', 'aren\'t'], ['past', 'was', 'wasn\'t'], ['past', 'were', 'weren\'t']]
-    return {
-      lead: { '?': `… ${p} ${o}?`, '+': `${P} … ${o}.`, '-': `${P} … ${o}.` },
-      rows: forms.map(([t, yes, no]) => {
-        const [aux, ...rest] = yes.split(' ')
-        return { t, cells: {
-          '?': [cap(aux) + (rest.length ? ' … ' + rest.join(' ') : ''), `${[cap(aux), p, ...rest, o].join(' ')}?`],
-          '+': [yes, `${P} ${yes} ${o}.`],
-          '-': [no, `${P} ${no} ${o}.`]
-        } }
-      })
-    }
+    return forms.map(([t, yes, no]) => {
+      const [aux, ...rest] = yes.split(' ')
+      return { t, cells: { '?': `${[cap(aux), p, ...rest, o].join(' ')}?`, '+': `${P} ${yes} ${o}.`, '-': `${P} ${no} ${o}.` } }
+    })
   }
-  const forms = [['future', 'will', `will ${v}`, 'will not'], ['present', 'do', v, 'don\'t'], ['present', 'does', addS(v), 'doesn\'t'], ['past', 'did', verb.past, 'didn\'t']]
-  return {
-    lead: { '?': `… ${p} ${v}?`, '+': `${P} …`, '-': `${P} … ${v}.` },
-    rows: forms.map(([t, aux, yes, no]) => ({ t, cells: { '?': [cap(aux), `${cap(aux)} ${p} ${v}?`], '+': [yes, `${P} ${yes}.`], '-': [no, `${P} ${no} ${v}.`] } }))
-  }
+  // put, read, set, let у минулому такі самі, тож замість повтору даємо типову помилку на -ed
+  const past = verb.past === v ? v + 'ed' : verb.past
+  return [['future', 'will', `will ${v}`, 'will not'], ['present', 'do', v, 'don\'t'], ['present', 'does', addS(v), 'doesn\'t'], ['past', 'did', past, 'didn\'t']]
+    .map(([t, aux, yes, no]) => ({ t, cells: { '?': `${cap(aux)} ${p} ${v}?`, '+': `${P} ${yes}.`, '-': `${P} ${no} ${v}.` } }))
 }
 // ---------- перевірка ----------
 
