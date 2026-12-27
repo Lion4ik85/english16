@@ -99,6 +99,8 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
     onShow(task, true)
     const ok = given !== '' && isRight(task, given)
     const right = answersOf(task), best = right.find(a => same(a, given)) ?? right[0]
+    // Звучить вибране речення. Якщо воно хибне, то правильне, щоб на слух не закріпити помилку.
+    autoSay(ok && picking() && !(isForm() && task.verb.en === 'read') ? given : isForm() ? soundOf(task) : best)
     if (quick || ok && (instantOk || picking())) {
       phase = 'wait'
       const note = ok ? `<p class="said ok">✓ ${spoken(best)}${ms ? ` <span class="${ms <= GOAL_MS ? 'fast' : 'slow'}">${secs(ms)}</span>` : ''}</p>` : `<p class="said no">✕ Правильно: ${spoken(best)}</p>`

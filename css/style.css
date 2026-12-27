@@ -374,6 +374,11 @@ body:has(.hero) main { padding-bottom: 0 }
 #toast { position: fixed; left: 50%; bottom: 88px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 4px; opacity: 0; pointer-events: none; transition: .2s; z-index: 9; width: max-content; max-width: calc(100vw - 32px) }
 #toast.on { opacity: 1; transform: translate(-50%, 0) }
 
+@media (max-width: 1200px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 0 24px }
+  .hero > section { padding-block: 24px 28px }
+  .hero .scheme-box { margin-inline: var(--gut); padding: 16px }
+}
 @media (max-width: 900px) {
   main { padding-bottom: 96px }
   #nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--soft); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0) }
@@ -383,6 +388,8 @@ body:has(.hero) main { padding-bottom: 0 }
   .hero { grid-template-columns: minmax(0, 1fr); padding-block: 0 24px }
   .hero > section { padding-block: 24px 28px }
   .hero .scheme-box { margin-inline: var(--gut); padding: 16px }
+  .schema { font-size: 14px; letter-spacing: -.01em }
+  .schema td { padding-inline: 5px }
   body:has(.hero) main { padding-bottom: 62px }
 }
 @media (max-width: 600px) {
