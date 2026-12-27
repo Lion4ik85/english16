@@ -14,6 +14,7 @@ self.addEventListener('activate', e => {
 })
 self.addEventListener('fetch', e => {
   const { request } = e
+  if (request.method === 'GET' && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(request.url)) return e.respondWith(font(request))
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return
   e.respondWith(answer(e))
 })
@@ -25,4 +26,13 @@ async function answer(e) {
   if (!cached) return net
   const slow = new Promise(r => setTimeout(r, 3000, cached))
   return Promise.race([net.then(res => res.ok ? res : cached, () => cached), slow])
+}
+// Шрифти не змінюються: один раз завантажили й беремо з кешу.
+async function font(request) {
+  const cache = await caches.open('fonts-english16')
+  const hit = await cache.match(request)
+  if (hit) return hit
+  const res = await fetch(request)
+  if (res.ok) await cache.put(request, res.clone())
+  return res
 }

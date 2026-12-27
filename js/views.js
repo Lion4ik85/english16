@@ -84,10 +84,11 @@ export function today() {
       <p class="date">${cap1(date.toLocaleDateString('uk', { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
       <h1>${d.done ? 'На сьогодні все' : started ? 'Продовжимо' : 'Сьогодні'}</h1>
       <p>${s ? `Серія: ${num(s, ...DAY_F)}${s > 1 ? ' поспіль' : ''}.` : 'Серія днів почнеться сьогодні.'} ${d.a ? `Відповідей сьогодні: ${d.a}.` : ''}</p>
-      <ol class="plan">${parts.map(([a, b], i) => `<li class="${d.done || d.part > i ? 'done' : ''}"><b>${esc(a)}</b><span>${d.done || d.part > i ? 'зроблено' : esc(b)}</span></li>`).join('')}</ol>
-      <div class="btns"><button type="button" class="main" id="start">${d.done ? 'Позайматися ще' : started ? 'Продовжити' : 'Почати'}</button></div>
+      <div class="btns"><button type="button" class="main" id="start">${d.done ? 'Позайматися ще' : started ? 'Продовжити' : 'Почати'}</button><a class="btn" href="#/lessons">Усі уроки</a></div>
     </section><section class="scheme-box"><div class="sec"><h2>Схема дієслова</h2><div class="seg" role="group" aria-label="Що показувати в таблиці">${[['formula', 'Формула'], ['example', `Приклад: ${esc(sample.en)}`]].map(([k, t]) => `<button type="button" data-schema="${k}" aria-pressed="${(k === 'example') === byExample}">${t}</button>`).join('')}</div></div>
-      <div class="scroll">${schema(byExample ? sample : null)}</div></section></div>`
+      <div class="scroll">${schema(byExample ? sample : null)}</div></section></div>
+    <ol class="plan">${parts.map(([a, b], i) => `<li class="${d.done || d.part > i ? 'done' : ''}"><b>${esc(a)}</b><span>${d.done || d.part > i ? 'зроблено' : esc(b)}</span></li>`).join('')}</ol>
+    <section class="band"><h2>Програма курсу</h2><ol>${LESSONS.slice(Math.min(st.lesson - 1, LESSONS.length - 4)).slice(0, 4).map(l => `<li><a href="#/lesson/${l.id}"><b>Урок ${l.id}</b><span><strong>${esc(l.title)}</strong><small>${esc(l.rules.map(r => r.title).join(', '))}</small></span></a></li>`).join('')}</ol></section>`
   $('.scheme-box .seg').onclick = e => { const k = e.target.dataset.schema; if (k) { state.settings.schema = k; save(); today() } }
   $('#start').onclick = () => { if (d.done) { d.part = 0; d.sec = 0; save() } go('today/go') }
 }
