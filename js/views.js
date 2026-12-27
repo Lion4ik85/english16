@@ -446,6 +446,7 @@ export function progressPage() {
     <section><h2>Налаштування</h2><div class="set">
       <label for="p-new">Нових слів на день</label><input type="number" id="p-new" min="0" max="100" inputmode="numeric" value="${Number(s.newPerDay)}">
       <label for="p-dir">Картки</label><select id="p-dir">${opt('mix', 'По черзі', s.dir)}${opt('en', 'Англійська → українська', s.dir)}${opt('uk', 'Українська → англійська', s.dir)}</select>
+      <label for="p-sound">Озвучувати слова</label><select id="p-sound">${opt('1', 'Автоматично', s.sound ? '1' : '')}${opt('', 'Лише за кнопкою', s.sound ? '1' : '')}</select>
       <label for="p-theme">Тема</label><select id="p-theme">${opt('auto', 'Як у системі', s.theme)}${opt('light', 'Світла', s.theme)}${opt('dark', 'Темна', s.theme)}</select>
       <span class="lab">Голос</span><p>${v ? `${esc(v.name)}${v.lang.replace('_', '-') === 'en-GB' ? '' : `. Британського на цьому пристрої немає, тому звучить ${esc(v.lang)}`}` : 'Англійського голосу на цьому пристрої не знайдено. Його можна додати в налаштуваннях мови системи.'}</p></div></section>
     <section><h2>Резервна копія</h2><p>Прогрес зберігається лише в цьому браузері. Щоб перенести його на телефон чи інший комп'ютер, збережіть файл тут і відкрийте його там.</p>
@@ -453,6 +454,7 @@ export function progressPage() {
 
   $('#p-new').onchange = e => { s.newPerDay = Math.min(100, Math.max(0, Math.round(Number(e.target.value)) || 0)); e.target.value = s.newPerDay; save() }
   $('#p-dir').onchange = e => { s.dir = e.target.value; save() }
+  $('#p-sound').onchange = e => { s.sound = !!e.target.value; save() }
   $('#p-theme').onchange = e => { s.theme = e.target.value; save(); applyTheme() }
   $('#p-exp').onclick = () => {
     const a = document.createElement('a'), url = URL.createObjectURL(new Blob([exportText()], { type: 'application/json' }))

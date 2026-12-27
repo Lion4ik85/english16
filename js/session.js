@@ -1,5 +1,5 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
-import { $, $$, esc, shuffle, onKey, onLeave, leave, say, speaker, WORD, pastSound, LESSONS } from './core.js'
+import { $, $$, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { state, save, introduce, gradeCard, lessonState } from './store.js'
 import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
 
@@ -253,7 +253,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     onCardKey = () => {}
     gradeCard(w.key, ok)
     const go = () => { count(ok, ''); next() }
-    ok ? wait = setTimeout(go, 600) : button('Далі', go)
+    ok ? wait = setTimeout(go, 1000) : button('Далі', go)
   }
   const full = w => `<p class="answer"><b>${esc(w.en)}</b> ${speaker(w.en)} <span class="ipa">/${esc(w.ipa)}/</span> <span>${esc(w.uk)}</span></p>`
   function showCard() {
@@ -261,14 +261,18 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     const w = WORD[cur.key], where = `<p class="ask-top">${esc(w.topic)}${cur.kind === 'new' ? ', нове слово' : ''}</p>`
     if (cur.kind === 'new') {
       const k = cur
+      autoSay(w.en)
       cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p><div class="btns"></div>`
       return button('Далі', () => { introduce(w.key); if (!k.solo) pend.splice(slot(pend), 0, { ...card(w.key), back: true }); next() })
     }
     ({ cards: showFlip, quiz: showQuiz, build: showBuild })[wordMode(w)](w, where)
   }
   function showFlip(w, where) {
-    cardEl.innerHTML = `${where}${cardHtml(w, cur.again ? 'uk' : cardSide(w.key))}<div class="btns"></div>`
+    const side = cur.again ? 'uk' : cardSide(w.key)
+    cardEl.innerHTML = `${where}${cardHtml(w, side)}<div class="btns"></div>`
+    if (side === 'en') autoSay(w.en)
     button('Показати переклад', () => {
+      if (side === 'uk') autoSay(w.en)
       cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>
         <div class="btns two"><button type="button" data-g="no">Ще повторю<kbd>1</kbd></button><button type="button" class="main" data-g="yes">Знаю<kbd>2</kbd></button></div>`
       const grade = ok => { gradeCard(w.key, ok); count(ok, ''); next() }
@@ -286,8 +290,10 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     const side = cardSide(w.key), other = side === 'en' ? 'uk' : 'en', opts = wordOptions(w)
     cardEl.innerHTML = `${where}${cardHtml(w, side)}<div class="quiz">${opts.map((o, i) => `<button type="button" data-n="${i}"><kbd>${i + 1}</kbd><span>${esc(o[other])}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="btns"></div>`
     const bs = $$('.quiz button', cardEl)
+    if (side === 'en') autoSay(w.en)
     const choose = i => {
       const ok = opts[i] === w
+      if (side === 'uk' || !ok) autoSay(w.en)
       bs.forEach((b, n) => { b.disabled = true; if (opts[n] === w) b.classList.add('ok'); else if (n === i) b.classList.add('no') })
       $('.fb', cardEl).innerHTML = full(w)
       graded(w, ok)
@@ -300,7 +306,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     let got = 0, miss = false
     cardEl.innerHTML = `${where}${cardHtml(w, 'uk')}<p class="slots" aria-live="polite"></p><div class="letters">${shuffle(need).map(c => `<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="btns"><button type="button" class="link">Показати слово</button></div>`
     const draw = () => { let k = 0; $('.slots', cardEl).innerHTML = chars.map(c => !isLetter(c) ? `<i>${c === ' ' ? '&nbsp;' : esc(c)}</i>` : `<span>${k++ < got ? esc(c) : '&nbsp;'}</span>`).join('') }
-    const end = ok => { got = need.length; draw(); $('.letters', cardEl).hidden = true; $('.fb', cardEl).innerHTML = full(w); $('.btns', cardEl).innerHTML = ''; graded(w, ok) }
+    const end = ok => { autoSay(w.en); got = need.length; draw(); $('.letters', cardEl).hidden = true; $('.fb', cardEl).innerHTML = full(w); $('.btns', cardEl).innerHTML = ''; graded(w, ok) }
     const put = b => {
       if (b.dataset.c.toLowerCase() !== need[got].toLowerCase()) {
         miss = true
@@ -331,6 +337,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     $('.pairs', cardEl).onclick = e => {
       const b = e.target.closest('button')
       if (!b) return
+      if (b.dataset.side === 'en') autoSay(WORD[b.dataset.k].en)
       if (!sel || sel.dataset.side === b.dataset.side) {
         sel?.classList.remove('sel')
         sel = sel === b ? null : b

@@ -73,16 +73,29 @@ export function voice() {
   const all = (synth?.getVoices() ?? []).filter(v => navigator.onLine || v.localService), lang = v => v.lang.replace('_', '-').toLowerCase()
   return all.find(v => lang(v) === 'en-gb') ?? all.find(v => lang(v).startsWith('en'))
 }
+let speaking, startTimer // посилання потрібне: без нього Chrome інколи губить озвучення
 export function say(text) {
   if (!synth) return toast('Цей браузер не вміє озвучувати')
-  synth.cancel()
-  const u = new SpeechSynthesisUtterance(text.replace(/…/g, ''))
-  const v = voice()
-  u.lang = 'en-GB'
-  if (v) u.voice = v
-  u.rate = state.settings.rate
-  synth.speak(u)
+  clearTimeout(startTimer)
+  if (synth.speaking || synth.pending) synth.cancel()
+  synth.resume()
+  const play = v => {
+    const u = speaking = new SpeechSynthesisUtterance(text.replace(/…/g, ''))
+    u.lang = v?.lang.replace('_', '-') ?? 'en-GB'
+    if (v) u.voice = v
+    u.rate = state.settings.rate
+    // Онлайновий голос може мовчати. Тоді вмикаємо встановлений на пристрої.
+    const local = v && !v.localService && synth.getVoices().find(x => x.localService && /^en/i.test(x.lang))
+    const spare = () => { if (speaking === u && local) { clearTimeout(startTimer); speaking = null; synth.cancel(); play(local) } }
+    u.onstart = () => clearTimeout(startTimer)
+    u.onerror = e => { if (!['interrupted', 'canceled', 'not-allowed'].includes(e.error)) spare() }
+    synth.speak(u)
+    if (local) startTimer = setTimeout(spare, 2000)
+  }
+  play(voice())
 }
+// Слово звучить само, якщо це не вимкнено на сторінці «Прогрес».
+export const autoSay = text => { if (state.settings.sound && synth) say(text) }
 const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/><path d="M15 9a4.200 4.200 0 0 1 0 6M17.600 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></svg>'
 export const speaker = (text, label = text) => `<button type="button" class="say" data-say="${esc(text)}" aria-label="Послухати: ${esc(label)}">${SPEAKER}</button>`
 // Минуле від read пишеться так само, але звучить /red/.
