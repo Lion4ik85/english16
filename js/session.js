@@ -1,5 +1,6 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
 import { $, $$, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
+import { mini, miniForRule } from './mini.js'
 import { state, save, introduce, gradeCard, lessonState } from './store.js'
 import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
 
@@ -105,8 +106,8 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
     fb.innerHTML = `<p class="verdict">${ok ? 'Правильно' : given ? 'Не так' : 'Запам\'ятайте'}</p>
       <p class="right ${isForm() ? task.t : ''}"><span>${esc(best)}</span>${speaker(isForm() ? soundOf(task) : best, best)}</p>
       ${!ok && right.length > 1 ? `<p>Або: ${right.filter(a => a !== best).map(esc).join(' / ')}</p>` : ''}
-      ${!ok && isForm() ? `<p>${esc(reason(task))}</p>` : ''}
-      ${!ok && given ? `<p class="yours">Ваша відповідь: <s>${esc(given)}</s></p>` : ''}
+      ${!ok && isForm() ? `<p>${esc(reason(task))}</p>${mini({ verb: task.verb, x: task.x, marks: [{ t: [task.t], y: [task.y], p: [task.p] }] })}` : ''}
+      ${!ok && given && !(picking() && isForm()) ? `<p class="yours">Ваша відповідь: <s>${esc(given)}</s></p>` : ''}
       ${!ok && given && !isForm() ? '<button type="button" id="mine">Мій варіант теж правильний</button>' : ''}`
     if (picking()) {
       mark(best)
@@ -450,7 +451,7 @@ export function sheet({ verb, exit, skip, onDone }) {
 }
 
 export const exampleHtml = e => `<div class="ex">${speaker(e.en)}<p><b>${esc(e.en)}</b><span class="tr">${esc(e.uk)}</span></p></div>`
-export const ruleHtml = r => `<h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>${r.examples.map(exampleHtml).join('')}`
+export const ruleHtml = r => `<h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>${miniForRule(r.title)}${r.examples.map(exampleHtml).join('')}`
 
 // Правила по одному на екран.
 export function rules({ lesson, idx, exit, skip, onDone }) {
