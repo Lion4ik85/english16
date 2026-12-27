@@ -1,0 +1,7217 @@
+{
+ "version": 2,
+ "be": {
+  "en": "be",
+  "uk": "бути",
+  "object": "at home"
+ },
+ "lessons": [
+  {
+   "id": 1,
+   "title": "Схема дієслова",
+   "rules": [
+    {
+     "title": "Дев'ять форм",
+     "text": "Будь-яку дію можна сказати в трьох часах і трьох видах речення: ствердження, заперечення, питання. Разом виходить дев'ять форм. Майбутнє будуємо з will. Теперішнє й минуле в запитаннях і запереченнях будуємо з do, does, did, а основне дієслово тоді стоїть у початковій формі.",
+     "examples": [
+      {
+       "en": "I will work.",
+       "uk": "Я працюватиму."
+      },
+      {
+       "en": "She doesn't work here.",
+       "uk": "Вона тут не працює."
+      },
+      {
+       "en": "Did they work yesterday?",
+       "uk": "Вони вчора працювали?"
+      }
+     ]
+    },
+    {
+     "title": "Закінчення -s",
+     "text": "У теперішньому часі для he, she, it додаємо -s. Після s, sh, ch, x та o пишемо -es. Приголосна + y дає -ies. У запитанні й запереченні -s переходить на does.",
+     "examples": [
+      {
+       "en": "He wants coffee.",
+       "uk": "Він хоче кави."
+      },
+      {
+       "en": "She studies English.",
+       "uk": "Вона вивчає англійську."
+      },
+      {
+       "en": "Does he play the guitar?",
+       "uk": "Він грає на гітарі?"
+      }
+     ]
+    },
+    {
+     "title": "Правильні й неправильні дієслова",
+     "text": "Правильні в минулому часі мають -ed або -d. Неправильні треба запам'ятати. Форма минулого потрібна лише у ствердженні: I went, але I didn't go.",
+     "examples": [
+      {
+       "en": "We finished at six.",
+       "uk": "Ми закінчили о шостій."
+      },
+      {
+       "en": "I went home.",
+       "uk": "Я пішов додому."
+      },
+      {
+       "en": "I didn't go home.",
+       "uk": "Я не пішов додому."
+      }
+     ]
+    },
+    {
+     "title": "Дія саме зараз",
+     "text": "Якщо дія триває в цю мить, беремо am, is, are і дієслово з -ing.",
+     "examples": [
+      {
+       "en": "I'm working now.",
+       "uk": "Я зараз працюю."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Етикет",
+     "words": [
+      {
+       "en": "Hello!",
+       "ipa": "həˈləʊ",
+       "uk": "Привіт! Вітаю!"
+      },
+      {
+       "en": "Good morning!",
+       "ipa": "ɡʊd ˈmɔːnɪŋ",
+       "uk": "Доброго ранку!"
+      },
+      {
+       "en": "Good afternoon!",
+       "ipa": "ɡʊd ˌɑːftəˈnuːn",
+       "uk": "Добрий день!"
+      },
+      {
+       "en": "Good evening!",
+       "ipa": "ɡʊd ˈiːvnɪŋ",
+       "uk": "Добрий вечір!"
+      },
+      {
+       "en": "What is your name?",
+       "ipa": "wɒt ɪz jɔː neɪm",
+       "uk": "Як вас звати?"
+      },
+      {
+       "en": "My name is…",
+       "ipa": "maɪ neɪm ɪz",
+       "uk": "Мене звати…"
+      },
+      {
+       "en": "Thank you!",
+       "ipa": "ˈθæŋk juː",
+       "uk": "Дякую!"
+      },
+      {
+       "en": "You are welcome!",
+       "ipa": "juː ə ˈwelkəm",
+       "uk": "Прошу! Нема за що!"
+      },
+      {
+       "en": "How are you?",
+       "ipa": "haʊ ˈɑː juː",
+       "uk": "Як справи?"
+      },
+      {
+       "en": "I'm fine.",
+       "ipa": "aɪm faɪn",
+       "uk": "Добре."
+      },
+      {
+       "en": "Nice to meet you.",
+       "ipa": "naɪs tə ˈmiːt juː",
+       "uk": "Приємно познайомитися."
+      },
+      {
+       "en": "Nice to see you.",
+       "ipa": "naɪs tə ˈsiː juː",
+       "uk": "Радий вас бачити."
+      },
+      {
+       "en": "Goodbye!",
+       "ipa": "ˌɡʊdˈbaɪ",
+       "uk": "До побачення!"
+      },
+      {
+       "en": "Bye!",
+       "ipa": "baɪ",
+       "uk": "Бувай!"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "live",
+     "ipa": "lɪv",
+     "uk": "жити",
+     "past": "lived",
+     "participle": "lived",
+     "regular": true,
+     "ukForms": {
+      "inf": "жити",
+      "ya": "живу",
+      "vin": "живе",
+      "vony": "живуть",
+      "past": [
+       "жив",
+       "жила",
+       "жило",
+       "жили"
+      ]
+     }
+    },
+    {
+     "en": "work",
+     "ipa": "wɜːk",
+     "uk": "працювати",
+     "past": "worked",
+     "participle": "worked",
+     "regular": true,
+     "ukForms": {
+      "inf": "працювати",
+      "ya": "працюю",
+      "vin": "працює",
+      "vony": "працюють",
+      "past": [
+       "працював",
+       "працювала",
+       "працювало",
+       "працювали"
+      ]
+     }
+    },
+    {
+     "en": "love",
+     "ipa": "lʌv",
+     "uk": "любити",
+     "past": "loved",
+     "participle": "loved",
+     "regular": true,
+     "ukForms": {
+      "inf": "любити",
+      "ya": "люблю",
+      "vin": "любить",
+      "vony": "люблять",
+      "past": [
+       "любив",
+       "любила",
+       "любило",
+       "любили"
+      ]
+     }
+    },
+    {
+     "en": "want",
+     "ipa": "wɒnt",
+     "uk": "хотіти",
+     "past": "wanted",
+     "participle": "wanted",
+     "regular": true,
+     "ukForms": {
+      "inf": "хотіти",
+      "ya": "хочу",
+      "vin": "хоче",
+      "vony": "хочуть",
+      "past": [
+       "хотів",
+       "хотіла",
+       "хотіло",
+       "хотіли"
+      ]
+     }
+    },
+    {
+     "en": "hope",
+     "ipa": "həʊp",
+     "uk": "сподіватися",
+     "past": "hoped",
+     "participle": "hoped",
+     "regular": true,
+     "ukForms": {
+      "inf": "сподіватися",
+      "ya": "сподіваюся",
+      "vin": "сподівається",
+      "vony": "сподіваються",
+      "past": [
+       "сподівався",
+       "сподівалася",
+       "сподівалося",
+       "сподівалися"
+      ]
+     }
+    },
+    {
+     "en": "help",
+     "ipa": "help",
+     "uk": "допомагати",
+     "past": "helped",
+     "participle": "helped",
+     "regular": true,
+     "ukForms": {
+      "inf": "допомагати",
+      "ya": "допомагаю",
+      "vin": "допомагає",
+      "vony": "допомагають",
+      "past": [
+       "допомагав",
+       "допомагала",
+       "допомагало",
+       "допомагали"
+      ]
+     }
+    },
+    {
+     "en": "start",
+     "ipa": "stɑːt",
+     "uk": "починати",
+     "past": "started",
+     "participle": "started",
+     "regular": true,
+     "ukForms": {
+      "inf": "починати",
+      "ya": "починаю",
+      "vin": "починає",
+      "vony": "починають",
+      "past": [
+       "починав",
+       "починала",
+       "починало",
+       "починали"
+      ]
+     }
+    },
+    {
+     "en": "finish",
+     "ipa": "ˈfɪnɪʃ",
+     "uk": "закінчувати",
+     "past": "finished",
+     "participle": "finished",
+     "regular": true,
+     "ukForms": {
+      "inf": "закінчувати",
+      "ya": "закінчую",
+      "vin": "закінчує",
+      "vony": "закінчують",
+      "past": [
+       "закінчував",
+       "закінчувала",
+       "закінчувало",
+       "закінчували"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Я живу в Києві.",
+     "en": [
+      "I live in Kyiv."
+     ]
+    },
+    {
+     "uk": "Він не працює сьогодні.",
+     "en": [
+      "He doesn't work today."
+     ]
+    },
+    {
+     "uk": "Ти любиш музику?",
+     "en": [
+      "Do you love music?"
+     ]
+    },
+    {
+     "uk": "Ми допоможемо.",
+     "en": [
+      "We will help."
+     ]
+    },
+    {
+     "uk": "Вона не хотіла чаю.",
+     "en": [
+      "She didn't want tea."
+     ]
+    },
+    {
+     "uk": "Вони почали вчора?",
+     "en": [
+      "Did they start yesterday?"
+     ]
+    },
+    {
+     "uk": "Я сподіваюся.",
+     "en": [
+      "I hope."
+     ]
+    },
+    {
+     "uk": "Коли ви закінчите?",
+     "en": [
+      "When will you finish?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Займенники і запитання",
+   "rules": [
+    {
+     "title": "Хто і кого",
+     "text": "Займенник-підмет: I, you, he, she, it, we, they. Після дієслова чи прийменника форма інша: me, you, him, her, it, us, them.",
+     "examples": [
+      {
+       "en": "She knows him.",
+       "uk": "Вона його знає."
+      },
+      {
+       "en": "They help us.",
+       "uk": "Вони нам допомагають."
+      }
+     ]
+    },
+    {
+     "title": "It: усе, що не людина",
+     "text": "Роду в предметів немає. Стіл, книжка, місто – це it, українською «він», «вона» чи «воно». Про домашню тварину часто кажуть he або she. I завжди з великої літери.",
+     "examples": [
+      {
+       "en": "Where is my phone? It's on the table.",
+       "uk": "Де мій телефон? Він на столі."
+      },
+      {
+       "en": "I bought this book and read it.",
+       "uk": "Я купив цю книжку і прочитав її."
+      }
+     ]
+    },
+    {
+     "title": "Порядок слів у запитанні",
+     "text": "Спершу слово-питання, далі допоміжне дієслово, підмет і дія. Якщо питаємо про самого виконавця, допоміжне не потрібне.",
+     "examples": [
+      {
+       "en": "Where do you work?",
+       "uk": "Де ви працюєте?"
+      },
+      {
+       "en": "Why did he come?",
+       "uk": "Чому він прийшов?"
+      },
+      {
+       "en": "Who helps you?",
+       "uk": "Хто тобі допомагає?"
+      }
+     ]
+    },
+    {
+     "title": "Скільки",
+     "text": "How many ставимо перед тим, що можна порахувати, how much – перед тим, що не рахуємо.",
+     "examples": [
+      {
+       "en": "How many servers do you have?",
+       "uk": "Скільки у вас серверів?"
+      },
+      {
+       "en": "How much time do we have?",
+       "uk": "Скільки в нас часу?"
+      }
+     ]
+    },
+    {
+     "title": "This, that, these, those",
+     "text": "This і these – те, що близько, that і those – те, що далі. This і that для однини, these і those для множини.",
+     "examples": [
+      {
+       "en": "This book is new.",
+       "uk": "Ця книжка нова."
+      },
+      {
+       "en": "Those people are waiting.",
+       "uk": "Ті люди чекають."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Питальні слова",
+     "words": [
+      {
+       "en": "what",
+       "ipa": "wɒt",
+       "uk": "що, який"
+      },
+      {
+       "en": "where",
+       "ipa": "weə",
+       "uk": "де, куди"
+      },
+      {
+       "en": "who",
+       "ipa": "huː",
+       "uk": "хто"
+      },
+      {
+       "en": "when",
+       "ipa": "wen",
+       "uk": "коли"
+      },
+      {
+       "en": "how",
+       "ipa": "haʊ",
+       "uk": "як"
+      },
+      {
+       "en": "why",
+       "ipa": "waɪ",
+       "uk": "чому, навіщо"
+      }
+     ]
+    },
+    {
+     "title": "Вказівні слова",
+     "words": [
+      {
+       "en": "here",
+       "ipa": "hɪə",
+       "uk": "тут, сюди"
+      },
+      {
+       "en": "there",
+       "ipa": "ðeə",
+       "uk": "там, туди"
+      },
+      {
+       "en": "this",
+       "ipa": "ðɪs",
+       "uk": "цей"
+      },
+      {
+       "en": "that",
+       "ipa": "ðæt",
+       "uk": "той"
+      },
+      {
+       "en": "these",
+       "ipa": "ðiːz",
+       "uk": "ці"
+      },
+      {
+       "en": "those",
+       "ipa": "ðəʊz",
+       "uk": "ті"
+      },
+      {
+       "en": "such",
+       "ipa": "sʌtʃ",
+       "uk": "такий, такі"
+      },
+      {
+       "en": "the same",
+       "ipa": "ðə seɪm",
+       "uk": "той самий"
+      },
+      {
+       "en": "another",
+       "ipa": "əˈnʌðə",
+       "uk": "інший, ще один"
+      }
+     ]
+    },
+    {
+     "title": "Професії",
+     "words": [
+      {
+       "en": "teacher",
+       "ipa": "ˈtiːtʃə",
+       "uk": "учитель"
+      },
+      {
+       "en": "doctor",
+       "ipa": "ˈdɒktə",
+       "uk": "лікар"
+      },
+      {
+       "en": "manager",
+       "ipa": "ˈmænɪdʒə",
+       "uk": "менеджер"
+      },
+      {
+       "en": "businessperson",
+       "ipa": "ˈbɪznəsˌpɜːsn",
+       "uk": "підприємець"
+      },
+      {
+       "en": "lawyer",
+       "ipa": "ˈlɔːjə",
+       "uk": "юрист"
+      },
+      {
+       "en": "economist",
+       "ipa": "ɪˈkɒnəmɪst",
+       "uk": "економіст"
+      },
+      {
+       "en": "engineer",
+       "ipa": "ˌendʒɪˈnɪə",
+       "uk": "інженер"
+      },
+      {
+       "en": "writer",
+       "ipa": "ˈraɪtə",
+       "uk": "письменник"
+      },
+      {
+       "en": "designer",
+       "ipa": "dɪˈzaɪnə",
+       "uk": "дизайнер"
+      },
+      {
+       "en": "musician",
+       "ipa": "mjuˈzɪʃn",
+       "uk": "музикант"
+      },
+      {
+       "en": "driver",
+       "ipa": "ˈdraɪvə",
+       "uk": "водій"
+      },
+      {
+       "en": "editor",
+       "ipa": "ˈedɪtə",
+       "uk": "редактор"
+      },
+      {
+       "en": "worker",
+       "ipa": "ˈwɜːkə",
+       "uk": "робітник"
+      },
+      {
+       "en": "journalist",
+       "ipa": "ˈdʒɜːnəlɪst",
+       "uk": "журналіст"
+      }
+     ]
+    },
+    {
+     "title": "Займенники",
+     "words": [
+      {
+       "en": "I",
+       "ipa": "aɪ",
+       "uk": "я"
+      },
+      {
+       "en": "you",
+       "ipa": "juː",
+       "uk": "ти, ви; тебе, вас"
+      },
+      {
+       "en": "he",
+       "ipa": "hiː",
+       "uk": "він"
+      },
+      {
+       "en": "she",
+       "ipa": "ʃiː",
+       "uk": "вона"
+      },
+      {
+       "en": "it",
+       "ipa": "ɪt",
+       "uk": "воно, це (не про людей)"
+      },
+      {
+       "en": "we",
+       "ipa": "wiː",
+       "uk": "ми"
+      },
+      {
+       "en": "they",
+       "ipa": "ðeɪ",
+       "uk": "вони"
+      },
+      {
+       "en": "me",
+       "ipa": "miː",
+       "uk": "мене, мені"
+      },
+      {
+       "en": "him",
+       "ipa": "hɪm",
+       "uk": "його, йому"
+      },
+      {
+       "en": "her",
+       "ipa": "hɜː",
+       "uk": "її, їй"
+      },
+      {
+       "en": "us",
+       "ipa": "ʌs",
+       "uk": "нас, нам"
+      },
+      {
+       "en": "them",
+       "ipa": "ðem",
+       "uk": "їх, їм"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "come",
+     "ipa": "kʌm",
+     "uk": "приходити, приїжджати",
+     "past": "came",
+     "participle": "come",
+     "regular": false,
+     "ukForms": {
+      "inf": "приходити",
+      "ya": "приходжу",
+      "vin": "приходить",
+      "vony": "приходять",
+      "past": [
+       "приходив",
+       "приходила",
+       "приходило",
+       "приходили"
+      ]
+     }
+    },
+    {
+     "en": "go",
+     "ipa": "ɡəʊ",
+     "uk": "іти, їхати",
+     "past": "went",
+     "participle": "gone",
+     "regular": false,
+     "ukForms": {
+      "inf": "йти",
+      "ya": "йду",
+      "vin": "йде",
+      "vony": "йдуть",
+      "past": [
+       "йшов",
+       "йшла",
+       "йшло",
+       "йшли"
+      ]
+     }
+    },
+    {
+     "en": "give",
+     "ipa": "ɡɪv",
+     "uk": "давати",
+     "past": "gave",
+     "participle": "given",
+     "regular": false,
+     "ukForms": {
+      "inf": "давати",
+      "ya": "даю",
+      "vin": "дає",
+      "vony": "дають",
+      "past": [
+       "давав",
+       "давала",
+       "давало",
+       "давали"
+      ]
+     }
+    },
+    {
+     "en": "get",
+     "ipa": "ɡet",
+     "uk": "отримувати",
+     "past": "got",
+     "participle": "got",
+     "regular": false,
+     "ukForms": {
+      "inf": "отримувати",
+      "ya": "отримую",
+      "vin": "отримує",
+      "vony": "отримують",
+      "past": [
+       "отримував",
+       "отримувала",
+       "отримувало",
+       "отримували"
+      ]
+     }
+    },
+    {
+     "en": "make",
+     "ipa": "meɪk",
+     "uk": "робити, створювати",
+     "past": "made",
+     "participle": "made",
+     "regular": false,
+     "ukForms": {
+      "inf": "створювати",
+      "ya": "створюю",
+      "vin": "створює",
+      "vony": "створюють",
+      "past": [
+       "створював",
+       "створювала",
+       "створювало",
+       "створювали"
+      ]
+     }
+    },
+    {
+     "en": "teach",
+     "ipa": "tiːtʃ",
+     "uk": "навчати",
+     "past": "taught",
+     "participle": "taught",
+     "regular": false,
+     "ukForms": {
+      "inf": "навчати",
+      "ya": "навчаю",
+      "vin": "навчає",
+      "vony": "навчають",
+      "past": [
+       "навчав",
+       "навчала",
+       "навчало",
+       "навчали"
+      ]
+     }
+    },
+    {
+     "en": "learn",
+     "ipa": "lɜːn",
+     "uk": "вчитися, дізнаватися",
+     "past": "learned",
+     "participle": "learned",
+     "regular": true,
+     "ukForms": {
+      "inf": "вчитися",
+      "ya": "вчуся",
+      "vin": "вчиться",
+      "vony": "вчаться",
+      "past": [
+       "вчився",
+       "вчилася",
+       "вчилося",
+       "вчилися"
+      ]
+     }
+    },
+    {
+     "en": "study",
+     "ipa": "ˈstʌdi",
+     "uk": "вивчати, навчатися",
+     "past": "studied",
+     "participle": "studied",
+     "regular": true,
+     "ukForms": {
+      "inf": "вивчати",
+      "ya": "вивчаю",
+      "vin": "вивчає",
+      "vony": "вивчають",
+      "past": [
+       "вивчав",
+       "вивчала",
+       "вивчало",
+       "вивчали"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Де він працює?",
+     "en": [
+      "Where does he work?"
+     ]
+    },
+    {
+     "uk": "Коли вони приїхали?",
+     "en": [
+      "When did they come?"
+     ]
+    },
+    {
+     "uk": "Чому ти вчиш англійську?",
+     "en": [
+      "Why do you study English?"
+     ]
+    },
+    {
+     "uk": "Хто зробив це?",
+     "en": [
+      "Who made this?",
+      "Who did this?"
+     ]
+    },
+    {
+     "uk": "Вона дала мені цю книжку.",
+     "en": [
+      "She gave me this book."
+     ]
+    },
+    {
+     "uk": "Скільки води ти хочеш?",
+     "en": [
+      "How much water do you want?"
+     ]
+    },
+    {
+     "uk": "Він не навчає дітей.",
+     "en": [
+      "He doesn't teach children."
+     ]
+    },
+    {
+     "uk": "Я отримаю ті листи завтра.",
+     "en": [
+      "I will get those letters tomorrow."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "To be, have, can",
+   "rules": [
+    {
+     "title": "To be: бути",
+     "text": "Українською дієслово «є» часто пропускаємо, англійською воно обов'язкове. Зараз: I am, he/she/it is, you/we/they are. У минулому: was для I, he, she, it та were для you, we, they. У майбутньому: will be. Запитання будуємо без do, просто міняємо місцями.",
+     "examples": [
+      {
+       "en": "She is at home.",
+       "uk": "Вона вдома."
+      },
+      {
+       "en": "Were you busy?",
+       "uk": "Ви були зайняті?"
+      },
+      {
+       "en": "It won't be difficult.",
+       "uk": "Це не буде важко."
+      }
+     ]
+    },
+    {
+     "title": "Скорочення",
+     "text": "У розмові майже завжди скорочуємо: I'm, he's, she's, it's, we're, you're, they're, isn't, aren't, wasn't, weren't.",
+     "examples": [
+      {
+       "en": "They aren't ready.",
+       "uk": "Вони не готові."
+      }
+     ]
+    },
+    {
+     "title": "To do: робити і допомагати",
+     "text": "Do – це і самостійне «робити», і помічник для запитань та заперечень. Обидва можуть стояти поруч. З be та модальними помічник do не потрібен.",
+     "examples": [
+      {
+       "en": "What do you do?",
+       "uk": "Чим ви займаєтесь?"
+      },
+      {
+       "en": "She doesn't do it alone.",
+       "uk": "Вона не робить це сама."
+      }
+     ]
+    },
+    {
+     "title": "To have: мати",
+     "text": "Українською кажемо «у мене є», а англійською I have. Для he, she, it – has, у минулому – had. З деякими словами have втрачає значення «мати»: have a rest – відпочити, have breakfast – снідати, have a bite – перекусити.",
+     "examples": [
+      {
+       "en": "He has two children.",
+       "uk": "У нього двоє дітей."
+      },
+      {
+       "en": "We didn't have time.",
+       "uk": "У нас не було часу."
+      },
+      {
+       "en": "Let's have a rest.",
+       "uk": "Відпочиньмо."
+      }
+     ]
+    },
+    {
+     "title": "Have to: доводиться",
+     "text": "Have to + дія – мушу через обставини. Змінюється як звичайне дієслово, тому запитання з do. Замінює must у минулому й майбутньому.",
+     "examples": [
+      {
+       "en": "I have to get up early.",
+       "uk": "Мені доводиться рано вставати."
+      },
+      {
+       "en": "Do you have to go?",
+       "uk": "Тобі треба йти?"
+      },
+      {
+       "en": "We had to wait.",
+       "uk": "Нам довелося чекати."
+      }
+     ]
+    },
+    {
+     "title": "Have + третя форма",
+     "text": "Дія завершена, і важливий результат на зараз, а не коли саме це було. Тут достатньо впізнавати цю форму.",
+     "examples": [
+      {
+       "en": "I have finished.",
+       "uk": "Я вже закінчив."
+      },
+      {
+       "en": "She has lost her keys.",
+       "uk": "Вона загубила ключі."
+      }
+     ]
+    },
+    {
+     "title": "Модальні: три правила",
+     "text": "Can, must, may, should показують ставлення до дії. Після них дієслово без to, для he та she немає -s, запитання й заперечення без do.",
+     "examples": [
+      {
+       "en": "He can drive.",
+       "uk": "Він уміє водити."
+      },
+      {
+       "en": "Should we call her?",
+       "uk": "Нам варто їй подзвонити?"
+      }
+     ]
+    },
+    {
+     "title": "Can, could, be able to",
+     "text": "Can – можу, вмію, дозволено. Cannot пишемо разом, скорочено can't, часто це заборона. У минулому could, у майбутньому will be able to. Could you…? – ще й ввічливе прохання.",
+     "examples": [
+      {
+       "en": "You can't park here.",
+       "uk": "Тут не можна паркуватися."
+      },
+      {
+       "en": "I couldn't sleep.",
+       "uk": "Я не міг заснути."
+      },
+      {
+       "en": "We will be able to help.",
+       "uk": "Ми зможемо допомогти."
+      },
+      {
+       "en": "Could you repeat that?",
+       "uk": "Чи не могли б ви повторити?"
+      }
+     ]
+    },
+    {
+     "title": "Must, mustn't, needn't",
+     "text": "Must – мушу, або «мабуть, так і є». Mustn't – заборонено. Needn't або don't have to – не обов'язково. Не плутайте два останні.",
+     "examples": [
+      {
+       "en": "You must see this.",
+       "uk": "Ти мусиш це побачити."
+      },
+      {
+       "en": "He must be tired.",
+       "uk": "Він, мабуть, утомився."
+      },
+      {
+       "en": "You mustn't tell him.",
+       "uk": "Не можна йому казати."
+      },
+      {
+       "en": "You needn't wait.",
+       "uk": "Можеш не чекати."
+      }
+     ]
+    },
+    {
+     "title": "May, might, should",
+     "text": "May і might – можливо, might трохи менш певно. May I…? – ввічливе «можна?». Should – порада, м'якше за must.",
+     "examples": [
+      {
+       "en": "It may rain today.",
+       "uk": "Сьогодні може піти дощ."
+      },
+      {
+       "en": "She might be at work.",
+       "uk": "Можливо, вона на роботі."
+      },
+      {
+       "en": "You should rest.",
+       "uk": "Тобі варто відпочити."
+      }
+     ]
+    },
+    {
+     "title": "Like і need: хто підмет",
+     "text": "Українською кажемо «мені подобається», «мені потрібно». Англійською на перше місце ставимо того, кому подобається чи потрібно. Дія далі йде з to, а після like можна й форму на -ing.",
+     "examples": [
+      {
+       "en": "I like this city.",
+       "uk": "Мені подобається це місто."
+      },
+      {
+       "en": "She needs a new laptop.",
+       "uk": "Їй потрібен новий ноутбук."
+      },
+      {
+       "en": "I need to buy a ticket.",
+       "uk": "Мені треба купити квиток."
+      }
+     ]
+    },
+    {
+     "title": "Короткі відповіді",
+     "text": "Не повторюємо все дієслово, а беремо помічника із запитання: do, does, did, am, is, are, was, can, will. На запитання «хто?» теж відповідаємо коротко.",
+     "examples": [
+      {
+       "en": "Do you like coffee? – Yes, I do.",
+       "uk": "Любите каву? – Так."
+      },
+      {
+       "en": "Can he swim? – No, he can't.",
+       "uk": "Він уміє плавати? – Ні."
+      },
+      {
+       "en": "Who wants tea? – I do.",
+       "uk": "Хто хоче чаю? – Я."
+      },
+      {
+       "en": "Who was at home? – We were.",
+       "uk": "Хто був удома? – Ми."
+      }
+     ]
+    }
+   ],
+   "topics": [],
+   "verbs": [
+    {
+     "en": "do",
+     "ipa": "duː",
+     "uk": "робити",
+     "past": "did",
+     "participle": "done",
+     "regular": false,
+     "ukForms": {
+      "inf": "робити",
+      "ya": "роблю",
+      "vin": "робить",
+      "vony": "роблять",
+      "past": [
+       "робив",
+       "робила",
+       "робило",
+       "робили"
+      ]
+     }
+    },
+    {
+     "en": "have",
+     "ipa": "hæv",
+     "uk": "мати",
+     "past": "had",
+     "participle": "had",
+     "regular": false,
+     "ukForms": {
+      "inf": "мати",
+      "ya": "маю",
+      "vin": "має",
+      "vony": "мають",
+      "past": [
+       "мав",
+       "мала",
+       "мало",
+       "мали"
+      ]
+     }
+    },
+    {
+     "en": "like",
+     "ipa": "laɪk",
+     "uk": "подобатися, любити",
+     "past": "liked",
+     "participle": "liked",
+     "regular": true,
+     "ukForms": {
+      "inf": "любити",
+      "ya": "люблю",
+      "vin": "любить",
+      "vony": "люблять",
+      "past": [
+       "любив",
+       "любила",
+       "любило",
+       "любили"
+      ]
+     }
+    },
+    {
+     "en": "need",
+     "ipa": "niːd",
+     "uk": "потребувати",
+     "past": "needed",
+     "participle": "needed",
+     "regular": true,
+     "ukForms": {
+      "inf": "потребувати",
+      "ya": "потребую",
+      "vin": "потребує",
+      "vony": "потребують",
+      "past": [
+       "потребував",
+       "потребувала",
+       "потребувало",
+       "потребували"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Я інженер.",
+     "en": [
+      "I am an engineer."
+     ]
+    },
+    {
+     "uk": "Вони були вдома?",
+     "en": [
+      "Were they at home?"
+     ]
+    },
+    {
+     "uk": "Він не вміє плавати.",
+     "en": [
+      "He can't swim."
+     ]
+    },
+    {
+     "uk": "Мені потрібна допомога.",
+     "en": [
+      "I need help."
+     ]
+    },
+    {
+     "uk": "У неї є машина.",
+     "en": [
+      "She has a car."
+     ]
+    },
+    {
+     "uk": "Завтра буде тепло.",
+     "en": [
+      "It will be warm tomorrow."
+     ]
+    },
+    {
+     "uk": "Що ти робиш у суботу?",
+     "en": [
+      "What do you do on Saturday?"
+     ]
+    },
+    {
+     "uk": "Ми не були готові.",
+     "en": [
+      "We weren't ready."
+     ]
+    },
+    {
+     "uk": "Мені довелося піти.",
+     "en": [
+      "I had to leave."
+     ]
+    },
+    {
+     "uk": "Вона зможе прийти завтра.",
+     "en": [
+      "She will be able to come tomorrow."
+     ]
+    },
+    {
+     "uk": "Не могли б ви мені допомогти?",
+     "en": [
+      "Could you help me?"
+     ]
+    },
+    {
+     "uk": "Тобі варто поспати.",
+     "en": [
+      "You should sleep."
+     ]
+    },
+    {
+     "uk": "Він, мабуть, удома.",
+     "en": [
+      "He must be at home."
+     ]
+    },
+    {
+     "uk": "Їй подобається цей фільм.",
+     "en": [
+      "She likes this film."
+     ]
+    },
+    {
+     "uk": "Можливо, вони запізняться.",
+     "en": [
+      "They may be late."
+     ]
+    },
+    {
+     "uk": "Ти вмієш танцювати? – Ні.",
+     "en": [
+      "Can you dance? – No, I can't."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Іменники та артиклі",
+   "rules": [
+    {
+     "title": "A, an, the",
+     "text": "A або an – один із багатьох, згадуємо вперше. An ставимо перед голосним звуком. The – той самий, про який обоє знаємо. З множиною й незлічуваними, коли говоримо загалом, артикля немає.",
+     "examples": [
+      {
+       "en": "I bought a phone. The phone is good.",
+       "uk": "Я купив телефон. Телефон хороший."
+      },
+      {
+       "en": "It took an hour.",
+       "uk": "Це зайняло годину."
+      },
+      {
+       "en": "I like music.",
+       "uk": "Я люблю музику."
+      }
+     ]
+    },
+    {
+     "title": "Множина",
+     "text": "Зазвичай -s. Після s, x, sh, ch – -es: class – classes. Приголосна + y дає -ies: city – cities.",
+     "examples": [
+      {
+       "en": "These cities are big.",
+       "uk": "Ці міста великі."
+      }
+     ]
+    },
+    {
+     "title": "Особлива множина",
+     "text": "man – men, woman – women, child – children, foot – feet, tooth – teeth, mouse – mice, person – people. Не змінюються: sheep, deer. Лише у множині: glasses (окуляри), clothes, scissors, scales.",
+     "examples": [
+      {
+       "en": "The children are sleeping.",
+       "uk": "Діти сплять."
+      },
+      {
+       "en": "My glasses are on the table.",
+       "uk": "Мої окуляри на столі."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Захоплення",
+     "words": [
+      {
+       "en": "sport",
+       "ipa": "spɔːt",
+       "uk": "спорт"
+      },
+      {
+       "en": "dancing",
+       "ipa": "ˈdɑːnsɪŋ",
+       "uk": "танці"
+      },
+      {
+       "en": "music",
+       "ipa": "ˈmjuːzɪk",
+       "uk": "музика"
+      },
+      {
+       "en": "painting",
+       "ipa": "ˈpeɪntɪŋ",
+       "uk": "живопис"
+      },
+      {
+       "en": "cinema",
+       "ipa": "ˈsɪnəmə",
+       "uk": "кіно, кінотеатр"
+      },
+      {
+       "en": "theatre",
+       "ipa": "ˈθɪətə",
+       "uk": "театр"
+      },
+      {
+       "en": "fishing",
+       "ipa": "ˈfɪʃɪŋ",
+       "uk": "риболовля"
+      },
+      {
+       "en": "go hunting",
+       "ipa": "ɡəʊ ˈhʌntɪŋ",
+       "uk": "ходити на полювання"
+      },
+      {
+       "en": "pets",
+       "ipa": "pets",
+       "uk": "домашні тварини"
+      },
+      {
+       "en": "collect",
+       "ipa": "kəˈlekt",
+       "uk": "колекціонувати"
+      },
+      {
+       "en": "ski",
+       "ipa": "skiː",
+       "uk": "кататися на лижах"
+      },
+      {
+       "en": "riding",
+       "ipa": "ˈraɪdɪŋ",
+       "uk": "верхова їзда"
+      },
+      {
+       "en": "play the guitar",
+       "ipa": "pleɪ ðə ɡɪˈtɑː",
+       "uk": "грати на гітарі"
+      },
+      {
+       "en": "cooking",
+       "ipa": "ˈkʊkɪŋ",
+       "uk": "приготування їжі"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "know",
+     "ipa": "nəʊ",
+     "uk": "знати",
+     "past": "knew",
+     "participle": "known",
+     "regular": false,
+     "ukForms": {
+      "inf": "знати",
+      "ya": "знаю",
+      "vin": "знає",
+      "vony": "знають",
+      "past": [
+       "знав",
+       "знала",
+       "знало",
+       "знали"
+      ]
+     }
+    },
+    {
+     "en": "understand",
+     "ipa": "ˌʌndəˈstænd",
+     "uk": "розуміти",
+     "past": "understood",
+     "participle": "understood",
+     "regular": false,
+     "ukForms": {
+      "inf": "розуміти",
+      "ya": "розумію",
+      "vin": "розуміє",
+      "vony": "розуміють",
+      "past": [
+       "розумів",
+       "розуміла",
+       "розуміло",
+       "розуміли"
+      ]
+     }
+    },
+    {
+     "en": "write",
+     "ipa": "raɪt",
+     "uk": "писати",
+     "past": "wrote",
+     "participle": "written",
+     "regular": false,
+     "ukForms": {
+      "inf": "писати",
+      "ya": "пишу",
+      "vin": "пише",
+      "vony": "пишуть",
+      "past": [
+       "писав",
+       "писала",
+       "писало",
+       "писали"
+      ]
+     }
+    },
+    {
+     "en": "read",
+     "ipa": "riːd",
+     "uk": "читати",
+     "past": "read",
+     "participle": "read",
+     "regular": false,
+     "ukForms": {
+      "inf": "читати",
+      "ya": "читаю",
+      "vin": "читає",
+      "vony": "читають",
+      "past": [
+       "читав",
+       "читала",
+       "читало",
+       "читали"
+      ]
+     }
+    },
+    {
+     "en": "take",
+     "ipa": "teɪk",
+     "uk": "брати",
+     "past": "took",
+     "participle": "taken",
+     "regular": false,
+     "ukForms": {
+      "inf": "брати",
+      "ya": "беру",
+      "vin": "бере",
+      "vony": "беруть",
+      "past": [
+       "брав",
+       "брала",
+       "брало",
+       "брали"
+      ]
+     }
+    },
+    {
+     "en": "put",
+     "ipa": "pʊt",
+     "uk": "класти, ставити",
+     "past": "put",
+     "participle": "put",
+     "regular": false,
+     "ukForms": {
+      "inf": "класти",
+      "ya": "кладу",
+      "vin": "кладе",
+      "vony": "кладуть",
+      "past": [
+       "клав",
+       "клала",
+       "клало",
+       "клали"
+      ]
+     }
+    },
+    {
+     "en": "open",
+     "ipa": "ˈəʊpən",
+     "uk": "відчиняти, відкривати",
+     "past": "opened",
+     "participle": "opened",
+     "regular": true,
+     "ukForms": {
+      "inf": "відкривати",
+      "ya": "відкриваю",
+      "vin": "відкриває",
+      "vony": "відкривають",
+      "past": [
+       "відкривав",
+       "відкривала",
+       "відкривало",
+       "відкривали"
+      ]
+     }
+    },
+    {
+     "en": "close",
+     "ipa": "kləʊz",
+     "uk": "зачиняти, закривати",
+     "past": "closed",
+     "participle": "closed",
+     "regular": true,
+     "ukForms": {
+      "inf": "закривати",
+      "ya": "закриваю",
+      "vin": "закриває",
+      "vony": "закривають",
+      "past": [
+       "закривав",
+       "закривала",
+       "закривало",
+       "закривали"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Я написав листа.",
+     "en": [
+      "I wrote a letter."
+     ]
+    },
+    {
+     "uk": "Лист був довгий.",
+     "en": [
+      "The letter was long."
+     ]
+    },
+    {
+     "uk": "Ти розумієш мене?",
+     "en": [
+      "Do you understand me?"
+     ]
+    },
+    {
+     "uk": "Вона не знає цих людей.",
+     "en": [
+      "She doesn't know these people."
+     ]
+    },
+    {
+     "uk": "Він узяв парасолю.",
+     "en": [
+      "He took an umbrella."
+     ]
+    },
+    {
+     "uk": "Зачини двері, будь ласка.",
+     "en": [
+      "Close the door, please."
+     ]
+    },
+    {
+     "uk": "Діти люблять спорт.",
+     "en": [
+      "Children like sport."
+     ]
+    },
+    {
+     "uk": "Де ти поклав ключі?",
+     "en": [
+      "Where did you put the keys?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Прийменники",
+   "rules": [
+    {
+     "title": "Де",
+     "text": "In – всередині, on – на поверхні, under – під, over – над, behind – позаду, in front of – перед, by або next to – поруч, between – між.",
+     "examples": [
+      {
+       "en": "The keys are under the book.",
+       "uk": "Ключі під книжкою."
+      },
+      {
+       "en": "The car is in front of the house.",
+       "uk": "Машина перед будинком."
+      }
+     ]
+    },
+    {
+     "title": "Куди і звідки",
+     "text": "To – напрям, from – звідки. Перед home прийменник не потрібен.",
+     "examples": [
+      {
+       "en": "We're going to the airport.",
+       "uk": "Ми їдемо в аеропорт."
+      },
+      {
+       "en": "I'm from Ukraine.",
+       "uk": "Я з України."
+      },
+      {
+       "en": "She went home.",
+       "uk": "Вона пішла додому."
+      }
+     ]
+    },
+    {
+     "title": "З ким, для кого, про що",
+     "text": "With – з, without – без, for – для, about – про, of – чий або чого. Після прийменника кажемо me, him, her, us, them.",
+     "examples": [
+      {
+       "en": "Come with me.",
+       "uk": "Ходімо зі мною."
+      },
+      {
+       "en": "He told us about it.",
+       "uk": "Він розповів нам про це."
+      }
+     ]
+    },
+    {
+     "title": "Дієслова зі своїм прийменником",
+     "text": "Вчимо разом: look at – дивитися на, look for – шукати, listen to – слухати, wait for – чекати на.",
+     "examples": [
+      {
+       "en": "I'm waiting for you.",
+       "uk": "Я чекаю на тебе."
+      },
+      {
+       "en": "What are you looking for?",
+       "uk": "Що ти шукаєш?"
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Прийменники",
+     "words": [
+      {
+       "en": "over",
+       "ipa": "ˈəʊvə",
+       "uk": "над"
+      },
+      {
+       "en": "on",
+       "ipa": "ɒn",
+       "uk": "на"
+      },
+      {
+       "en": "in",
+       "ipa": "ɪn",
+       "uk": "в, усередині"
+      },
+      {
+       "en": "behind",
+       "ipa": "bɪˈhaɪnd",
+       "uk": "за, позаду"
+      },
+      {
+       "en": "in front of",
+       "ipa": "ɪn ˈfrʌnt əv",
+       "uk": "перед"
+      },
+      {
+       "en": "by",
+       "ipa": "baɪ",
+       "uk": "біля, поруч"
+      },
+      {
+       "en": "between",
+       "ipa": "bɪˈtwiːn",
+       "uk": "між"
+      },
+      {
+       "en": "under",
+       "ipa": "ˈʌndə",
+       "uk": "під"
+      },
+      {
+       "en": "to",
+       "ipa": "tuː",
+       "uk": "до, в"
+      },
+      {
+       "en": "from",
+       "ipa": "frɒm",
+       "uk": "з, від"
+      },
+      {
+       "en": "with",
+       "ipa": "wɪð",
+       "uk": "з"
+      },
+      {
+       "en": "without",
+       "ipa": "wɪˈðaʊt",
+       "uk": "без"
+      },
+      {
+       "en": "about",
+       "ipa": "əˈbaʊt",
+       "uk": "про"
+      },
+      {
+       "en": "for",
+       "ipa": "fɔː",
+       "uk": "для"
+      }
+     ]
+    },
+    {
+     "title": "Подорожі",
+     "words": [
+      {
+       "en": "trip",
+       "ipa": "trɪp",
+       "uk": "поїздка"
+      },
+      {
+       "en": "flight",
+       "ipa": "flaɪt",
+       "uk": "рейс"
+      },
+      {
+       "en": "ticket",
+       "ipa": "ˈtɪkɪt",
+       "uk": "квиток"
+      },
+      {
+       "en": "boarding pass",
+       "ipa": "ˈbɔːdɪŋ pɑːs",
+       "uk": "посадковий талон"
+      },
+      {
+       "en": "railway station",
+       "ipa": "ˈreɪlweɪ ˌsteɪʃn",
+       "uk": "вокзал"
+      },
+      {
+       "en": "train",
+       "ipa": "treɪn",
+       "uk": "поїзд"
+      },
+      {
+       "en": "airport",
+       "ipa": "ˈeəpɔːt",
+       "uk": "аеропорт"
+      },
+      {
+       "en": "plane",
+       "ipa": "pleɪn",
+       "uk": "літак"
+      },
+      {
+       "en": "port",
+       "ipa": "pɔːt",
+       "uk": "порт"
+      },
+      {
+       "en": "ship",
+       "ipa": "ʃɪp",
+       "uk": "корабель"
+      },
+      {
+       "en": "hotel",
+       "ipa": "həʊˈtel",
+       "uk": "готель"
+      },
+      {
+       "en": "reception desk",
+       "ipa": "rɪˈsepʃn desk",
+       "uk": "стійка реєстрації"
+      },
+      {
+       "en": "suitcase",
+       "ipa": "ˈsuːtkeɪs",
+       "uk": "валіза"
+      },
+      {
+       "en": "backpack",
+       "ipa": "ˈbækpæk",
+       "uk": "рюкзак"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "travel",
+     "ipa": "ˈtrævl",
+     "uk": "подорожувати",
+     "past": "travelled",
+     "participle": "travelled",
+     "regular": true,
+     "ukForms": {
+      "inf": "подорожувати",
+      "ya": "подорожую",
+      "vin": "подорожує",
+      "vony": "подорожують",
+      "past": [
+       "подорожував",
+       "подорожувала",
+       "подорожувало",
+       "подорожували"
+      ]
+     }
+    },
+    {
+     "en": "walk",
+     "ipa": "wɔːk",
+     "uk": "гуляти, йти пішки",
+     "past": "walked",
+     "participle": "walked",
+     "regular": true,
+     "ukForms": {
+      "inf": "гуляти",
+      "ya": "гуляю",
+      "vin": "гуляє",
+      "vony": "гуляють",
+      "past": [
+       "гуляв",
+       "гуляла",
+       "гуляло",
+       "гуляли"
+      ]
+     }
+    },
+    {
+     "en": "wait",
+     "ipa": "weɪt",
+     "uk": "чекати",
+     "past": "waited",
+     "participle": "waited",
+     "regular": true,
+     "ukForms": {
+      "inf": "чекати",
+      "ya": "чекаю",
+      "vin": "чекає",
+      "vony": "чекають",
+      "past": [
+       "чекав",
+       "чекала",
+       "чекало",
+       "чекали"
+      ]
+     }
+    },
+    {
+     "en": "meet",
+     "ipa": "miːt",
+     "uk": "зустрічати, знайомитися",
+     "past": "met",
+     "participle": "met",
+     "regular": false,
+     "ukForms": {
+      "inf": "зустрічати",
+      "ya": "зустрічаю",
+      "vin": "зустрічає",
+      "vony": "зустрічають",
+      "past": [
+       "зустрічав",
+       "зустрічала",
+       "зустрічало",
+       "зустрічали"
+      ]
+     }
+    },
+    {
+     "en": "see",
+     "ipa": "siː",
+     "uk": "бачити",
+     "past": "saw",
+     "participle": "seen",
+     "regular": false,
+     "ukForms": {
+      "inf": "бачити",
+      "ya": "бачу",
+      "vin": "бачить",
+      "vony": "бачать",
+      "past": [
+       "бачив",
+       "бачила",
+       "бачило",
+       "бачили"
+      ]
+     }
+    },
+    {
+     "en": "look",
+     "ipa": "lʊk",
+     "uk": "дивитися",
+     "past": "looked",
+     "participle": "looked",
+     "regular": true,
+     "ukForms": {
+      "inf": "дивитися",
+      "ya": "дивлюся",
+      "vin": "дивиться",
+      "vony": "дивляться",
+      "past": [
+       "дивився",
+       "дивилася",
+       "дивилося",
+       "дивилися"
+      ]
+     }
+    },
+    {
+     "en": "listen",
+     "ipa": "ˈlɪsn",
+     "uk": "слухати",
+     "past": "listened",
+     "participle": "listened",
+     "regular": true,
+     "ukForms": {
+      "inf": "слухати",
+      "ya": "слухаю",
+      "vin": "слухає",
+      "vony": "слухають",
+      "past": [
+       "слухав",
+       "слухала",
+       "слухало",
+       "слухали"
+      ]
+     }
+    },
+    {
+     "en": "hear",
+     "ipa": "hɪə",
+     "uk": "чути",
+     "past": "heard",
+     "participle": "heard",
+     "regular": false,
+     "ukForms": {
+      "inf": "чути",
+      "ya": "чую",
+      "vin": "чує",
+      "vony": "чують",
+      "past": [
+       "чув",
+       "чула",
+       "чуло",
+       "чули"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Я чекаю на поїзд.",
+     "en": [
+      "I'm waiting for the train.",
+      "I am waiting for a train."
+     ]
+    },
+    {
+     "uk": "Вона поїхала без мене.",
+     "en": [
+      "She went without me."
+     ]
+    },
+    {
+     "uk": "Ми зустрілися в аеропорту.",
+     "en": [
+      "We met at the airport."
+     ]
+    },
+    {
+     "uk": "Паспорт у рюкзаку.",
+     "en": [
+      "The passport is in the backpack."
+     ]
+    },
+    {
+     "uk": "Ти чуєш мене?",
+     "en": [
+      "Do you hear me?"
+     ]
+    },
+    {
+     "uk": "Він не слухає нас.",
+     "en": [
+      "He doesn't listen to us."
+     ]
+    },
+    {
+     "uk": "Готель між банком і парком.",
+     "en": [
+      "The hotel is between the bank and the park."
+     ]
+    },
+    {
+     "uk": "Вони подорожуватимуть зі мною.",
+     "en": [
+      "They will travel with me."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "There is, there are",
+   "rules": [
+    {
+     "title": "Чий",
+     "text": "My, your, his, her, its, our, their. Окремого слова «свій» немає, щоразу уточнюємо чий.",
+     "examples": [
+      {
+       "en": "I lost my phone.",
+       "uk": "Я загубив свій телефон."
+      },
+      {
+       "en": "She is with her brother.",
+       "uk": "Вона зі своїм братом."
+      }
+     ]
+    },
+    {
+     "title": "Сам",
+     "text": "Myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. By myself – самостійно.",
+     "examples": [
+      {
+       "en": "He did it himself.",
+       "uk": "Він зробив це сам."
+      },
+      {
+       "en": "I live by myself.",
+       "uk": "Я живу сам."
+      }
+     ]
+    },
+    {
+     "title": "Там є",
+     "text": "Коли повідомляємо, що десь щось є, починаємо з there is або there are. У минулому there was, there were, у майбутньому there will be. У запитанні міняємо місцями.",
+     "examples": [
+      {
+       "en": "There is a café near the office.",
+       "uk": "Біля офісу є кафе."
+      },
+      {
+       "en": "There were many people there.",
+       "uk": "Там було багато людей."
+      },
+      {
+       "en": "Is there a problem? – No, there isn't.",
+       "uk": "Є проблема? – Ні."
+      }
+     ]
+    },
+    {
+     "title": "There is чи The … is",
+     "text": "Про щось нове кажемо There is. Про вже відоме починаємо з самого предмета.",
+     "examples": [
+      {
+       "en": "There is a bag on the chair.",
+       "uk": "На стільці лежить якась сумка."
+      },
+      {
+       "en": "The bag is on the chair.",
+       "uk": "Сумка (та сама) на стільці."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Місце навчання та роботи",
+     "words": [
+      {
+       "en": "office",
+       "ipa": "ˈɒfɪs",
+       "uk": "офіс"
+      },
+      {
+       "en": "plant",
+       "ipa": "plɑːnt",
+       "uk": "завод"
+      },
+      {
+       "en": "school",
+       "ipa": "skuːl",
+       "uk": "школа"
+      },
+      {
+       "en": "university",
+       "ipa": "ˌjuːnɪˈvɜːsəti",
+       "uk": "університет"
+      },
+      {
+       "en": "bank",
+       "ipa": "bæŋk",
+       "uk": "банк"
+      },
+      {
+       "en": "hospital",
+       "ipa": "ˈhɒspɪtl",
+       "uk": "лікарня"
+      },
+      {
+       "en": "café",
+       "ipa": "ˈkæfeɪ",
+       "uk": "кафе"
+      },
+      {
+       "en": "restaurant",
+       "ipa": "ˈrestrɒnt",
+       "uk": "ресторан"
+      },
+      {
+       "en": "shop",
+       "ipa": "ʃɒp",
+       "uk": "магазин"
+      },
+      {
+       "en": "shopping centre",
+       "ipa": "ˈʃɒpɪŋ ˌsentə",
+       "uk": "торговий центр"
+      },
+      {
+       "en": "police",
+       "ipa": "pəˈliːs",
+       "uk": "поліція"
+      },
+      {
+       "en": "studio",
+       "ipa": "ˈstjuːdiəʊ",
+       "uk": "студія"
+      },
+      {
+       "en": "factory",
+       "ipa": "ˈfæktri",
+       "uk": "фабрика"
+      },
+      {
+       "en": "construction site",
+       "ipa": "kənˈstrʌkʃn saɪt",
+       "uk": "будівництво, будмайданчик"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "advise",
+     "ipa": "ədˈvaɪz",
+     "uk": "радити",
+     "past": "advised",
+     "participle": "advised",
+     "regular": true,
+     "ukForms": {
+      "inf": "радити",
+      "ya": "раджу",
+      "vin": "радить",
+      "vony": "радять",
+      "past": [
+       "радив",
+       "радила",
+       "радило",
+       "радили"
+      ]
+     }
+    },
+    {
+     "en": "speak",
+     "ipa": "spiːk",
+     "uk": "говорити, розмовляти",
+     "past": "spoke",
+     "participle": "spoken",
+     "regular": false,
+     "ukForms": {
+      "inf": "розмовляти",
+      "ya": "розмовляю",
+      "vin": "розмовляє",
+      "vony": "розмовляють",
+      "past": [
+       "розмовляв",
+       "розмовляла",
+       "розмовляло",
+       "розмовляли"
+      ]
+     }
+    },
+    {
+     "en": "tell",
+     "ipa": "tel",
+     "uk": "розповідати, казати комусь",
+     "past": "told",
+     "participle": "told",
+     "regular": false,
+     "ukForms": {
+      "inf": "розповідати",
+      "ya": "розповідаю",
+      "vin": "розповідає",
+      "vony": "розповідають",
+      "past": [
+       "розповідав",
+       "розповідала",
+       "розповідало",
+       "розповідали"
+      ]
+     }
+    },
+    {
+     "en": "say",
+     "ipa": "seɪ",
+     "uk": "сказати",
+     "past": "said",
+     "participle": "said",
+     "regular": false,
+     "ukForms": {
+      "inf": "казати",
+      "ya": "кажу",
+      "vin": "каже",
+      "vony": "кажуть",
+      "past": [
+       "казав",
+       "казала",
+       "казало",
+       "казали"
+      ]
+     }
+    },
+    {
+     "en": "ask",
+     "ipa": "ɑːsk",
+     "uk": "питати, просити",
+     "past": "asked",
+     "participle": "asked",
+     "regular": true,
+     "ukForms": {
+      "inf": "питати",
+      "ya": "питаю",
+      "vin": "питає",
+      "vony": "питають",
+      "past": [
+       "питав",
+       "питала",
+       "питало",
+       "питали"
+      ]
+     }
+    },
+    {
+     "en": "answer",
+     "ipa": "ˈɑːnsə",
+     "uk": "відповідати",
+     "past": "answered",
+     "participle": "answered",
+     "regular": true,
+     "ukForms": {
+      "inf": "відповідати",
+      "ya": "відповідаю",
+      "vin": "відповідає",
+      "vony": "відповідають",
+      "past": [
+       "відповідав",
+       "відповідала",
+       "відповідало",
+       "відповідали"
+      ]
+     }
+    },
+    {
+     "en": "propose",
+     "ipa": "prəˈpəʊz",
+     "uk": "пропонувати",
+     "past": "proposed",
+     "participle": "proposed",
+     "regular": true,
+     "ukForms": {
+      "inf": "пропонувати",
+      "ya": "пропоную",
+      "vin": "пропонує",
+      "vony": "пропонують",
+      "past": [
+       "пропонував",
+       "пропонувала",
+       "пропонувало",
+       "пропонували"
+      ]
+     }
+    },
+    {
+     "en": "discuss",
+     "ipa": "dɪˈskʌs",
+     "uk": "обговорювати",
+     "past": "discussed",
+     "participle": "discussed",
+     "regular": true,
+     "ukForms": {
+      "inf": "обговорювати",
+      "ya": "обговорюю",
+      "vin": "обговорює",
+      "vony": "обговорюють",
+      "past": [
+       "обговорював",
+       "обговорювала",
+       "обговорювало",
+       "обговорювали"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "У місті є університет.",
+     "en": [
+      "There is a university in the city."
+     ]
+    },
+    {
+     "uk": "Тут немає магазинів.",
+     "en": [
+      "There aren't any shops here.",
+      "There are no shops here."
+     ]
+    },
+    {
+     "uk": "Вона розповіла нам про свою роботу.",
+     "en": [
+      "She told us about her job."
+     ]
+    },
+    {
+     "uk": "Ти говориш англійською?",
+     "en": [
+      "Do you speak English?"
+     ]
+    },
+    {
+     "uk": "Ми обговорили їхній план.",
+     "en": [
+      "We discussed their plan."
+     ]
+    },
+    {
+     "uk": "Що він сказав?",
+     "en": [
+      "What did he say?"
+     ]
+    },
+    {
+     "uk": "Там був ресторан?",
+     "en": [
+      "Was there a restaurant there?"
+     ]
+    },
+    {
+     "uk": "Я зроблю це сам.",
+     "en": [
+      "I will do it myself."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Прикметники та порівняння",
+   "rules": [
+    {
+     "title": "Прикметник не змінюється",
+     "text": "Один вигляд для всіх родів і чисел, стоїть перед іменником: a new car, new cars.",
+     "examples": [
+      {
+       "en": "These are interesting books.",
+       "uk": "Це цікаві книжки."
+      }
+     ]
+    },
+    {
+     "title": "Короткі слова",
+     "text": "Додаємо -er і -est. Коротка голосна подвоює приголосну: big – bigger. Кінцеве y стає i: busy – busier. Порівнюємо з than, перед найвищим ступенем the.",
+     "examples": [
+      {
+       "en": "This road is shorter.",
+       "uk": "Ця дорога коротша."
+      },
+      {
+       "en": "He is taller than me.",
+       "uk": "Він вищий за мене."
+      },
+      {
+       "en": "It was the hottest day.",
+       "uk": "Це був найспекотніший день."
+      }
+     ]
+    },
+    {
+     "title": "Довгі слова",
+     "text": "Беремо more і the most.",
+     "examples": [
+      {
+       "en": "This task is more difficult.",
+       "uk": "Це завдання складніше."
+      },
+      {
+       "en": "It's the most interesting part.",
+       "uk": "Це найцікавіша частина."
+      }
+     ]
+    },
+    {
+     "title": "Винятки",
+     "text": "good – better – the best, bad – worse – the worst, far – further – the furthest.",
+     "examples": [
+      {
+       "en": "This version is better.",
+       "uk": "Ця версія краща."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Прикметники",
+     "words": [
+      {
+       "en": "good",
+       "ipa": "ɡʊd",
+       "uk": "хороший"
+      },
+      {
+       "en": "bad",
+       "ipa": "bæd",
+       "uk": "поганий"
+      },
+      {
+       "en": "boring",
+       "ipa": "ˈbɔːrɪŋ",
+       "uk": "нудний"
+      },
+      {
+       "en": "interesting",
+       "ipa": "ˈɪntrəstɪŋ",
+       "uk": "цікавий"
+      },
+      {
+       "en": "simple",
+       "ipa": "ˈsɪmpl",
+       "uk": "простий"
+      },
+      {
+       "en": "difficult",
+       "ipa": "ˈdɪfɪkəlt",
+       "uk": "складний"
+      },
+      {
+       "en": "easy",
+       "ipa": "ˈiːzi",
+       "uk": "легкий"
+      },
+      {
+       "en": "heavy",
+       "ipa": "ˈhevi",
+       "uk": "важкий (про вагу)"
+      },
+      {
+       "en": "long",
+       "ipa": "lɒŋ",
+       "uk": "довгий"
+      },
+      {
+       "en": "short",
+       "ipa": "ʃɔːt",
+       "uk": "короткий"
+      },
+      {
+       "en": "happy",
+       "ipa": "ˈhæpi",
+       "uk": "щасливий"
+      },
+      {
+       "en": "tired",
+       "ipa": "ˈtaɪəd",
+       "uk": "втомлений"
+      },
+      {
+       "en": "different",
+       "ipa": "ˈdɪfrənt",
+       "uk": "різний, інший"
+      },
+      {
+       "en": "other",
+       "ipa": "ˈʌðə",
+       "uk": "інший"
+      },
+      {
+       "en": "foreign",
+       "ipa": "ˈfɒrən",
+       "uk": "іноземний"
+      },
+      {
+       "en": "new",
+       "ipa": "njuː",
+       "uk": "новий"
+      }
+     ]
+    },
+    {
+     "title": "Національності та мови",
+     "words": [
+      {
+       "en": "English",
+       "ipa": "ˈɪŋɡlɪʃ",
+       "uk": "англійський, англійська"
+      },
+      {
+       "en": "British",
+       "ipa": "ˈbrɪtɪʃ",
+       "uk": "британський"
+      },
+      {
+       "en": "Ukrainian",
+       "ipa": "juːˈkreɪniən",
+       "uk": "український, українець"
+      },
+      {
+       "en": "Polish",
+       "ipa": "ˈpəʊlɪʃ",
+       "uk": "польський"
+      },
+      {
+       "en": "German",
+       "ipa": "ˈdʒɜːmən",
+       "uk": "німецький, німець"
+      },
+      {
+       "en": "French",
+       "ipa": "frentʃ",
+       "uk": "французький"
+      },
+      {
+       "en": "Spanish",
+       "ipa": "ˈspænɪʃ",
+       "uk": "іспанський"
+      },
+      {
+       "en": "American",
+       "ipa": "əˈmerɪkən",
+       "uk": "американський, американець"
+      },
+      {
+       "en": "Kazakh",
+       "ipa": "kəˈzæk",
+       "uk": "казахський, казах"
+      },
+      {
+       "en": "Chinese",
+       "ipa": "ˌtʃaɪˈniːz",
+       "uk": "китайський, китаєць"
+      },
+      {
+       "en": "Japanese",
+       "ipa": "ˌdʒæpəˈniːz",
+       "uk": "японський, японець"
+      },
+      {
+       "en": "Brazilian",
+       "ipa": "brəˈzɪliən",
+       "uk": "бразильський, бразилець"
+      },
+      {
+       "en": "Portuguese",
+       "ipa": "ˌpɔːtʃʊˈɡiːz",
+       "uk": "португальський, португалець"
+      },
+      {
+       "en": "Russian",
+       "ipa": "ˈrʌʃn",
+       "uk": "російський, росіянин"
+      }
+     ]
+    },
+    {
+     "title": "Кольори",
+     "words": [
+      {
+       "en": "black",
+       "ipa": "blæk",
+       "uk": "чорний"
+      },
+      {
+       "en": "white",
+       "ipa": "waɪt",
+       "uk": "білий"
+      },
+      {
+       "en": "red",
+       "ipa": "red",
+       "uk": "червоний"
+      },
+      {
+       "en": "green",
+       "ipa": "ɡriːn",
+       "uk": "зелений"
+      },
+      {
+       "en": "blue",
+       "ipa": "bluː",
+       "uk": "синій"
+      },
+      {
+       "en": "yellow",
+       "ipa": "ˈjeləʊ",
+       "uk": "жовтий"
+      },
+      {
+       "en": "grey",
+       "ipa": "ɡreɪ",
+       "uk": "сірий"
+      },
+      {
+       "en": "brown",
+       "ipa": "braʊn",
+       "uk": "коричневий"
+      },
+      {
+       "en": "orange",
+       "ipa": "ˈɒrɪndʒ",
+       "uk": "помаранчевий"
+      },
+      {
+       "en": "pink",
+       "ipa": "pɪŋk",
+       "uk": "рожевий"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "remember",
+     "ipa": "rɪˈmembə",
+     "uk": "пам'ятати, згадувати",
+     "past": "remembered",
+     "participle": "remembered",
+     "regular": true,
+     "ukForms": {
+      "inf": "пам'ятати",
+      "ya": "пам'ятаю",
+      "vin": "пам'ятає",
+      "vony": "пам'ятають",
+      "past": [
+       "пам'ятав",
+       "пам'ятала",
+       "пам'ятало",
+       "пам'ятали"
+      ]
+     }
+    },
+    {
+     "en": "forget",
+     "ipa": "fəˈɡet",
+     "uk": "забувати",
+     "past": "forgot",
+     "participle": "forgotten",
+     "regular": false,
+     "ukForms": {
+      "inf": "забувати",
+      "ya": "забуваю",
+      "vin": "забуває",
+      "vony": "забувають",
+      "past": [
+       "забував",
+       "забувала",
+       "забувало",
+       "забували"
+      ]
+     }
+    },
+    {
+     "en": "stay",
+     "ipa": "steɪ",
+     "uk": "залишатися, зупинятися десь",
+     "past": "stayed",
+     "participle": "stayed",
+     "regular": true,
+     "ukForms": {
+      "inf": "залишатися",
+      "ya": "залишаюся",
+      "vin": "залишається",
+      "vony": "залишаються",
+      "past": [
+       "залишався",
+       "залишалася",
+       "залишалося",
+       "залишалися"
+      ]
+     }
+    },
+    {
+     "en": "leave",
+     "ipa": "liːv",
+     "uk": "іти геть, залишати",
+     "past": "left",
+     "participle": "left",
+     "regular": false,
+     "ukForms": {
+      "inf": "залишати",
+      "ya": "залишаю",
+      "vin": "залишає",
+      "vony": "залишають",
+      "past": [
+       "залишав",
+       "залишала",
+       "залишало",
+       "залишали"
+      ]
+     }
+    },
+    {
+     "en": "begin",
+     "ipa": "bɪˈɡɪn",
+     "uk": "починати",
+     "past": "began",
+     "participle": "begun",
+     "regular": false,
+     "ukForms": {
+      "inf": "починати",
+      "ya": "починаю",
+      "vin": "починає",
+      "vony": "починають",
+      "past": [
+       "починав",
+       "починала",
+       "починало",
+       "починали"
+      ]
+     }
+    },
+    {
+     "en": "stop",
+     "ipa": "stɒp",
+     "uk": "зупинятися, припиняти",
+     "past": "stopped",
+     "participle": "stopped",
+     "regular": true,
+     "ukForms": {
+      "inf": "зупинятися",
+      "ya": "зупиняюся",
+      "vin": "зупиняється",
+      "vony": "зупиняються",
+      "past": [
+       "зупинявся",
+       "зупинялася",
+       "зупинялося",
+       "зупинялися"
+      ]
+     }
+    },
+    {
+     "en": "think",
+     "ipa": "θɪŋk",
+     "uk": "думати",
+     "past": "thought",
+     "participle": "thought",
+     "regular": false,
+     "ukForms": {
+      "inf": "думати",
+      "ya": "думаю",
+      "vin": "думає",
+      "vony": "думають",
+      "past": [
+       "думав",
+       "думала",
+       "думало",
+       "думали"
+      ]
+     }
+    },
+    {
+     "en": "thank",
+     "ipa": "θæŋk",
+     "uk": "дякувати",
+     "past": "thanked",
+     "participle": "thanked",
+     "regular": true,
+     "ukForms": {
+      "inf": "дякувати",
+      "ya": "дякую",
+      "vin": "дякує",
+      "vony": "дякують",
+      "past": [
+       "дякував",
+       "дякувала",
+       "дякувало",
+       "дякували"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Мій новий телефон кращий.",
+     "en": [
+      "My new phone is better."
+     ]
+    },
+    {
+     "uk": "Ця книжка цікавіша, ніж та.",
+     "en": [
+      "This book is more interesting than that one."
+     ]
+    },
+    {
+     "uk": "Він забув синю сумку.",
+     "en": [
+      "He forgot the blue bag."
+     ]
+    },
+    {
+     "uk": "Це найдовша дорога.",
+     "en": [
+      "This is the longest road."
+     ]
+    },
+    {
+     "uk": "Ми залишилися вдома.",
+     "en": [
+      "We stayed at home."
+     ]
+    },
+    {
+     "uk": "Ти пам'ятаєш мене?",
+     "en": [
+      "Do you remember me?"
+     ]
+    },
+    {
+     "uk": "Сьогодні гірша погода.",
+     "en": [
+      "The weather is worse today."
+     ]
+    },
+    {
+     "uk": "Що ти думаєш?",
+     "en": [
+      "What do you think?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Числа",
+   "rules": [
+    {
+     "title": "Кількісні",
+     "text": "1–12 вчимо окремо. 13–19 закінчуються на -teen, десятки – на -ty. Між десятками й одиницями дефіс: twenty-one. У британській англійській після сотень кажемо and: one hundred and five.",
+     "examples": [
+      {
+       "en": "We have forty-two users.",
+       "uk": "У нас сорок два користувачі."
+      }
+     ]
+    },
+    {
+     "title": "Thirteen чи thirty",
+     "text": "У -teen наголос ближче до кінця, у -ty – на початку: thirTEEN, THIRty.",
+     "examples": [
+      {
+       "en": "She is thirteen, not thirty.",
+       "uk": "Їй тринадцять, а не тридцять."
+      }
+     ]
+    },
+    {
+     "title": "Вік",
+     "text": "Вік кажемо з to be, а не з have.",
+     "examples": [
+      {
+       "en": "How old are you? – I'm forty.",
+       "uk": "Скільки вам років? – Сорок."
+      }
+     ]
+    },
+    {
+     "title": "Порядкові",
+     "text": "First, second, third запам'ятовуємо, далі додаємо -th. Увага на письмо: fifth, eighth, ninth, twelfth, twentieth. Зазвичай перед ними the.",
+     "examples": [
+      {
+       "en": "It's on the third floor.",
+       "uk": "Це на третьому поверсі."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Числа",
+     "words": [
+      {
+       "en": "zero",
+       "ipa": "ˈzɪərəʊ",
+       "uk": "0"
+      },
+      {
+       "en": "one",
+       "ipa": "wʌn",
+       "uk": "1"
+      },
+      {
+       "en": "two",
+       "ipa": "tuː",
+       "uk": "2"
+      },
+      {
+       "en": "three",
+       "ipa": "θriː",
+       "uk": "3"
+      },
+      {
+       "en": "four",
+       "ipa": "fɔː",
+       "uk": "4"
+      },
+      {
+       "en": "five",
+       "ipa": "faɪv",
+       "uk": "5"
+      },
+      {
+       "en": "six",
+       "ipa": "sɪks",
+       "uk": "6"
+      },
+      {
+       "en": "seven",
+       "ipa": "ˈsevn",
+       "uk": "7"
+      },
+      {
+       "en": "eight",
+       "ipa": "eɪt",
+       "uk": "8"
+      },
+      {
+       "en": "nine",
+       "ipa": "naɪn",
+       "uk": "9"
+      },
+      {
+       "en": "ten",
+       "ipa": "ten",
+       "uk": "10"
+      },
+      {
+       "en": "eleven",
+       "ipa": "ɪˈlevn",
+       "uk": "11"
+      },
+      {
+       "en": "twelve",
+       "ipa": "twelv",
+       "uk": "12"
+      },
+      {
+       "en": "thirteen",
+       "ipa": "ˌθɜːˈtiːn",
+       "uk": "13"
+      },
+      {
+       "en": "fourteen",
+       "ipa": "ˌfɔːˈtiːn",
+       "uk": "14"
+      },
+      {
+       "en": "fifteen",
+       "ipa": "ˌfɪfˈtiːn",
+       "uk": "15"
+      },
+      {
+       "en": "sixteen",
+       "ipa": "ˌsɪksˈtiːn",
+       "uk": "16"
+      },
+      {
+       "en": "seventeen",
+       "ipa": "ˌsevnˈtiːn",
+       "uk": "17"
+      },
+      {
+       "en": "eighteen",
+       "ipa": "ˌeɪˈtiːn",
+       "uk": "18"
+      },
+      {
+       "en": "nineteen",
+       "ipa": "ˌnaɪnˈtiːn",
+       "uk": "19"
+      },
+      {
+       "en": "twenty",
+       "ipa": "ˈtwenti",
+       "uk": "20"
+      },
+      {
+       "en": "thirty",
+       "ipa": "ˈθɜːti",
+       "uk": "30"
+      },
+      {
+       "en": "forty",
+       "ipa": "ˈfɔːti",
+       "uk": "40"
+      },
+      {
+       "en": "fifty",
+       "ipa": "ˈfɪfti",
+       "uk": "50"
+      },
+      {
+       "en": "sixty",
+       "ipa": "ˈsɪksti",
+       "uk": "60"
+      },
+      {
+       "en": "seventy",
+       "ipa": "ˈsevnti",
+       "uk": "70"
+      },
+      {
+       "en": "eighty",
+       "ipa": "ˈeɪti",
+       "uk": "80"
+      },
+      {
+       "en": "ninety",
+       "ipa": "ˈnaɪnti",
+       "uk": "90"
+      },
+      {
+       "en": "one hundred",
+       "ipa": "wʌn ˈhʌndrəd",
+       "uk": "100"
+      },
+      {
+       "en": "one thousand",
+       "ipa": "wʌn ˈθaʊznd",
+       "uk": "1000"
+      },
+      {
+       "en": "one million",
+       "ipa": "wʌn ˈmɪljən",
+       "uk": "1 000 000"
+      },
+      {
+       "en": "one billion",
+       "ipa": "wʌn ˈbɪljən",
+       "uk": "1 000 000 000"
+      }
+     ]
+    },
+    {
+     "title": "Порядкові",
+     "words": [
+      {
+       "en": "first",
+       "ipa": "fɜːst",
+       "uk": "перший"
+      },
+      {
+       "en": "second",
+       "ipa": "ˈsekənd",
+       "uk": "другий"
+      },
+      {
+       "en": "third",
+       "ipa": "θɜːd",
+       "uk": "третій"
+      },
+      {
+       "en": "fourth",
+       "ipa": "fɔːθ",
+       "uk": "четвертий"
+      },
+      {
+       "en": "fifth",
+       "ipa": "fɪfθ",
+       "uk": "п'ятий"
+      },
+      {
+       "en": "sixth",
+       "ipa": "sɪksθ",
+       "uk": "шостий"
+      },
+      {
+       "en": "seventh",
+       "ipa": "ˈsevnθ",
+       "uk": "сьомий"
+      },
+      {
+       "en": "eighth",
+       "ipa": "eɪtθ",
+       "uk": "восьмий"
+      },
+      {
+       "en": "ninth",
+       "ipa": "naɪnθ",
+       "uk": "дев'ятий"
+      },
+      {
+       "en": "tenth",
+       "ipa": "tenθ",
+       "uk": "десятий"
+      },
+      {
+       "en": "eleventh",
+       "ipa": "ɪˈlevnθ",
+       "uk": "одинадцятий"
+      },
+      {
+       "en": "twelfth",
+       "ipa": "twelfθ",
+       "uk": "дванадцятий"
+      },
+      {
+       "en": "thirteenth",
+       "ipa": "ˌθɜːˈtiːnθ",
+       "uk": "тринадцятий"
+      },
+      {
+       "en": "twentieth",
+       "ipa": "ˈtwentiəθ",
+       "uk": "двадцятий"
+      },
+      {
+       "en": "twenty-first",
+       "ipa": "ˌtwentiˈfɜːst",
+       "uk": "двадцять перший"
+      },
+      {
+       "en": "thirtieth",
+       "ipa": "ˈθɜːtiəθ",
+       "uk": "тридцятий"
+      },
+      {
+       "en": "hundredth",
+       "ipa": "ˈhʌndrədθ",
+       "uk": "сотий"
+      },
+      {
+       "en": "thousandth",
+       "ipa": "ˈθaʊznθ",
+       "uk": "тисячний"
+      }
+     ]
+    },
+    {
+     "title": "Покупки",
+     "words": [
+      {
+       "en": "receipt",
+       "ipa": "rɪˈsiːt",
+       "uk": "чек"
+      },
+      {
+       "en": "price",
+       "ipa": "praɪs",
+       "uk": "ціна"
+      },
+      {
+       "en": "sale",
+       "ipa": "seɪl",
+       "uk": "розпродаж"
+      },
+      {
+       "en": "discount",
+       "ipa": "ˈdɪskaʊnt",
+       "uk": "знижка"
+      },
+      {
+       "en": "shop assistant",
+       "ipa": "ˈʃɒp əˌsɪstənt",
+       "uk": "продавець"
+      },
+      {
+       "en": "customer",
+       "ipa": "ˈkʌstəmə",
+       "uk": "покупець, клієнт"
+      },
+      {
+       "en": "purchase",
+       "ipa": "ˈpɜːtʃəs",
+       "uk": "покупка"
+      },
+      {
+       "en": "bag",
+       "ipa": "bæɡ",
+       "uk": "сумка, пакет"
+      },
+      {
+       "en": "supermarket",
+       "ipa": "ˈsuːpəmɑːkɪt",
+       "uk": "супермаркет"
+      },
+      {
+       "en": "market",
+       "ipa": "ˈmɑːkɪt",
+       "uk": "ринок"
+      },
+      {
+       "en": "pharmacy",
+       "ipa": "ˈfɑːməsi",
+       "uk": "аптека"
+      },
+      {
+       "en": "medicine",
+       "ipa": "ˈmedsn",
+       "uk": "ліки"
+      },
+      {
+       "en": "cash",
+       "ipa": "kæʃ",
+       "uk": "готівка"
+      },
+      {
+       "en": "credit card",
+       "ipa": "ˈkredɪt kɑːd",
+       "uk": "кредитна картка"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "buy",
+     "ipa": "baɪ",
+     "uk": "купувати",
+     "past": "bought",
+     "participle": "bought",
+     "regular": false,
+     "ukForms": {
+      "inf": "купувати",
+      "ya": "купую",
+      "vin": "купує",
+      "vony": "купують",
+      "past": [
+       "купував",
+       "купувала",
+       "купувало",
+       "купували"
+      ]
+     }
+    },
+    {
+     "en": "sell",
+     "ipa": "sel",
+     "uk": "продавати",
+     "past": "sold",
+     "participle": "sold",
+     "regular": false,
+     "ukForms": {
+      "inf": "продавати",
+      "ya": "продаю",
+      "vin": "продає",
+      "vony": "продають",
+      "past": [
+       "продавав",
+       "продавала",
+       "продавало",
+       "продавали"
+      ]
+     }
+    },
+    {
+     "en": "pay",
+     "ipa": "peɪ",
+     "uk": "платити",
+     "past": "paid",
+     "participle": "paid",
+     "regular": false,
+     "ukForms": {
+      "inf": "платити",
+      "ya": "плачу",
+      "vin": "платить",
+      "vony": "платять",
+      "past": [
+       "платив",
+       "платила",
+       "платило",
+       "платили"
+      ]
+     }
+    },
+    {
+     "en": "spend",
+     "ipa": "spend",
+     "uk": "витрачати",
+     "past": "spent",
+     "participle": "spent",
+     "regular": false,
+     "ukForms": {
+      "inf": "витрачати",
+      "ya": "витрачаю",
+      "vin": "витрачає",
+      "vony": "витрачають",
+      "past": [
+       "витрачав",
+       "витрачала",
+       "витрачало",
+       "витрачали"
+      ]
+     }
+    },
+    {
+     "en": "choose",
+     "ipa": "tʃuːz",
+     "uk": "вибирати",
+     "past": "chose",
+     "participle": "chosen",
+     "regular": false,
+     "ukForms": {
+      "inf": "вибирати",
+      "ya": "вибираю",
+      "vin": "вибирає",
+      "vony": "вибирають",
+      "past": [
+       "вибирав",
+       "вибирала",
+       "вибирало",
+       "вибирали"
+      ]
+     }
+    },
+    {
+     "en": "order",
+     "ipa": "ˈɔːdə",
+     "uk": "замовляти",
+     "past": "ordered",
+     "participle": "ordered",
+     "regular": true,
+     "ukForms": {
+      "inf": "замовляти",
+      "ya": "замовляю",
+      "vin": "замовляє",
+      "vony": "замовляють",
+      "past": [
+       "замовляв",
+       "замовляла",
+       "замовляло",
+       "замовляли"
+      ]
+     }
+    },
+    {
+     "en": "lose",
+     "ipa": "luːz",
+     "uk": "губити, програвати",
+     "past": "lost",
+     "participle": "lost",
+     "regular": false,
+     "ukForms": {
+      "inf": "губити",
+      "ya": "гублю",
+      "vin": "губить",
+      "vony": "гублять",
+      "past": [
+       "губив",
+       "губила",
+       "губило",
+       "губили"
+      ]
+     }
+    },
+    {
+     "en": "find",
+     "ipa": "faɪnd",
+     "uk": "знаходити",
+     "past": "found",
+     "participle": "found",
+     "regular": false,
+     "ukForms": {
+      "inf": "знаходити",
+      "ya": "знаходжу",
+      "vin": "знаходить",
+      "vony": "знаходять",
+      "past": [
+       "знаходив",
+       "знаходила",
+       "знаходило",
+       "знаходили"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Скільки це коштує?",
+     "en": [
+      "How much is it?",
+      "How much does it cost?"
+     ]
+    },
+    {
+     "uk": "Я заплатив готівкою.",
+     "en": [
+      "I paid in cash."
+     ]
+    },
+    {
+     "uk": "Мені сорок п'ять років.",
+     "en": [
+      "I am forty-five.",
+      "I am forty-five years old."
+     ]
+    },
+    {
+     "uk": "Ми живемо на п'ятому поверсі.",
+     "en": [
+      "We live on the fifth floor."
+     ]
+    },
+    {
+     "uk": "Де ти це купив?",
+     "en": [
+      "Where did you buy it?"
+     ]
+    },
+    {
+     "uk": "Вона загубила чек.",
+     "en": [
+      "She lost the receipt."
+     ]
+    },
+    {
+     "uk": "Він витратив двісті доларів.",
+     "en": [
+      "He spent two hundred dollars."
+     ]
+    },
+    {
+     "uk": "Є знижка?",
+     "en": [
+      "Is there a discount?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Час і дні",
+   "rules": [
+    {
+     "title": "Котра година",
+     "text": "What time is it? До половини кажемо past, після – to. Чверть – a quarter, половина – half past.",
+     "examples": [
+      {
+       "en": "It's ten past six.",
+       "uk": "Десять хвилин на сьому."
+      },
+      {
+       "en": "It's half past six.",
+       "uk": "Пів на сьому."
+      },
+      {
+       "en": "It's a quarter to nine.",
+       "uk": "За чверть дев'ята."
+      }
+     ]
+    },
+    {
+     "title": "At, on, in",
+     "text": "At – точний час і night. On – дні та дати. In – частини дня, місяці, пори року, роки.",
+     "examples": [
+      {
+       "en": "The meeting is at ten.",
+       "uk": "Зустріч о десятій."
+      },
+      {
+       "en": "I'm free on Friday.",
+       "uk": "У п'ятницю я вільний."
+      },
+      {
+       "en": "We work in the morning.",
+       "uk": "Ми працюємо вранці."
+      }
+     ]
+    },
+    {
+     "title": "Без прийменника",
+     "text": "Перед last, this, next прийменник не ставимо.",
+     "examples": [
+      {
+       "en": "We met last week.",
+       "uk": "Ми зустрілися минулого тижня."
+      },
+      {
+       "en": "She is coming next month.",
+       "uk": "Вона приїздить наступного місяця."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Коли",
+     "words": [
+      {
+       "en": "now",
+       "ipa": "naʊ",
+       "uk": "зараз"
+      },
+      {
+       "en": "then",
+       "ipa": "ðen",
+       "uk": "потім, тоді"
+      },
+      {
+       "en": "earlier",
+       "ipa": "ˈɜːliə",
+       "uk": "раніше"
+      },
+      {
+       "en": "later",
+       "ipa": "ˈleɪtə",
+       "uk": "пізніше"
+      },
+      {
+       "en": "in the morning",
+       "ipa": "ɪn ðə ˈmɔːnɪŋ",
+       "uk": "вранці"
+      },
+      {
+       "en": "in the afternoon",
+       "ipa": "ɪn ði ˌɑːftəˈnuːn",
+       "uk": "вдень"
+      },
+      {
+       "en": "in the evening",
+       "ipa": "ɪn ði ˈiːvnɪŋ",
+       "uk": "ввечері"
+      },
+      {
+       "en": "at night",
+       "ipa": "ət ˈnaɪt",
+       "uk": "вночі"
+      },
+      {
+       "en": "yesterday",
+       "ipa": "ˈjestədeɪ",
+       "uk": "вчора"
+      },
+      {
+       "en": "today",
+       "ipa": "təˈdeɪ",
+       "uk": "сьогодні"
+      },
+      {
+       "en": "tomorrow",
+       "ipa": "təˈmɒrəʊ",
+       "uk": "завтра"
+      },
+      {
+       "en": "the day after tomorrow",
+       "ipa": "ðə deɪ ˈɑːftə təˈmɒrəʊ",
+       "uk": "післязавтра"
+      },
+      {
+       "en": "the day before yesterday",
+       "ipa": "ðə deɪ bɪˈfɔː ˈjestədeɪ",
+       "uk": "позавчора"
+      }
+     ]
+    },
+    {
+     "title": "Дні тижня",
+     "words": [
+      {
+       "en": "Monday",
+       "ipa": "ˈmʌndeɪ",
+       "uk": "понеділок"
+      },
+      {
+       "en": "Tuesday",
+       "ipa": "ˈtjuːzdeɪ",
+       "uk": "вівторок"
+      },
+      {
+       "en": "Wednesday",
+       "ipa": "ˈwenzdeɪ",
+       "uk": "середа"
+      },
+      {
+       "en": "Thursday",
+       "ipa": "ˈθɜːzdeɪ",
+       "uk": "четвер"
+      },
+      {
+       "en": "Friday",
+       "ipa": "ˈfraɪdeɪ",
+       "uk": "п'ятниця"
+      },
+      {
+       "en": "Saturday",
+       "ipa": "ˈsætədeɪ",
+       "uk": "субота"
+      },
+      {
+       "en": "Sunday",
+       "ipa": "ˈsʌndeɪ",
+       "uk": "неділя"
+      }
+     ]
+    },
+    {
+     "title": "Сім'я",
+     "words": [
+      {
+       "en": "parents",
+       "ipa": "ˈpeərənts",
+       "uk": "батьки"
+      },
+      {
+       "en": "relatives",
+       "ipa": "ˈrelətɪvz",
+       "uk": "родичі"
+      },
+      {
+       "en": "father",
+       "ipa": "ˈfɑːðə",
+       "uk": "батько"
+      },
+      {
+       "en": "mother",
+       "ipa": "ˈmʌðə",
+       "uk": "мати"
+      },
+      {
+       "en": "son",
+       "ipa": "sʌn",
+       "uk": "син"
+      },
+      {
+       "en": "daughter",
+       "ipa": "ˈdɔːtə",
+       "uk": "донька"
+      },
+      {
+       "en": "child",
+       "ipa": "tʃaɪld",
+       "uk": "дитина"
+      },
+      {
+       "en": "children",
+       "ipa": "ˈtʃɪldrən",
+       "uk": "діти"
+      },
+      {
+       "en": "brother",
+       "ipa": "ˈbrʌðə",
+       "uk": "брат"
+      },
+      {
+       "en": "sister",
+       "ipa": "ˈsɪstə",
+       "uk": "сестра"
+      },
+      {
+       "en": "grandfather",
+       "ipa": "ˈɡrænfɑːðə",
+       "uk": "дідусь"
+      },
+      {
+       "en": "grandmother",
+       "ipa": "ˈɡrænmʌðə",
+       "uk": "бабуся"
+      },
+      {
+       "en": "husband",
+       "ipa": "ˈhʌzbənd",
+       "uk": "чоловік"
+      },
+      {
+       "en": "wife",
+       "ipa": "waɪf",
+       "uk": "дружина"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "decide",
+     "ipa": "dɪˈsaɪd",
+     "uk": "вирішувати",
+     "past": "decided",
+     "participle": "decided",
+     "regular": true,
+     "ukForms": {
+      "inf": "вирішувати",
+      "ya": "вирішую",
+      "vin": "вирішує",
+      "vony": "вирішують",
+      "past": [
+       "вирішував",
+       "вирішувала",
+       "вирішувало",
+       "вирішували"
+      ]
+     }
+    },
+    {
+     "en": "explain",
+     "ipa": "ɪkˈspleɪn",
+     "uk": "пояснювати",
+     "past": "explained",
+     "participle": "explained",
+     "regular": true,
+     "ukForms": {
+      "inf": "пояснювати",
+      "ya": "пояснюю",
+      "vin": "пояснює",
+      "vony": "пояснюють",
+      "past": [
+       "пояснював",
+       "пояснювала",
+       "пояснювало",
+       "пояснювали"
+      ]
+     }
+    },
+    {
+     "en": "dance",
+     "ipa": "dɑːns",
+     "uk": "танцювати",
+     "past": "danced",
+     "participle": "danced",
+     "regular": true,
+     "ukForms": {
+      "inf": "танцювати",
+      "ya": "танцюю",
+      "vin": "танцює",
+      "vony": "танцюють",
+      "past": [
+       "танцював",
+       "танцювала",
+       "танцювало",
+       "танцювали"
+      ]
+     }
+    },
+    {
+     "en": "sing",
+     "ipa": "sɪŋ",
+     "uk": "співати",
+     "past": "sang",
+     "participle": "sung",
+     "regular": false,
+     "ukForms": {
+      "inf": "співати",
+      "ya": "співаю",
+      "vin": "співає",
+      "vony": "співають",
+      "past": [
+       "співав",
+       "співала",
+       "співало",
+       "співали"
+      ]
+     }
+    },
+    {
+     "en": "stand",
+     "ipa": "stænd",
+     "uk": "стояти",
+     "past": "stood",
+     "participle": "stood",
+     "regular": false,
+     "ukForms": {
+      "inf": "стояти",
+      "ya": "стою",
+      "vin": "стоїть",
+      "vony": "стоять",
+      "past": [
+       "стояв",
+       "стояла",
+       "стояло",
+       "стояли"
+      ]
+     }
+    },
+    {
+     "en": "sit",
+     "ipa": "sɪt",
+     "uk": "сидіти",
+     "past": "sat",
+     "participle": "sat",
+     "regular": false,
+     "ukForms": {
+      "inf": "сидіти",
+      "ya": "сиджу",
+      "vin": "сидить",
+      "vony": "сидять",
+      "past": [
+       "сидів",
+       "сиділа",
+       "сиділо",
+       "сиділи"
+      ]
+     }
+    },
+    {
+     "en": "lie",
+     "ipa": "laɪ",
+     "uk": "лежати",
+     "past": "lay",
+     "participle": "lain",
+     "regular": false,
+     "ukForms": {
+      "inf": "лежати",
+      "ya": "лежу",
+      "vin": "лежить",
+      "vony": "лежать",
+      "past": [
+       "лежав",
+       "лежала",
+       "лежало",
+       "лежали"
+      ]
+     }
+    },
+    {
+     "en": "sleep",
+     "ipa": "sliːp",
+     "uk": "спати",
+     "past": "slept",
+     "participle": "slept",
+     "regular": false,
+     "ukForms": {
+      "inf": "спати",
+      "ya": "сплю",
+      "vin": "спить",
+      "vony": "сплять",
+      "past": [
+       "спав",
+       "спала",
+       "спало",
+       "спали"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Зустріч у понеділок о дев'ятій.",
+     "en": [
+      "The meeting is on Monday at nine."
+     ]
+    },
+    {
+     "uk": "Котра година?",
+     "en": [
+      "What time is it?"
+     ]
+    },
+    {
+     "uk": "Я спав погано вночі.",
+     "en": [
+      "I slept badly at night."
+     ]
+    },
+    {
+     "uk": "Її брат приїде завтра.",
+     "en": [
+      "Her brother will come tomorrow."
+     ]
+    },
+    {
+     "uk": "Минулого року ми жили тут.",
+     "en": [
+      "We lived here last year."
+     ]
+    },
+    {
+     "uk": "Він усе пояснив увечері.",
+     "en": [
+      "He explained everything in the evening."
+     ]
+    },
+    {
+     "uk": "Зараз пів на восьму.",
+     "en": [
+      "It's half past seven."
+     ]
+    },
+    {
+     "uk": "Що ви вирішили вчора?",
+     "en": [
+      "What did you decide yesterday?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Місяці, пори року, їжа",
+   "rules": [
+    {
+     "title": "Місяці й роки",
+     "text": "Місяці пишемо з великої літери, пори року з малої. З усіма прийменник in. Дата з on: on 5 May, читаємо on the fifth of May.",
+     "examples": [
+      {
+       "en": "I was born in July.",
+       "uk": "Я народився в липні."
+      },
+      {
+       "en": "It snows in winter.",
+       "uk": "Взимку йде сніг."
+      }
+     ]
+    },
+    {
+     "title": "Як читати рік",
+     "text": "До 2000 – парами: 1991, nineteen ninety-one. 2005 – two thousand and five. Від 2010 зазвичай теж парами: 2026, twenty twenty-six.",
+     "examples": [
+      {
+       "en": "We moved in 2019.",
+       "uk": "Ми переїхали у 2019 році."
+      }
+     ]
+    },
+    {
+     "title": "Їсти по-англійськи",
+     "text": "Кажемо have breakfast, have lunch, have dinner, без артикля. Fruit зазвичай без -s.",
+     "examples": [
+      {
+       "en": "We have lunch at one.",
+       "uk": "Ми обідаємо о першій."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Місяці",
+     "words": [
+      {
+       "en": "January",
+       "ipa": "ˈdʒænjuəri",
+       "uk": "січень"
+      },
+      {
+       "en": "February",
+       "ipa": "ˈfebruəri",
+       "uk": "лютий"
+      },
+      {
+       "en": "March",
+       "ipa": "mɑːtʃ",
+       "uk": "березень"
+      },
+      {
+       "en": "April",
+       "ipa": "ˈeɪprəl",
+       "uk": "квітень"
+      },
+      {
+       "en": "May",
+       "ipa": "meɪ",
+       "uk": "травень"
+      },
+      {
+       "en": "June",
+       "ipa": "dʒuːn",
+       "uk": "червень"
+      },
+      {
+       "en": "July",
+       "ipa": "dʒuˈlaɪ",
+       "uk": "липень"
+      },
+      {
+       "en": "August",
+       "ipa": "ˈɔːɡəst",
+       "uk": "серпень"
+      },
+      {
+       "en": "September",
+       "ipa": "sepˈtembə",
+       "uk": "вересень"
+      },
+      {
+       "en": "October",
+       "ipa": "ɒkˈtəʊbə",
+       "uk": "жовтень"
+      },
+      {
+       "en": "November",
+       "ipa": "nəʊˈvembə",
+       "uk": "листопад"
+      },
+      {
+       "en": "December",
+       "ipa": "dɪˈsembə",
+       "uk": "грудень"
+      }
+     ]
+    },
+    {
+     "title": "Пори року",
+     "words": [
+      {
+       "en": "spring",
+       "ipa": "sprɪŋ",
+       "uk": "весна"
+      },
+      {
+       "en": "summer",
+       "ipa": "ˈsʌmə",
+       "uk": "літо"
+      },
+      {
+       "en": "autumn",
+       "ipa": "ˈɔːtəm",
+       "uk": "осінь"
+      },
+      {
+       "en": "winter",
+       "ipa": "ˈwɪntə",
+       "uk": "зима"
+      }
+     ]
+    },
+    {
+     "title": "Їжа",
+     "words": [
+      {
+       "en": "food",
+       "ipa": "fuːd",
+       "uk": "їжа"
+      },
+      {
+       "en": "meal",
+       "ipa": "miːl",
+       "uk": "прийом їжі"
+      },
+      {
+       "en": "breakfast",
+       "ipa": "ˈbrekfəst",
+       "uk": "сніданок"
+      },
+      {
+       "en": "lunch",
+       "ipa": "lʌntʃ",
+       "uk": "обід"
+      },
+      {
+       "en": "dinner",
+       "ipa": "ˈdɪnə",
+       "uk": "вечеря"
+      },
+      {
+       "en": "meat",
+       "ipa": "miːt",
+       "uk": "м'ясо"
+      },
+      {
+       "en": "fish",
+       "ipa": "fɪʃ",
+       "uk": "риба"
+      },
+      {
+       "en": "vegetables",
+       "ipa": "ˈvedʒtəblz",
+       "uk": "овочі"
+      },
+      {
+       "en": "fruit",
+       "ipa": "fruːt",
+       "uk": "фрукти"
+      },
+      {
+       "en": "tea",
+       "ipa": "tiː",
+       "uk": "чай"
+      },
+      {
+       "en": "coffee",
+       "ipa": "ˈkɒfi",
+       "uk": "кава"
+      },
+      {
+       "en": "juice",
+       "ipa": "dʒuːs",
+       "uk": "сік"
+      },
+      {
+       "en": "water",
+       "ipa": "ˈwɔːtə",
+       "uk": "вода"
+      },
+      {
+       "en": "sugar",
+       "ipa": "ˈʃʊɡə",
+       "uk": "цукор"
+      },
+      {
+       "en": "salt",
+       "ipa": "sɔːlt",
+       "uk": "сіль"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "drink",
+     "ipa": "drɪŋk",
+     "uk": "пити",
+     "past": "drank",
+     "participle": "drunk",
+     "regular": false,
+     "ukForms": {
+      "inf": "пити",
+      "ya": "п'ю",
+      "vin": "п'є",
+      "vony": "п'ють",
+      "past": [
+       "пив",
+       "пила",
+       "пило",
+       "пили"
+      ]
+     }
+    },
+    {
+     "en": "eat",
+     "ipa": "iːt",
+     "uk": "їсти",
+     "past": "ate",
+     "participle": "eaten",
+     "regular": false,
+     "ukForms": {
+      "inf": "їсти",
+      "ya": "їм",
+      "vin": "їсть",
+      "vony": "їдять",
+      "past": [
+       "їв",
+       "їла",
+       "їло",
+       "їли"
+      ]
+     }
+    },
+    {
+     "en": "cook",
+     "ipa": "kʊk",
+     "uk": "готувати (їжу)",
+     "past": "cooked",
+     "participle": "cooked",
+     "regular": true,
+     "ukForms": {
+      "inf": "готувати",
+      "ya": "готую",
+      "vin": "готує",
+      "vony": "готують",
+      "past": [
+       "готував",
+       "готувала",
+       "готувало",
+       "готували"
+      ]
+     }
+    },
+    {
+     "en": "prepare",
+     "ipa": "prɪˈpeə",
+     "uk": "готувати, підготовляти",
+     "past": "prepared",
+     "participle": "prepared",
+     "regular": true,
+     "ukForms": {
+      "inf": "готувати",
+      "ya": "готую",
+      "vin": "готує",
+      "vony": "готують",
+      "past": [
+       "готував",
+       "готувала",
+       "готувало",
+       "готували"
+      ]
+     }
+    },
+    {
+     "en": "call",
+     "ipa": "kɔːl",
+     "uk": "дзвонити, називати",
+     "past": "called",
+     "participle": "called",
+     "regular": true,
+     "ukForms": {
+      "inf": "дзвонити",
+      "ya": "дзвоню",
+      "vin": "дзвонить",
+      "vony": "дзвонять",
+      "past": [
+       "дзвонив",
+       "дзвонила",
+       "дзвонило",
+       "дзвонили"
+      ]
+     }
+    },
+    {
+     "en": "visit",
+     "ipa": "ˈvɪzɪt",
+     "uk": "відвідувати",
+     "past": "visited",
+     "participle": "visited",
+     "regular": true,
+     "ukForms": {
+      "inf": "відвідувати",
+      "ya": "відвідую",
+      "vin": "відвідує",
+      "vony": "відвідують",
+      "past": [
+       "відвідував",
+       "відвідувала",
+       "відвідувало",
+       "відвідували"
+      ]
+     }
+    },
+    {
+     "en": "continue",
+     "ipa": "kənˈtɪnjuː",
+     "uk": "продовжувати",
+     "past": "continued",
+     "participle": "continued",
+     "regular": true,
+     "ukForms": {
+      "inf": "продовжувати",
+      "ya": "продовжую",
+      "vin": "продовжує",
+      "vony": "продовжують",
+      "past": [
+       "продовжував",
+       "продовжувала",
+       "продовжувало",
+       "продовжували"
+      ]
+     }
+    },
+    {
+     "en": "follow",
+     "ipa": "ˈfɒləʊ",
+     "uk": "іти слідом, дотримуватися",
+     "past": "followed",
+     "participle": "followed",
+     "regular": true,
+     "ukForms": {
+      "inf": "дотримуватися",
+      "ya": "дотримуюся",
+      "vin": "дотримується",
+      "vony": "дотримуються",
+      "past": [
+       "дотримувався",
+       "дотримувалася",
+       "дотримувалося",
+       "дотримувалися"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Я не п'ю каву з цукром.",
+     "en": [
+      "I don't drink coffee with sugar."
+     ]
+    },
+    {
+     "uk": "Влітку ми відвідали Львів.",
+     "en": [
+      "We visited Lviv in summer."
+     ]
+    },
+    {
+     "uk": "Що ти їв на сніданок?",
+     "en": [
+      "What did you eat for breakfast?"
+     ]
+    },
+    {
+     "uk": "Вона готує вечерю.",
+     "en": [
+      "She is cooking dinner."
+     ]
+    },
+    {
+     "uk": "Він подзвонить у березні.",
+     "en": [
+      "He will call in March."
+     ]
+    },
+    {
+     "uk": "Ми не їмо м'яса.",
+     "en": [
+      "We don't eat meat."
+     ]
+    },
+    {
+     "uk": "Восени тут гарно.",
+     "en": [
+      "It is beautiful here in autumn.",
+      "It's beautiful here in autumn."
+     ]
+    },
+    {
+     "uk": "Ми продовжимо завтра.",
+     "en": [
+      "We will continue tomorrow."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "Сполучники та кількість",
+   "rules": [
+    {
+     "title": "З'єднуємо речення",
+     "text": "And – і, but – але, or – або, because – бо, that – що, than – ніж.",
+     "examples": [
+      {
+       "en": "It's small but fast.",
+       "uk": "Він малий, але швидкий."
+      },
+      {
+       "en": "I think that he's right.",
+       "uk": "Я думаю, що він має рацію."
+      }
+     ]
+    },
+    {
+     "title": "If і when про майбутнє",
+     "text": "Після if та when у значенні «коли це станеться» ставимо теперішній час, will лишається в іншій частині.",
+     "examples": [
+      {
+       "en": "If you come, I'll cook dinner.",
+       "uk": "Якщо ти прийдеш, я приготую вечерю."
+      },
+      {
+       "en": "I'll call when I finish.",
+       "uk": "Я подзвоню, коли закінчу."
+      }
+     ]
+    },
+    {
+     "title": "Some, any, no",
+     "text": "Some – у ствердженні. Any – у запитанні та запереченні. No замінює not any.",
+     "examples": [
+      {
+       "en": "There is some milk.",
+       "uk": "Є трохи молока."
+      },
+      {
+       "en": "Do you have any questions?",
+       "uk": "У вас є запитання?"
+      },
+      {
+       "en": "There is no time.",
+       "uk": "Часу немає."
+      }
+     ]
+    },
+    {
+     "title": "Багато і мало",
+     "text": "Злічуване: many, few, a few. Незлічуване: much, little, a little. Few і little – замало, a few і a little – трохи, але є. У ствердженні частіше a lot of.",
+     "examples": [
+      {
+       "en": "I have a few ideas.",
+       "uk": "У мене є кілька ідей."
+      },
+      {
+       "en": "We have little time.",
+       "uk": "У нас мало часу."
+      },
+      {
+       "en": "There are a lot of people here.",
+       "uk": "Тут багато людей."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Сполучники",
+     "words": [
+      {
+       "en": "and",
+       "ipa": "ænd",
+       "uk": "і, та"
+      },
+      {
+       "en": "but",
+       "ipa": "bʌt",
+       "uk": "але"
+      },
+      {
+       "en": "or",
+       "ipa": "ɔː",
+       "uk": "або"
+      },
+      {
+       "en": "if",
+       "ipa": "ɪf",
+       "uk": "якщо"
+      },
+      {
+       "en": "when",
+       "ipa": "wen",
+       "uk": "коли"
+      },
+      {
+       "en": "before",
+       "ipa": "bɪˈfɔː",
+       "uk": "перш ніж"
+      },
+      {
+       "en": "after",
+       "ipa": "ˈɑːftə",
+       "uk": "після того як"
+      },
+      {
+       "en": "that",
+       "ipa": "ðæt",
+       "uk": "що"
+      },
+      {
+       "en": "than",
+       "ipa": "ðæn",
+       "uk": "ніж"
+      }
+     ]
+    },
+    {
+     "title": "Кількість",
+     "words": [
+      {
+       "en": "all",
+       "ipa": "ɔːl",
+       "uk": "усі, весь"
+      },
+      {
+       "en": "any",
+       "ipa": "ˈeni",
+       "uk": "будь-який, якийсь"
+      },
+      {
+       "en": "some",
+       "ipa": "sʌm",
+       "uk": "кілька, трохи"
+      },
+      {
+       "en": "no",
+       "ipa": "nəʊ",
+       "uk": "жоден, немає"
+      },
+      {
+       "en": "every",
+       "ipa": "ˈevri",
+       "uk": "кожний"
+      },
+      {
+       "en": "both",
+       "ipa": "bəʊθ",
+       "uk": "обидва"
+      },
+      {
+       "en": "many",
+       "ipa": "ˈmeni",
+       "uk": "багато (злічуване)"
+      },
+      {
+       "en": "much",
+       "ipa": "mʌtʃ",
+       "uk": "багато (незлічуване)"
+      },
+      {
+       "en": "few",
+       "ipa": "fjuː",
+       "uk": "мало (злічуване)"
+      },
+      {
+       "en": "little",
+       "ipa": "ˈlɪtl",
+       "uk": "мало (незлічуване)"
+      },
+      {
+       "en": "a few",
+       "ipa": "ə fjuː",
+       "uk": "кілька"
+      },
+      {
+       "en": "a little",
+       "ipa": "ə ˈlɪtl",
+       "uk": "трохи"
+      }
+     ]
+    },
+    {
+     "title": "Зовнішність",
+     "words": [
+      {
+       "en": "face",
+       "ipa": "feɪs",
+       "uk": "обличчя"
+      },
+      {
+       "en": "head",
+       "ipa": "hed",
+       "uk": "голова"
+      },
+      {
+       "en": "eye",
+       "ipa": "aɪ",
+       "uk": "око"
+      },
+      {
+       "en": "ear",
+       "ipa": "ɪə",
+       "uk": "вухо"
+      },
+      {
+       "en": "mouth",
+       "ipa": "maʊθ",
+       "uk": "рот"
+      },
+      {
+       "en": "nose",
+       "ipa": "nəʊz",
+       "uk": "ніс"
+      },
+      {
+       "en": "arm",
+       "ipa": "ɑːm",
+       "uk": "рука"
+      },
+      {
+       "en": "hand",
+       "ipa": "hænd",
+       "uk": "кисть руки"
+      },
+      {
+       "en": "leg",
+       "ipa": "leɡ",
+       "uk": "нога"
+      },
+      {
+       "en": "foot",
+       "ipa": "fʊt",
+       "uk": "ступня"
+      },
+      {
+       "en": "skin",
+       "ipa": "skɪn",
+       "uk": "шкіра"
+      },
+      {
+       "en": "hair",
+       "ipa": "heə",
+       "uk": "волосся"
+      },
+      {
+       "en": "height",
+       "ipa": "haɪt",
+       "uk": "зріст"
+      },
+      {
+       "en": "weight",
+       "ipa": "weɪt",
+       "uk": "вага"
+      },
+      {
+       "en": "right",
+       "ipa": "raɪt",
+       "uk": "правий"
+      },
+      {
+       "en": "left",
+       "ipa": "left",
+       "uk": "лівий"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "wash",
+     "ipa": "wɒʃ",
+     "uk": "мити(ся)",
+     "past": "washed",
+     "participle": "washed",
+     "regular": true,
+     "ukForms": {
+      "inf": "мити",
+      "ya": "мию",
+      "vin": "миє",
+      "vony": "миють",
+      "past": [
+       "мив",
+       "мила",
+       "мило",
+       "мили"
+      ]
+     }
+    },
+    {
+     "en": "shave",
+     "ipa": "ʃeɪv",
+     "uk": "голитися",
+     "past": "shaved",
+     "participle": "shaved",
+     "regular": true,
+     "ukForms": {
+      "inf": "голитися",
+      "ya": "голюся",
+      "vin": "голиться",
+      "vony": "голяться",
+      "past": [
+       "голився",
+       "голилася",
+       "голилося",
+       "голилися"
+      ]
+     }
+    },
+    {
+     "en": "agree",
+     "ipa": "əˈɡriː",
+     "uk": "погоджуватися",
+     "past": "agreed",
+     "participle": "agreed",
+     "regular": true,
+     "ukForms": {
+      "inf": "погоджуватися",
+      "ya": "погоджуюся",
+      "vin": "погоджується",
+      "vony": "погоджуються",
+      "past": [
+       "погоджувався",
+       "погоджувалася",
+       "погоджувалося",
+       "погоджувалися"
+      ]
+     }
+    },
+    {
+     "en": "send",
+     "ipa": "send",
+     "uk": "надсилати",
+     "past": "sent",
+     "participle": "sent",
+     "regular": false,
+     "ukForms": {
+      "inf": "надсилати",
+      "ya": "надсилаю",
+      "vin": "надсилає",
+      "vony": "надсилають",
+      "past": [
+       "надсилав",
+       "надсилала",
+       "надсилало",
+       "надсилали"
+      ]
+     }
+    },
+    {
+     "en": "change",
+     "ipa": "tʃeɪndʒ",
+     "uk": "змінювати(ся)",
+     "past": "changed",
+     "participle": "changed",
+     "regular": true,
+     "ukForms": {
+      "inf": "змінювати",
+      "ya": "змінюю",
+      "vin": "змінює",
+      "vony": "змінюють",
+      "past": [
+       "змінював",
+       "змінювала",
+       "змінювало",
+       "змінювали"
+      ]
+     }
+    },
+    {
+     "en": "become",
+     "ipa": "bɪˈkʌm",
+     "uk": "ставати",
+     "past": "became",
+     "participle": "become",
+     "regular": false,
+     "ukForms": {
+      "inf": "ставати",
+      "ya": "стаю",
+      "vin": "стає",
+      "vony": "стають",
+      "past": [
+       "ставав",
+       "ставала",
+       "ставало",
+       "ставали"
+      ]
+     }
+    },
+    {
+     "en": "promise",
+     "ipa": "ˈprɒmɪs",
+     "uk": "обіцяти",
+     "past": "promised",
+     "participle": "promised",
+     "regular": true,
+     "ukForms": {
+      "inf": "обіцяти",
+      "ya": "обіцяю",
+      "vin": "обіцяє",
+      "vony": "обіцяють",
+      "past": [
+       "обіцяв",
+       "обіцяла",
+       "обіцяло",
+       "обіцяли"
+      ]
+     }
+    },
+    {
+     "en": "believe",
+     "ipa": "bɪˈliːv",
+     "uk": "вірити",
+     "past": "believed",
+     "participle": "believed",
+     "regular": true,
+     "ukForms": {
+      "inf": "вірити",
+      "ya": "вірю",
+      "vin": "вірить",
+      "vony": "вірять",
+      "past": [
+       "вірив",
+       "вірила",
+       "вірило",
+       "вірили"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Якщо він прийде, ми почнемо.",
+     "en": [
+      "If he comes, we will start."
+     ]
+    },
+    {
+     "uk": "У мене мало часу.",
+     "en": [
+      "I have little time."
+     ]
+    },
+    {
+     "uk": "Є кілька запитань.",
+     "en": [
+      "There are a few questions."
+     ]
+    },
+    {
+     "uk": "Ти погоджуєшся чи ні?",
+     "en": [
+      "Do you agree or not?"
+     ]
+    },
+    {
+     "uk": "Я надіслав лист, але він не відповів.",
+     "en": [
+      "I sent a letter but he didn't answer."
+     ]
+    },
+    {
+     "uk": "Вона обіцяла, що подзвонить.",
+     "en": [
+      "She promised that she would call."
+     ]
+    },
+    {
+     "uk": "Обидва плани хороші.",
+     "en": [
+      "Both plans are good."
+     ]
+    },
+    {
+     "uk": "Помий руки перед обідом.",
+     "en": [
+      "Wash your hands before lunch."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "title": "Накази, прохання, одяг",
+   "rules": [
+    {
+     "title": "Роби, не роби",
+     "text": "Наказ – дієслово без to. Заборона – don't. Ввічливо – з please. Always і never стоять на початку.",
+     "examples": [
+      {
+       "en": "Open the window, please.",
+       "uk": "Відчиніть вікно, будь ласка."
+      },
+      {
+       "en": "Don't worry.",
+       "uk": "Не хвилюйся."
+      },
+      {
+       "en": "Never do that again.",
+       "uk": "Більше ніколи так не роби."
+      }
+     ]
+    },
+    {
+     "title": "Давайте",
+     "text": "Let's – запрошення зробити разом. Let's not – давайте не будемо.",
+     "examples": [
+      {
+       "en": "Let's begin.",
+       "uk": "Почнімо."
+      },
+      {
+       "en": "Let's not hurry.",
+       "uk": "Не поспішаймо."
+      }
+     ]
+    },
+    {
+     "title": "Every, some, any, no",
+     "text": "Поєднуємо з thing, body, where: something – щось, nobody – ніхто, everywhere – усюди. У реченні лише одне заперечення.",
+     "examples": [
+      {
+       "en": "Nobody knows.",
+       "uk": "Ніхто не знає."
+      },
+      {
+       "en": "I don't see anything.",
+       "uk": "Я нічого не бачу."
+      },
+      {
+       "en": "I see nothing.",
+       "uk": "Я нічого не бачу."
+      }
+     ]
+    },
+    {
+     "title": "Дієслово після everybody",
+     "text": "Everybody, somebody, nobody – однина, тому дієслово з -s.",
+     "examples": [
+      {
+       "en": "Everybody wants to help.",
+       "uk": "Усі хочуть допомогти."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Слова-параметри",
+     "words": [
+      {
+       "en": "everything",
+       "ipa": "ˈevriθɪŋ",
+       "uk": "усе"
+      },
+      {
+       "en": "something",
+       "ipa": "ˈsʌmθɪŋ",
+       "uk": "щось"
+      },
+      {
+       "en": "nothing",
+       "ipa": "ˈnʌθɪŋ",
+       "uk": "нічого"
+      },
+      {
+       "en": "everybody",
+       "ipa": "ˈevribɒdi",
+       "uk": "усі"
+      },
+      {
+       "en": "somebody",
+       "ipa": "ˈsʌmbədi",
+       "uk": "хтось"
+      },
+      {
+       "en": "nobody",
+       "ipa": "ˈnəʊbədi",
+       "uk": "ніхто"
+      },
+      {
+       "en": "everywhere",
+       "ipa": "ˈevriweə",
+       "uk": "усюди"
+      },
+      {
+       "en": "somewhere",
+       "ipa": "ˈsʌmweə",
+       "uk": "десь"
+      },
+      {
+       "en": "nowhere",
+       "ipa": "ˈnəʊweə",
+       "uk": "ніде"
+      },
+      {
+       "en": "always",
+       "ipa": "ˈɔːlweɪz",
+       "uk": "завжди"
+      },
+      {
+       "en": "sometimes",
+       "ipa": "ˈsʌmtaɪmz",
+       "uk": "іноді"
+      },
+      {
+       "en": "never",
+       "ipa": "ˈnevə",
+       "uk": "ніколи"
+      },
+      {
+       "en": "anything",
+       "ipa": "ˈeniθɪŋ",
+       "uk": "що-небудь, нічого"
+      },
+      {
+       "en": "anybody",
+       "ipa": "ˈenibɒdi",
+       "uk": "хто-небудь, ніхто"
+      },
+      {
+       "en": "anywhere",
+       "ipa": "ˈeniweə",
+       "uk": "де-небудь, ніде"
+      }
+     ]
+    },
+    {
+     "title": "Одяг",
+     "words": [
+      {
+       "en": "coat",
+       "ipa": "kəʊt",
+       "uk": "пальто"
+      },
+      {
+       "en": "jacket",
+       "ipa": "ˈdʒækɪt",
+       "uk": "куртка"
+      },
+      {
+       "en": "shirt",
+       "ipa": "ʃɜːt",
+       "uk": "сорочка"
+      },
+      {
+       "en": "scarf",
+       "ipa": "skɑːf",
+       "uk": "шарф"
+      },
+      {
+       "en": "skirt",
+       "ipa": "skɜːt",
+       "uk": "спідниця"
+      },
+      {
+       "en": "blouse",
+       "ipa": "blaʊz",
+       "uk": "блузка"
+      },
+      {
+       "en": "dress",
+       "ipa": "dres",
+       "uk": "сукня"
+      },
+      {
+       "en": "suit",
+       "ipa": "suːt",
+       "uk": "костюм"
+      },
+      {
+       "en": "trousers",
+       "ipa": "ˈtraʊzəz",
+       "uk": "штани"
+      },
+      {
+       "en": "belt",
+       "ipa": "belt",
+       "uk": "ремінь"
+      },
+      {
+       "en": "shoes",
+       "ipa": "ʃuːz",
+       "uk": "туфлі, взуття"
+      },
+      {
+       "en": "boots",
+       "ipa": "buːts",
+       "uk": "чоботи, черевики"
+      },
+      {
+       "en": "socks",
+       "ipa": "sɒks",
+       "uk": "шкарпетки"
+      },
+      {
+       "en": "umbrella",
+       "ipa": "ʌmˈbrelə",
+       "uk": "парасоля"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "dress",
+     "ipa": "dres",
+     "uk": "одягатися",
+     "past": "dressed",
+     "participle": "dressed",
+     "regular": true,
+     "ukForms": {
+      "inf": "одягатися",
+      "ya": "одягаюся",
+      "vin": "одягається",
+      "vony": "одягаються",
+      "past": [
+       "одягався",
+       "одягалася",
+       "одягалося",
+       "одягалися"
+      ]
+     }
+    },
+    {
+     "en": "wear",
+     "ipa": "weə",
+     "uk": "носити (одяг)",
+     "past": "wore",
+     "participle": "worn",
+     "regular": false,
+     "ukForms": {
+      "inf": "носити",
+      "ya": "ношу",
+      "vin": "носить",
+      "vony": "носять",
+      "past": [
+       "носив",
+       "носила",
+       "носило",
+       "носили"
+      ]
+     }
+    },
+    {
+     "en": "show",
+     "ipa": "ʃəʊ",
+     "uk": "показувати",
+     "past": "showed",
+     "participle": "shown",
+     "regular": true,
+     "ukForms": {
+      "inf": "показувати",
+      "ya": "показую",
+      "vin": "показує",
+      "vony": "показують",
+      "past": [
+       "показував",
+       "показувала",
+       "показувало",
+       "показували"
+      ]
+     }
+    },
+    {
+     "en": "hide",
+     "ipa": "haɪd",
+     "uk": "ховати(ся)",
+     "past": "hid",
+     "participle": "hidden",
+     "regular": false,
+     "ukForms": {
+      "inf": "ховати",
+      "ya": "ховаю",
+      "vin": "ховає",
+      "vony": "ховають",
+      "past": [
+       "ховав",
+       "ховала",
+       "ховало",
+       "ховали"
+      ]
+     }
+    },
+    {
+     "en": "lend",
+     "ipa": "lend",
+     "uk": "позичати комусь",
+     "past": "lent",
+     "participle": "lent",
+     "regular": false,
+     "ukForms": {
+      "inf": "позичати",
+      "ya": "позичаю",
+      "vin": "позичає",
+      "vony": "позичають",
+      "past": [
+       "позичав",
+       "позичала",
+       "позичало",
+       "позичали"
+      ]
+     }
+    },
+    {
+     "en": "borrow",
+     "ipa": "ˈbɒrəʊ",
+     "uk": "позичати в когось",
+     "past": "borrowed",
+     "participle": "borrowed",
+     "regular": true,
+     "ukForms": {
+      "inf": "позичати",
+      "ya": "позичаю",
+      "vin": "позичає",
+      "vony": "позичають",
+      "past": [
+       "позичав",
+       "позичала",
+       "позичало",
+       "позичали"
+      ]
+     }
+    },
+    {
+     "en": "keep",
+     "ipa": "kiːp",
+     "uk": "зберігати, тримати",
+     "past": "kept",
+     "participle": "kept",
+     "regular": false,
+     "ukForms": {
+      "inf": "зберігати",
+      "ya": "зберігаю",
+      "vin": "зберігає",
+      "vony": "зберігають",
+      "past": [
+       "зберігав",
+       "зберігала",
+       "зберігало",
+       "зберігали"
+      ]
+     }
+    },
+    {
+     "en": "hold",
+     "ipa": "həʊld",
+     "uk": "тримати в руках",
+     "past": "held",
+     "participle": "held",
+     "regular": false,
+     "ukForms": {
+      "inf": "тримати",
+      "ya": "тримаю",
+      "vin": "тримає",
+      "vony": "тримають",
+      "past": [
+       "тримав",
+       "тримала",
+       "тримало",
+       "тримали"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Не відчиняй двері.",
+     "en": [
+      "Don't open the door."
+     ]
+    },
+    {
+     "uk": "Покажіть мені, будь ласка.",
+     "en": [
+      "Show me, please."
+     ]
+    },
+    {
+     "uk": "Ходімо кудись.",
+     "en": [
+      "Let's go somewhere."
+     ]
+    },
+    {
+     "uk": "Ніхто не прийшов.",
+     "en": [
+      "Nobody came."
+     ]
+    },
+    {
+     "uk": "Він завжди носить чорне пальто.",
+     "en": [
+      "He always wears a black coat."
+     ]
+    },
+    {
+     "uk": "Я нічого не ховаю.",
+     "en": [
+      "I'm not hiding anything.",
+      "I am hiding nothing."
+     ]
+    },
+    {
+     "uk": "Можна позичити твою парасолю?",
+     "en": [
+      "Can I borrow your umbrella?"
+     ]
+    },
+    {
+     "uk": "Усі знають це.",
+     "en": [
+      "Everybody knows this."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "title": "Прислівники",
+   "rules": [
+    {
+     "title": "Як утворити",
+     "text": "Більшість – прикметник + -ly: quiet – quietly, easy – easily. Окремо: good – well, fast – fast, hard – hard, late – late.",
+     "examples": [
+      {
+       "en": "She speaks clearly.",
+       "uk": "Вона говорить чітко."
+      },
+      {
+       "en": "He works well.",
+       "uk": "Він добре працює."
+      }
+     ]
+    },
+    {
+     "title": "Hard і hardly",
+     "text": "Hard – старанно, важко. Hardly – ледве, майже не. Late – пізно, lately – останнім часом.",
+     "examples": [
+      {
+       "en": "She works hard.",
+       "uk": "Вона багато працює."
+      },
+      {
+       "en": "I can hardly hear you.",
+       "uk": "Я ледве тебе чую."
+      }
+     ]
+    },
+    {
+     "title": "Порівняння",
+     "text": "Короткі: faster, the fastest. З -ly: more quietly, most quietly. Винятки: well – better – best, badly – worse – worst, little – less – least, much – more – most.",
+     "examples": [
+      {
+       "en": "Speak more slowly, please.",
+       "uk": "Говоріть повільніше, будь ласка."
+      },
+      {
+       "en": "He sleeps less now.",
+       "uk": "Він тепер менше спить."
+      }
+     ]
+    },
+    {
+     "title": "Місце в реченні",
+     "text": "Often, usually, always, never – перед дієсловом, але після am, is, are.",
+     "examples": [
+      {
+       "en": "I usually get up at seven.",
+       "uk": "Я зазвичай встаю о сьомій."
+      },
+      {
+       "en": "She is often late.",
+       "uk": "Вона часто запізнюється."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Прислівники",
+     "words": [
+      {
+       "en": "early",
+       "ipa": "ˈɜːli",
+       "uk": "рано"
+      },
+      {
+       "en": "late",
+       "ipa": "leɪt",
+       "uk": "пізно"
+      },
+      {
+       "en": "correctly",
+       "ipa": "kəˈrektli",
+       "uk": "правильно"
+      },
+      {
+       "en": "exactly",
+       "ipa": "ɪɡˈzæktli",
+       "uk": "точно"
+      },
+      {
+       "en": "clearly",
+       "ipa": "ˈklɪəli",
+       "uk": "ясно, чітко"
+      },
+      {
+       "en": "perfectly",
+       "ipa": "ˈpɜːfɪktli",
+       "uk": "ідеально"
+      },
+      {
+       "en": "actually",
+       "ipa": "ˈæktʃuəli",
+       "uk": "насправді"
+      },
+      {
+       "en": "really",
+       "ipa": "ˈrɪəli",
+       "uk": "справді"
+      },
+      {
+       "en": "extremely",
+       "ipa": "ɪkˈstriːmli",
+       "uk": "надзвичайно"
+      },
+      {
+       "en": "successfully",
+       "ipa": "səkˈsesfəli",
+       "uk": "успішно"
+      },
+      {
+       "en": "fortunately",
+       "ipa": "ˈfɔːtʃənətli",
+       "uk": "на щастя"
+      },
+      {
+       "en": "unfortunately",
+       "ipa": "ʌnˈfɔːtʃənətli",
+       "uk": "на жаль"
+      },
+      {
+       "en": "loudly",
+       "ipa": "ˈlaʊdli",
+       "uk": "голосно"
+      },
+      {
+       "en": "quietly",
+       "ipa": "ˈkwaɪətli",
+       "uk": "тихо"
+      },
+      {
+       "en": "patiently",
+       "ipa": "ˈpeɪʃntli",
+       "uk": "терпляче"
+      },
+      {
+       "en": "impatiently",
+       "ipa": "ɪmˈpeɪʃntli",
+       "uk": "нетерпляче"
+      }
+     ]
+    },
+    {
+     "title": "Прислівники часу",
+     "words": [
+      {
+       "en": "often",
+       "ipa": "ˈɒfn",
+       "uk": "часто"
+      },
+      {
+       "en": "rarely",
+       "ipa": "ˈreəli",
+       "uk": "рідко"
+      },
+      {
+       "en": "a long time",
+       "ipa": "ə lɒŋ taɪm",
+       "uk": "довго"
+      },
+      {
+       "en": "soon",
+       "ipa": "suːn",
+       "uk": "скоро"
+      },
+      {
+       "en": "already",
+       "ipa": "ɔːlˈredi",
+       "uk": "вже"
+      },
+      {
+       "en": "still",
+       "ipa": "stɪl",
+       "uk": "досі, все ще"
+      },
+      {
+       "en": "long ago",
+       "ipa": "lɒŋ əˈɡəʊ",
+       "uk": "давно"
+      },
+      {
+       "en": "once",
+       "ipa": "wʌns",
+       "uk": "одного разу, раз"
+      },
+      {
+       "en": "usually",
+       "ipa": "ˈjuːʒuəli",
+       "uk": "зазвичай"
+      },
+      {
+       "en": "finally",
+       "ipa": "ˈfaɪnəli",
+       "uk": "нарешті"
+      },
+      {
+       "en": "recently",
+       "ipa": "ˈriːsntli",
+       "uk": "нещодавно"
+      },
+      {
+       "en": "lately",
+       "ipa": "ˈleɪtli",
+       "uk": "останнім часом"
+      }
+     ]
+    },
+    {
+     "title": "Дім",
+     "words": [
+      {
+       "en": "flat",
+       "ipa": "flæt",
+       "uk": "квартира"
+      },
+      {
+       "en": "corridor",
+       "ipa": "ˈkɒrɪdɔː",
+       "uk": "коридор"
+      },
+      {
+       "en": "room",
+       "ipa": "ruːm",
+       "uk": "кімната"
+      },
+      {
+       "en": "bedroom",
+       "ipa": "ˈbedruːm",
+       "uk": "спальня"
+      },
+      {
+       "en": "bathroom",
+       "ipa": "ˈbɑːθruːm",
+       "uk": "ванна кімната"
+      },
+      {
+       "en": "kitchen",
+       "ipa": "ˈkɪtʃɪn",
+       "uk": "кухня"
+      },
+      {
+       "en": "door",
+       "ipa": "dɔː",
+       "uk": "двері"
+      },
+      {
+       "en": "stairs",
+       "ipa": "steəz",
+       "uk": "сходи"
+      },
+      {
+       "en": "balcony",
+       "ipa": "ˈbælkəni",
+       "uk": "балкон"
+      },
+      {
+       "en": "window",
+       "ipa": "ˈwɪndəʊ",
+       "uk": "вікно"
+      },
+      {
+       "en": "furniture",
+       "ipa": "ˈfɜːnɪtʃə",
+       "uk": "меблі"
+      },
+      {
+       "en": "bed",
+       "ipa": "bed",
+       "uk": "ліжко"
+      },
+      {
+       "en": "table",
+       "ipa": "ˈteɪbl",
+       "uk": "стіл"
+      },
+      {
+       "en": "chair",
+       "ipa": "tʃeə",
+       "uk": "стілець"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "push",
+     "ipa": "pʊʃ",
+     "uk": "штовхати",
+     "past": "pushed",
+     "participle": "pushed",
+     "regular": true,
+     "ukForms": {
+      "inf": "штовхати",
+      "ya": "штовхаю",
+      "vin": "штовхає",
+      "vony": "штовхають",
+      "past": [
+       "штовхав",
+       "штовхала",
+       "штовхало",
+       "штовхали"
+      ]
+     }
+    },
+    {
+     "en": "move",
+     "ipa": "muːv",
+     "uk": "рухати(ся), переїжджати",
+     "past": "moved",
+     "participle": "moved",
+     "regular": true,
+     "ukForms": {
+      "inf": "рухатися",
+      "ya": "рухаюся",
+      "vin": "рухається",
+      "vony": "рухаються",
+      "past": [
+       "рухався",
+       "рухалася",
+       "рухалося",
+       "рухалися"
+      ]
+     }
+    },
+    {
+     "en": "try",
+     "ipa": "traɪ",
+     "uk": "намагатися, пробувати",
+     "past": "tried",
+     "participle": "tried",
+     "regular": true,
+     "ukForms": {
+      "inf": "намагатися",
+      "ya": "намагаюся",
+      "vin": "намагається",
+      "vony": "намагаються",
+      "past": [
+       "намагався",
+       "намагалася",
+       "намагалося",
+       "намагалися"
+      ]
+     }
+    },
+    {
+     "en": "turn",
+     "ipa": "tɜːn",
+     "uk": "повертати",
+     "past": "turned",
+     "participle": "turned",
+     "regular": true,
+     "ukForms": {
+      "inf": "повертати",
+      "ya": "повертаю",
+      "vin": "повертає",
+      "vony": "повертають",
+      "past": [
+       "повертав",
+       "повертала",
+       "повертало",
+       "повертали"
+      ]
+     }
+    },
+    {
+     "en": "hurry",
+     "ipa": "ˈhʌri",
+     "uk": "поспішати",
+     "past": "hurried",
+     "participle": "hurried",
+     "regular": true,
+     "ukForms": {
+      "inf": "поспішати",
+      "ya": "поспішаю",
+      "vin": "поспішає",
+      "vony": "поспішають",
+      "past": [
+       "поспішав",
+       "поспішала",
+       "поспішало",
+       "поспішали"
+      ]
+     }
+    },
+    {
+     "en": "refuse",
+     "ipa": "rɪˈfjuːz",
+     "uk": "відмовлятися",
+     "past": "refused",
+     "participle": "refused",
+     "regular": true,
+     "ukForms": {
+      "inf": "відмовлятися",
+      "ya": "відмовляюся",
+      "vin": "відмовляється",
+      "vony": "відмовляються",
+      "past": [
+       "відмовлявся",
+       "відмовлялася",
+       "відмовлялося",
+       "відмовлялися"
+      ]
+     }
+    },
+    {
+     "en": "apologize",
+     "ipa": "əˈpɒlədʒaɪz",
+     "uk": "вибачатися",
+     "past": "apologized",
+     "participle": "apologized",
+     "regular": true,
+     "ukForms": {
+      "inf": "вибачатися",
+      "ya": "вибачаюся",
+      "vin": "вибачається",
+      "vony": "вибачаються",
+      "past": [
+       "вибачався",
+       "вибачалася",
+       "вибачалося",
+       "вибачалися"
+      ]
+     }
+    },
+    {
+     "en": "forgive",
+     "ipa": "fəˈɡɪv",
+     "uk": "пробачати",
+     "past": "forgave",
+     "participle": "forgiven",
+     "regular": false,
+     "ukForms": {
+      "inf": "пробачати",
+      "ya": "пробачаю",
+      "vin": "пробачає",
+      "vony": "пробачають",
+      "past": [
+       "пробачав",
+       "пробачала",
+       "пробачало",
+       "пробачали"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Він говорить тихо.",
+     "en": [
+      "He speaks quietly."
+     ]
+    },
+    {
+     "uk": "На жаль, вона відмовилася.",
+     "en": [
+      "Unfortunately, she refused."
+     ]
+    },
+    {
+     "uk": "Ми нещодавно переїхали.",
+     "en": [
+      "We moved recently."
+     ]
+    },
+    {
+     "uk": "Я зазвичай рано встаю.",
+     "en": [
+      "I usually get up early."
+     ]
+    },
+    {
+     "uk": "Спробуй ще раз.",
+     "en": [
+      "Try again."
+     ]
+    },
+    {
+     "uk": "Вони досі сплять.",
+     "en": [
+      "They are still sleeping."
+     ]
+    },
+    {
+     "uk": "Говори голосніше, будь ласка.",
+     "en": [
+      "Speak more loudly, please.",
+      "Speak louder, please."
+     ]
+    },
+    {
+     "uk": "На кухні є новий стіл.",
+     "en": [
+      "There is a new table in the kitchen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "title": "Де, наскільки, як",
+   "rules": [
+    {
+     "title": "Too, enough, very",
+     "text": "Very – дуже. Too – занадто, це вже проблема. Enough стоїть після прикметника, але перед іменником.",
+     "examples": [
+      {
+       "en": "It's very hot.",
+       "uk": "Дуже спекотно."
+      },
+      {
+       "en": "It's too hot.",
+       "uk": "Занадто спекотно."
+      },
+      {
+       "en": "He is old enough.",
+       "uk": "Він достатньо дорослий."
+      },
+      {
+       "en": "We have enough time.",
+       "uk": "У нас достатньо часу."
+      }
+     ]
+    },
+    {
+     "title": "Також",
+     "text": "Also – перед дієсловом, too – у кінці речення. У запереченні – either.",
+     "examples": [
+      {
+       "en": "I also live here.",
+       "uk": "Я теж тут живу."
+      },
+      {
+       "en": "I like it too.",
+       "uk": "Мені теж подобається."
+      },
+      {
+       "en": "I don't know either.",
+       "uk": "Я теж не знаю."
+      }
+     ]
+    },
+    {
+     "title": "As і like",
+     "text": "Like – схожий на. As … as – такий самий, як.",
+     "examples": [
+      {
+       "en": "He runs like a professional.",
+       "uk": "Він бігає, як професіонал."
+      },
+      {
+       "en": "She is as tall as me.",
+       "uk": "Вона така ж висока, як я."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Прислівники місця",
+     "words": [
+      {
+       "en": "here",
+       "ipa": "hɪə",
+       "uk": "тут, сюди"
+      },
+      {
+       "en": "there",
+       "ipa": "ðeə",
+       "uk": "там, туди"
+      },
+      {
+       "en": "inside",
+       "ipa": "ˌɪnˈsaɪd",
+       "uk": "всередині"
+      },
+      {
+       "en": "outside",
+       "ipa": "ˌaʊtˈsaɪd",
+       "uk": "зовні, надворі"
+      },
+      {
+       "en": "back",
+       "ipa": "bæk",
+       "uk": "назад"
+      },
+      {
+       "en": "ahead",
+       "ipa": "əˈhed",
+       "uk": "попереду, вперед"
+      },
+      {
+       "en": "far",
+       "ipa": "fɑː",
+       "uk": "далеко"
+      },
+      {
+       "en": "close",
+       "ipa": "kləʊs",
+       "uk": "близько"
+      },
+      {
+       "en": "high",
+       "ipa": "haɪ",
+       "uk": "високо"
+      },
+      {
+       "en": "low",
+       "ipa": "ləʊ",
+       "uk": "низько"
+      },
+      {
+       "en": "above",
+       "ipa": "əˈbʌv",
+       "uk": "вгорі, над"
+      },
+      {
+       "en": "below",
+       "ipa": "bɪˈləʊ",
+       "uk": "внизу, під"
+      },
+      {
+       "en": "up",
+       "ipa": "ʌp",
+       "uk": "вгору"
+      },
+      {
+       "en": "down",
+       "ipa": "daʊn",
+       "uk": "вниз"
+      }
+     ]
+    },
+    {
+     "title": "Прислівники міри",
+     "words": [
+      {
+       "en": "else",
+       "ipa": "els",
+       "uk": "ще"
+      },
+      {
+       "en": "very",
+       "ipa": "ˈveri",
+       "uk": "дуже"
+      },
+      {
+       "en": "just",
+       "ipa": "dʒʌst",
+       "uk": "просто, щойно"
+      },
+      {
+       "en": "hardly",
+       "ipa": "ˈhɑːdli",
+       "uk": "ледве, майже не"
+      },
+      {
+       "en": "only",
+       "ipa": "ˈəʊnli",
+       "uk": "тільки"
+      },
+      {
+       "en": "even",
+       "ipa": "ˈiːvn",
+       "uk": "навіть"
+      },
+      {
+       "en": "rather",
+       "ipa": "ˈrɑːðə",
+       "uk": "доволі, радше"
+      },
+      {
+       "en": "quite",
+       "ipa": "kwaɪt",
+       "uk": "досить, цілком"
+      },
+      {
+       "en": "also",
+       "ipa": "ˈɔːlsəʊ",
+       "uk": "також"
+      },
+      {
+       "en": "so",
+       "ipa": "səʊ",
+       "uk": "так, настільки"
+      },
+      {
+       "en": "too",
+       "ipa": "tuː",
+       "uk": "теж; занадто"
+      },
+      {
+       "en": "enough",
+       "ipa": "ɪˈnʌf",
+       "uk": "достатньо"
+      },
+      {
+       "en": "like",
+       "ipa": "laɪk",
+       "uk": "як, схоже на"
+      }
+     ]
+    },
+    {
+     "title": "Як саме",
+     "words": [
+      {
+       "en": "well",
+       "ipa": "wel",
+       "uk": "добре"
+      },
+      {
+       "en": "badly",
+       "ipa": "ˈbædli",
+       "uk": "погано"
+      },
+      {
+       "en": "cheerfully",
+       "ipa": "ˈtʃɪəfəli",
+       "uk": "весело"
+      },
+      {
+       "en": "sadly",
+       "ipa": "ˈsædli",
+       "uk": "сумно"
+      },
+      {
+       "en": "passionately",
+       "ipa": "ˈpæʃənətli",
+       "uk": "пристрасно"
+      },
+      {
+       "en": "quietly",
+       "ipa": "ˈkwaɪətli",
+       "uk": "тихо"
+      },
+      {
+       "en": "fast",
+       "ipa": "fɑːst",
+       "uk": "швидко"
+      },
+      {
+       "en": "slowly",
+       "ipa": "ˈsləʊli",
+       "uk": "повільно"
+      },
+      {
+       "en": "easily",
+       "ipa": "ˈiːzəli",
+       "uk": "легко"
+      },
+      {
+       "en": "hard",
+       "ipa": "hɑːd",
+       "uk": "старанно, важко"
+      }
+     ]
+    },
+    {
+     "title": "Місто",
+     "words": [
+      {
+       "en": "country",
+       "ipa": "ˈkʌntri",
+       "uk": "країна"
+      },
+      {
+       "en": "road",
+       "ipa": "rəʊd",
+       "uk": "дорога"
+      },
+      {
+       "en": "street",
+       "ipa": "striːt",
+       "uk": "вулиця"
+      },
+      {
+       "en": "avenue",
+       "ipa": "ˈævənjuː",
+       "uk": "проспект"
+      },
+      {
+       "en": "square",
+       "ipa": "skweə",
+       "uk": "площа"
+      },
+      {
+       "en": "park",
+       "ipa": "pɑːk",
+       "uk": "парк"
+      },
+      {
+       "en": "skyscraper",
+       "ipa": "ˈskaɪskreɪpə",
+       "uk": "хмарочос"
+      },
+      {
+       "en": "house",
+       "ipa": "haʊs",
+       "uk": "будинок"
+      },
+      {
+       "en": "stairs",
+       "ipa": "steəz",
+       "uk": "сходи"
+      },
+      {
+       "en": "floor",
+       "ipa": "flɔː",
+       "uk": "поверх, підлога"
+      },
+      {
+       "en": "bridge",
+       "ipa": "brɪdʒ",
+       "uk": "міст"
+      },
+      {
+       "en": "tram",
+       "ipa": "træm",
+       "uk": "трамвай"
+      },
+      {
+       "en": "trolleybus",
+       "ipa": "ˈtrɒlibʌs",
+       "uk": "тролейбус"
+      },
+      {
+       "en": "bus",
+       "ipa": "bʌs",
+       "uk": "автобус"
+      },
+      {
+       "en": "car",
+       "ipa": "kɑː",
+       "uk": "машина"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "feel",
+     "ipa": "fiːl",
+     "uk": "відчувати",
+     "past": "felt",
+     "participle": "felt",
+     "regular": false,
+     "ukForms": {
+      "inf": "відчувати",
+      "ya": "відчуваю",
+      "vin": "відчуває",
+      "vony": "відчувають",
+      "past": [
+       "відчував",
+       "відчувала",
+       "відчувало",
+       "відчували"
+      ]
+     }
+    },
+    {
+     "en": "dream",
+     "ipa": "driːm",
+     "uk": "мріяти, бачити сни",
+     "past": "dreamed",
+     "participle": "dreamed",
+     "regular": true,
+     "ukForms": {
+      "inf": "мріяти",
+      "ya": "мріяю",
+      "vin": "мріяє",
+      "vony": "мріяють",
+      "past": [
+       "мріяв",
+       "мріяла",
+       "мріяло",
+       "мріяли"
+      ]
+     }
+    },
+    {
+     "en": "laugh",
+     "ipa": "lɑːf",
+     "uk": "сміятися",
+     "past": "laughed",
+     "participle": "laughed",
+     "regular": true,
+     "ukForms": {
+      "inf": "сміятися",
+      "ya": "сміюся",
+      "vin": "сміється",
+      "vony": "сміються",
+      "past": [
+       "сміявся",
+       "сміялася",
+       "сміялося",
+       "сміялися"
+      ]
+     }
+    },
+    {
+     "en": "cry",
+     "ipa": "kraɪ",
+     "uk": "плакати",
+     "past": "cried",
+     "participle": "cried",
+     "regular": true,
+     "ukForms": {
+      "inf": "плакати",
+      "ya": "плачу",
+      "vin": "плаче",
+      "vony": "плачуть",
+      "past": [
+       "плакав",
+       "плакала",
+       "плакало",
+       "плакали"
+      ]
+     }
+    },
+    {
+     "en": "bring",
+     "ipa": "brɪŋ",
+     "uk": "приносити",
+     "past": "brought",
+     "participle": "brought",
+     "regular": false,
+     "ukForms": {
+      "inf": "приносити",
+      "ya": "приношу",
+      "vin": "приносить",
+      "vony": "приносять",
+      "past": [
+       "приносив",
+       "приносила",
+       "приносило",
+       "приносили"
+      ]
+     }
+    },
+    {
+     "en": "catch",
+     "ipa": "kætʃ",
+     "uk": "ловити",
+     "past": "caught",
+     "participle": "caught",
+     "regular": false,
+     "ukForms": {
+      "inf": "ловити",
+      "ya": "ловлю",
+      "vin": "ловить",
+      "vony": "ловлять",
+      "past": [
+       "ловив",
+       "ловила",
+       "ловило",
+       "ловили"
+      ]
+     }
+    },
+    {
+     "en": "spoil",
+     "ipa": "spɔɪl",
+     "uk": "псувати, балувати",
+     "past": "spoiled",
+     "participle": "spoiled",
+     "regular": true,
+     "ukForms": {
+      "inf": "псувати",
+      "ya": "псую",
+      "vin": "псує",
+      "vony": "псують",
+      "past": [
+       "псував",
+       "псувала",
+       "псувало",
+       "псували"
+      ]
+     }
+    },
+    {
+     "en": "fall",
+     "ipa": "fɔːl",
+     "uk": "падати",
+     "past": "fell",
+     "participle": "fallen",
+     "regular": false,
+     "ukForms": {
+      "inf": "падати",
+      "ya": "падаю",
+      "vin": "падає",
+      "vony": "падають",
+      "past": [
+       "падав",
+       "падала",
+       "падало",
+       "падали"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Надворі занадто холодно.",
+     "en": [
+      "It's too cold outside."
+     ]
+    },
+    {
+     "uk": "Він їздить дуже швидко.",
+     "en": [
+      "He drives very fast."
+     ]
+    },
+    {
+     "uk": "Я теж так думаю.",
+     "en": [
+      "I think so too."
+     ]
+    },
+    {
+     "uk": "Парк недалеко.",
+     "en": [
+      "The park isn't far."
+     ]
+    },
+    {
+     "uk": "Вона принесла тільки воду.",
+     "en": [
+      "She brought only water."
+     ]
+    },
+    {
+     "uk": "Я погано почуваюся.",
+     "en": [
+      "I feel bad."
+     ]
+    },
+    {
+     "uk": "У нас достатньо грошей.",
+     "en": [
+      "We have enough money."
+     ]
+    },
+    {
+     "uk": "Хто ще прийде?",
+     "en": [
+      "Who else will come?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "title": "Фразові дієслова",
+   "rules": [
+    {
+     "title": "Що це",
+     "text": "Коротке слово після дієслова змінює зміст: give – давати, give up – здаватися. Учимо цілим висловом і одразу з прикладом.",
+     "examples": [
+      {
+       "en": "Don't give up!",
+       "uk": "Не здавайся!"
+      },
+      {
+       "en": "I get up at six.",
+       "uk": "Я встаю о шостій."
+      }
+     ]
+    },
+    {
+     "title": "Куди ставити займенник",
+     "text": "Якщо фраза розділяється, займенник стає посередині: call me back, give it back. Нероздільні не розриваємо: look for it.",
+     "examples": [
+      {
+       "en": "Please give it back.",
+       "uk": "Поверни це, будь ласка."
+      },
+      {
+       "en": "I'll call you back.",
+       "uk": "Я тобі передзвоню."
+      },
+      {
+       "en": "I'm looking for it.",
+       "uk": "Я це шукаю."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Фразові дієслова",
+     "words": [
+      {
+       "en": "come in",
+       "ipa": "kʌm ɪn",
+       "uk": "заходити"
+      },
+      {
+       "en": "come back",
+       "ipa": "kʌm bæk",
+       "uk": "повертатися"
+      },
+      {
+       "en": "call back",
+       "ipa": "kɔːl bæk",
+       "uk": "передзвонити"
+      },
+      {
+       "en": "call off",
+       "ipa": "kɔːl ɒf",
+       "uk": "скасувати"
+      },
+      {
+       "en": "check in",
+       "ipa": "tʃek ɪn",
+       "uk": "реєструватися (рейс, готель)"
+      },
+      {
+       "en": "check out",
+       "ipa": "tʃek aʊt",
+       "uk": "виписуватися з готелю"
+      },
+      {
+       "en": "get off",
+       "ipa": "ɡet ɒf",
+       "uk": "виходити з транспорту"
+      },
+      {
+       "en": "get up",
+       "ipa": "ɡet ʌp",
+       "uk": "вставати"
+      },
+      {
+       "en": "give up",
+       "ipa": "ɡɪv ʌp",
+       "uk": "здаватися"
+      },
+      {
+       "en": "give back",
+       "ipa": "ɡɪv bæk",
+       "uk": "повертати, віддавати"
+      },
+      {
+       "en": "go ahead",
+       "ipa": "ɡəʊ əˈhed",
+       "uk": "починати, продовжувати"
+      },
+      {
+       "en": "go away",
+       "ipa": "ɡəʊ əˈweɪ",
+       "uk": "іти геть"
+      },
+      {
+       "en": "look at",
+       "ipa": "lʊk æt",
+       "uk": "дивитися на"
+      },
+      {
+       "en": "look for",
+       "ipa": "lʊk fɔː",
+       "uk": "шукати"
+      },
+      {
+       "en": "put up with",
+       "ipa": "pʊt ʌp wɪð",
+       "uk": "миритися з"
+      },
+      {
+       "en": "put off",
+       "ipa": "pʊt ɒf",
+       "uk": "відкладати"
+      },
+      {
+       "en": "pay back",
+       "ipa": "peɪ bæk",
+       "uk": "повернути борг"
+      },
+      {
+       "en": "pay off",
+       "ipa": "peɪ ɒf",
+       "uk": "окупитися, виплатити"
+      },
+      {
+       "en": "sit down",
+       "ipa": "sɪt daʊn",
+       "uk": "сісти"
+      },
+      {
+       "en": "sit up",
+       "ipa": "sɪt ʌp",
+       "uk": "сісти з лежачого положення"
+      },
+      {
+       "en": "stand by",
+       "ipa": "stænd baɪ",
+       "uk": "підтримувати"
+      },
+      {
+       "en": "stand up",
+       "ipa": "stænd ʌp",
+       "uk": "встати"
+      }
+     ]
+    },
+    {
+     "title": "Природа",
+     "words": [
+      {
+       "en": "ocean",
+       "ipa": "ˈəʊʃn",
+       "uk": "океан"
+      },
+      {
+       "en": "sea",
+       "ipa": "siː",
+       "uk": "море"
+      },
+      {
+       "en": "river",
+       "ipa": "ˈrɪvə",
+       "uk": "річка"
+      },
+      {
+       "en": "lake",
+       "ipa": "leɪk",
+       "uk": "озеро"
+      },
+      {
+       "en": "bank",
+       "ipa": "bæŋk",
+       "uk": "берег річки"
+      },
+      {
+       "en": "beach",
+       "ipa": "biːtʃ",
+       "uk": "пляж"
+      },
+      {
+       "en": "mountain",
+       "ipa": "ˈmaʊntɪn",
+       "uk": "гора"
+      },
+      {
+       "en": "hill",
+       "ipa": "hɪl",
+       "uk": "пагорб"
+      },
+      {
+       "en": "tree",
+       "ipa": "triː",
+       "uk": "дерево"
+      },
+      {
+       "en": "forest",
+       "ipa": "ˈfɒrɪst",
+       "uk": "ліс"
+      },
+      {
+       "en": "grass",
+       "ipa": "ɡrɑːs",
+       "uk": "трава"
+      },
+      {
+       "en": "flowers",
+       "ipa": "ˈflaʊəz",
+       "uk": "квіти"
+      },
+      {
+       "en": "animal",
+       "ipa": "ˈænɪml",
+       "uk": "тварина"
+      },
+      {
+       "en": "bird",
+       "ipa": "bɜːd",
+       "uk": "пташка"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "check",
+     "ipa": "tʃek",
+     "uk": "перевіряти",
+     "past": "checked",
+     "participle": "checked",
+     "regular": true,
+     "ukForms": {
+      "inf": "перевіряти",
+      "ya": "перевіряю",
+      "vin": "перевіряє",
+      "vony": "перевіряють",
+      "past": [
+       "перевіряв",
+       "перевіряла",
+       "перевіряло",
+       "перевіряли"
+      ]
+     }
+    },
+    {
+     "en": "use",
+     "ipa": "juːz",
+     "uk": "використовувати",
+     "past": "used",
+     "participle": "used",
+     "regular": true,
+     "ukForms": {
+      "inf": "використовувати",
+      "ya": "використовую",
+      "vin": "використовує",
+      "vony": "використовують",
+      "past": [
+       "використовував",
+       "використовувала",
+       "використовувало",
+       "використовували"
+      ]
+     }
+    },
+    {
+     "en": "set",
+     "ipa": "set",
+     "uk": "встановлювати",
+     "past": "set",
+     "participle": "set",
+     "regular": false,
+     "ukForms": {
+      "inf": "встановлювати",
+      "ya": "встановлюю",
+      "vin": "встановлює",
+      "vony": "встановлюють",
+      "past": [
+       "встановлював",
+       "встановлювала",
+       "встановлювало",
+       "встановлювали"
+      ]
+     }
+    },
+    {
+     "en": "let",
+     "ipa": "let",
+     "uk": "дозволяти",
+     "past": "let",
+     "participle": "let",
+     "regular": false,
+     "ukForms": {
+      "inf": "дозволяти",
+      "ya": "дозволяю",
+      "vin": "дозволяє",
+      "vony": "дозволяють",
+      "past": [
+       "дозволяв",
+       "дозволяла",
+       "дозволяло",
+       "дозволяли"
+      ]
+     }
+    },
+    {
+     "en": "enjoy",
+     "ipa": "ɪnˈdʒɔɪ",
+     "uk": "насолоджуватися",
+     "past": "enjoyed",
+     "participle": "enjoyed",
+     "regular": true,
+     "ukForms": {
+      "inf": "насолоджуватися",
+      "ya": "насолоджуюся",
+      "vin": "насолоджується",
+      "vony": "насолоджуються",
+      "past": [
+       "насолоджувався",
+       "насолоджувалася",
+       "насолоджувалося",
+       "насолоджувалися"
+      ]
+     }
+    },
+    {
+     "en": "worry",
+     "ipa": "ˈwʌri",
+     "uk": "хвилюватися",
+     "past": "worried",
+     "participle": "worried",
+     "regular": true,
+     "ukForms": {
+      "inf": "хвилюватися",
+      "ya": "хвилююся",
+      "vin": "хвилюється",
+      "vony": "хвилюються",
+      "past": [
+       "хвилювався",
+       "хвилювалася",
+       "хвилювалося",
+       "хвилювалися"
+      ]
+     }
+    },
+    {
+     "en": "develop",
+     "ipa": "dɪˈveləp",
+     "uk": "розвивати, розробляти",
+     "past": "developed",
+     "participle": "developed",
+     "regular": true,
+     "ukForms": {
+      "inf": "розвивати",
+      "ya": "розвиваю",
+      "vin": "розвиває",
+      "vony": "розвивають",
+      "past": [
+       "розвивав",
+       "розвивала",
+       "розвивало",
+       "розвивали"
+      ]
+     }
+    },
+    {
+     "en": "grow",
+     "ipa": "ɡrəʊ",
+     "uk": "рости, вирощувати",
+     "past": "grew",
+     "participle": "grown",
+     "regular": false,
+     "ukForms": {
+      "inf": "рости",
+      "ya": "росту",
+      "vin": "росте",
+      "vony": "ростуть",
+      "past": [
+       "ріс",
+       "росла",
+       "росло",
+       "росли"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Вони скасували зустріч.",
+     "en": [
+      "They called off the meeting."
+     ]
+    },
+    {
+     "uk": "Коли ти повернешся?",
+     "en": [
+      "When will you come back?"
+     ]
+    },
+    {
+     "uk": "Я шукаю свої ключі.",
+     "en": [
+      "I'm looking for my keys."
+     ]
+    },
+    {
+     "uk": "Не відкладай це.",
+     "en": [
+      "Don't put it off."
+     ]
+    },
+    {
+     "uk": "Заходьте, будь ласка.",
+     "en": [
+      "Come in, please."
+     ]
+    },
+    {
+     "uk": "Вона вийшла з автобуса.",
+     "en": [
+      "She got off the bus."
+     ]
+    },
+    {
+     "uk": "Ми перевіримо це завтра.",
+     "en": [
+      "We will check it tomorrow."
+     ]
+    },
+    {
+     "uk": "За лісом є озеро.",
+     "en": [
+      "There is a lake behind the forest."
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "title": "Напрямки і погода",
+   "rules": [
+    {
+     "title": "Сторони світу",
+     "text": "In the north – на півночі, to the north – на північ. У назвах пишемо з великої: North America.",
+     "examples": [
+      {
+       "en": "Lviv is in the west of Ukraine.",
+       "uk": "Львів на заході України."
+      },
+      {
+       "en": "They went to the south.",
+       "uk": "Вони поїхали на південь."
+      }
+     ]
+    },
+    {
+     "title": "Яка погода",
+     "text": "Кажемо It + be: it is cold, it was windy, it will be sunny. Українською підмета немає, а англійською потрібне it.",
+     "examples": [
+      {
+       "en": "What's the weather like?",
+       "uk": "Яка погода?"
+      },
+      {
+       "en": "It was cloudy yesterday.",
+       "uk": "Учора було хмарно."
+      }
+     ]
+    },
+    {
+     "title": "Rain, raining, rainy",
+     "text": "It's raining – дощ іде зараз. It rains – буває взагалі. It's rainy – дощова погода.",
+     "examples": [
+      {
+       "en": "It's snowing.",
+       "uk": "Іде сніг."
+      },
+      {
+       "en": "It often rains in November.",
+       "uk": "У листопаді часто дощить."
+      }
+     ]
+    }
+   ],
+   "topics": [
+    {
+     "title": "Сторони світу",
+     "words": [
+      {
+       "en": "north",
+       "ipa": "nɔːθ",
+       "uk": "північ"
+      },
+      {
+       "en": "south",
+       "ipa": "saʊθ",
+       "uk": "південь"
+      },
+      {
+       "en": "west",
+       "ipa": "west",
+       "uk": "захід"
+      },
+      {
+       "en": "east",
+       "ipa": "iːst",
+       "uk": "схід"
+      },
+      {
+       "en": "northwest",
+       "ipa": "ˌnɔːθˈwest",
+       "uk": "північний захід"
+      },
+      {
+       "en": "northeast",
+       "ipa": "ˌnɔːθˈiːst",
+       "uk": "північний схід"
+      },
+      {
+       "en": "southwest",
+       "ipa": "ˌsaʊθˈwest",
+       "uk": "південний захід"
+      },
+      {
+       "en": "southeast",
+       "ipa": "ˌsaʊθˈiːst",
+       "uk": "південний схід"
+      }
+     ]
+    },
+    {
+     "title": "Погода",
+     "words": [
+      {
+       "en": "cold",
+       "ipa": "kəʊld",
+       "uk": "холодно"
+      },
+      {
+       "en": "warm",
+       "ipa": "wɔːm",
+       "uk": "тепло"
+      },
+      {
+       "en": "hot",
+       "ipa": "hɒt",
+       "uk": "спекотно"
+      },
+      {
+       "en": "sunny",
+       "ipa": "ˈsʌni",
+       "uk": "сонячно"
+      },
+      {
+       "en": "raining",
+       "ipa": "ˈreɪnɪŋ",
+       "uk": "іде дощ"
+      },
+      {
+       "en": "foggy",
+       "ipa": "ˈfɒɡi",
+       "uk": "туманно"
+      },
+      {
+       "en": "cloudy",
+       "ipa": "ˈklaʊdi",
+       "uk": "хмарно"
+      },
+      {
+       "en": "snowing",
+       "ipa": "ˈsnəʊɪŋ",
+       "uk": "іде сніг"
+      },
+      {
+       "en": "windy",
+       "ipa": "ˈwɪndi",
+       "uk": "вітряно"
+      }
+     ]
+    },
+    {
+     "title": "Природні явища",
+     "words": [
+      {
+       "en": "sky",
+       "ipa": "skaɪ",
+       "uk": "небо"
+      },
+      {
+       "en": "earth",
+       "ipa": "ɜːθ",
+       "uk": "земля"
+      },
+      {
+       "en": "sun",
+       "ipa": "sʌn",
+       "uk": "сонце"
+      },
+      {
+       "en": "moon",
+       "ipa": "muːn",
+       "uk": "місяць"
+      },
+      {
+       "en": "heat",
+       "ipa": "hiːt",
+       "uk": "спека"
+      },
+      {
+       "en": "wind",
+       "ipa": "wɪnd",
+       "uk": "вітер"
+      },
+      {
+       "en": "cloud",
+       "ipa": "klaʊd",
+       "uk": "хмара"
+      },
+      {
+       "en": "rain",
+       "ipa": "reɪn",
+       "uk": "дощ"
+      },
+      {
+       "en": "snow",
+       "ipa": "snəʊ",
+       "uk": "сніг"
+      },
+      {
+       "en": "lightning",
+       "ipa": "ˈlaɪtnɪŋ",
+       "uk": "блискавка"
+      },
+      {
+       "en": "storm",
+       "ipa": "stɔːm",
+       "uk": "буря, гроза"
+      },
+      {
+       "en": "rainbow",
+       "ipa": "ˈreɪnbəʊ",
+       "uk": "веселка"
+      },
+      {
+       "en": "fog",
+       "ipa": "fɒɡ",
+       "uk": "туман"
+      }
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "en": "run",
+     "ipa": "rʌn",
+     "uk": "бігати",
+     "past": "ran",
+     "participle": "run",
+     "regular": false,
+     "ukForms": {
+      "inf": "бігати",
+      "ya": "бігаю",
+      "vin": "бігає",
+      "vony": "бігають",
+      "past": [
+       "бігав",
+       "бігала",
+       "бігало",
+       "бігали"
+      ]
+     }
+    },
+    {
+     "en": "jump",
+     "ipa": "dʒʌmp",
+     "uk": "стрибати",
+     "past": "jumped",
+     "participle": "jumped",
+     "regular": true,
+     "ukForms": {
+      "inf": "стрибати",
+      "ya": "стрибаю",
+      "vin": "стрибає",
+      "vony": "стрибають",
+      "past": [
+       "стрибав",
+       "стрибала",
+       "стрибало",
+       "стрибали"
+      ]
+     }
+    },
+    {
+     "en": "drive",
+     "ipa": "draɪv",
+     "uk": "водити машину, їхати",
+     "past": "drove",
+     "participle": "driven",
+     "regular": false,
+     "ukForms": {
+      "inf": "водити",
+      "ya": "воджу",
+      "vin": "водить",
+      "vony": "водять",
+      "past": [
+       "водив",
+       "водила",
+       "водило",
+       "водили"
+      ]
+     }
+    },
+    {
+     "en": "fly",
+     "ipa": "flaɪ",
+     "uk": "літати",
+     "past": "flew",
+     "participle": "flown",
+     "regular": false,
+     "ukForms": {
+      "inf": "літати",
+      "ya": "літаю",
+      "vin": "літає",
+      "vony": "літають",
+      "past": [
+       "літав",
+       "літала",
+       "літало",
+       "літали"
+      ]
+     }
+    },
+    {
+     "en": "swim",
+     "ipa": "swɪm",
+     "uk": "плавати",
+     "past": "swam",
+     "participle": "swum",
+     "regular": false,
+     "ukForms": {
+      "inf": "плавати",
+      "ya": "плаваю",
+      "vin": "плаває",
+      "vony": "плавають",
+      "past": [
+       "плавав",
+       "плавала",
+       "плавало",
+       "плавали"
+      ]
+     }
+    },
+    {
+     "en": "dive",
+     "ipa": "daɪv",
+     "uk": "пірнати",
+     "past": "dived",
+     "participle": "dived",
+     "regular": true,
+     "ukForms": {
+      "inf": "пірнати",
+      "ya": "пірнаю",
+      "vin": "пірнає",
+      "vony": "пірнають",
+      "past": [
+       "пірнав",
+       "пірнала",
+       "пірнало",
+       "пірнали"
+      ]
+     }
+    },
+    {
+     "en": "play",
+     "ipa": "pleɪ",
+     "uk": "грати",
+     "past": "played",
+     "participle": "played",
+     "regular": true,
+     "ukForms": {
+      "inf": "грати",
+      "ya": "граю",
+      "vin": "грає",
+      "vony": "грають",
+      "past": [
+       "грав",
+       "грала",
+       "грало",
+       "грали"
+      ]
+     }
+    },
+    {
+     "en": "win",
+     "ipa": "wɪn",
+     "uk": "вигравати, перемагати",
+     "past": "won",
+     "participle": "won",
+     "regular": false,
+     "ukForms": {
+      "inf": "вигравати",
+      "ya": "виграваю",
+      "vin": "виграває",
+      "vony": "вигравають",
+      "past": [
+       "вигравав",
+       "вигравала",
+       "вигравало",
+       "вигравали"
+      ]
+     }
+    }
+   ],
+   "practice": [
+    {
+     "uk": "Завтра буде вітряно.",
+     "en": [
+      "It will be windy tomorrow."
+     ]
+    },
+    {
+     "uk": "Вони живуть на півдні.",
+     "en": [
+      "They live in the south."
+     ]
+    },
+    {
+     "uk": "Зараз іде дощ?",
+     "en": [
+      "Is it raining now?"
+     ]
+    },
+    {
+     "uk": "Учора було холодно й туманно.",
+     "en": [
+      "It was cold and foggy yesterday."
+     ]
+    },
+    {
+     "uk": "Ми виграли!",
+     "en": [
+      "We won!"
+     ]
+    },
+    {
+     "uk": "Він щодня бігає в парку.",
+     "en": [
+      "He runs in the park every day."
+     ]
+    },
+    {
+     "uk": "Літак полетів на схід.",
+     "en": [
+      "The plane flew to the east."
+     ]
+    },
+    {
+     "uk": "Вона не плаває, коли холодно.",
+     "en": [
+      "She doesn't swim when it's cold."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,442 @@
+// Сторінки сайту.
+import { $, $$, LESSONS, WORDS, VERBS, WORD, VERB, esc, num, plural, toast, say, speaker, pastSound, shuffle, pick, voice } from './core.js'
+import {
+  state, save, day, streak, counted, ymd, addDays, toDate, errorRate, newLeft, lessonState,
+  INTERVALS, exportText, parseImport, replaceState
+} from './store.js'
+import {
+  TENSE_UK, TYPE_UK, SIGN, form, enOf, ukOf, soundOf, sentence, makeForms, verbPool, weakVerbs, weakForms, weakWords,
+  isDue, wordPlan, cardQueue, progress, currentLesson, stepOf, todayStep, summaryQueue
+} from './tasks.js'
+import { run, sheet, rules, result, ruleHtml } from './session.js'
+
+const app = $('#app')
+const go = path => { location.hash = '#/' + path }
+const cap1 = s => s[0].toUpperCase() + s.slice(1)
+const WORD_F = ['слово', 'слова', 'слів'], RULE_F = ['правило', 'правила', 'правил'], VERB_F = ['дієслово', 'дієслова', 'дієслів'],
+  SENT_F = ['речення', 'речення', 'речень'], DAY_F = ['день', 'дні', 'днів']
+const opt = (v, text, cur) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(text)}</option>`
+const bar = pct => `<span class="bar"><i style="width:${pct}%"></i></span>`
+const pctOk = bits => Math.round((1 - errorRate(bits)) * 100)
+
+// Дев'ять форм: стовпець — час, рядок — вид речення.
+function grid(verb, p, { uk = true, acc = false } = {}) {
+  let x
+  return `<div class="grid" role="group" aria-label="Дев'ять форм: ${esc(verb.en)}">${TENSES.map(t =>
+    `<h3 class="${t}">${cap1(TENSE_UK[t])}</h3>` + TYPES.map(y => {
+      const k = form(verb, p, t, y, x)
+      x = k.x ?? x
+      const bits = acc && state.forms[t + y]
+      return `<button type="button" class="${t}" data-say="${esc(soundOf(k))}"><b>${esc(enOf(k))}</b>${uk ? `<span lang="uk">${esc(ukOf(k))}</span>` : ''}${acc ? `<em>${bits ? pctOk(bits) + '%' : 'ще не було'}</em>` : ''}</button>`
+    }).join('')).join('')}</div>`
+}
+const pronouns = cur => `<div class="seg" role="group" aria-label="Займенник">${PRONOUNS.map(p => `<button type="button" data-p="${p}" aria-pressed="${p === cur}">${p}</button>`).join('')}</div>`
+const verbSelect = cur => LESSONS.map(l => `<optgroup label="Урок ${l.id}">${l.verbs.map(v => opt(v.en, `${v.en}: ${v.uk}`, cur)).join('')}</optgroup>`).join('')
+const lessonOptions = (cur, prefix = '') => LESSONS.map(l => opt(prefix + l.id, `Урок ${l.id}. ${l.title}`, cur)).join('')
+const dots = c => `<span class="dots" role="img" aria-label="${c ? `коробка ${c.b} з 5` : 'ще не вчили'}">${[1, 2, 3, 4, 5].map(i => `<i class="${c && c.b >= i ? 'on' : ''}"></i>`).join('')}</span>`
+const wordRow = w => `<li>${speaker(w.en)}<span><b>${esc(w.en)}</b> <span class="ipa">/${esc(w.ipa)}/</span></span><span class="tr">${esc(w.uk)}</span>${dots(state.srs[w.key])}</li>`
+
+// ---------- Сьогодні ----------
+
+function stepText({ step }) {
+  const n = k => step.filter(s => s.kind === k)
+  const out = []
+  if (n('rules').length) out.push(num(n('rules')[0].idx.length, ...RULE_F))
+  if (n('verb').length) out.push(n('verb').map(s => s.verb.en).join(', '))
+  if (n('practice').length) out.push(num(n('practice')[0].idx.length, ...SENT_F) + ' на переклад')
+  if (n('summary').length) out.push('підсумкова перевірка')
+  return out.join('; ')
+}
+
+export function today() {
+  const d = day(), st = todayStep(), words = wordPlan(st.lesson), s = streak()
+  const verbs = LESSONS[st.lesson - 1].verbs, date = new Date()
+  const seed = Math.floor(date.getTime() / 864e5)
+  const parts = [
+    ['Схема', d.part === 0 && d.sec ? `лишилося ${Math.ceil((300 - d.sec) / 60)} хв` : '5 хвилин дев\'яти форм'],
+    ['Слова', [words.due.length && num(words.due.length, ...WORD_F) + ' повторити', words.fresh.length && num(words.fresh.length, 'нове', 'нові', 'нових')].filter(Boolean).join(', ') || 'на сьогодні все'],
+    [`Урок ${st.lesson}. ${LESSONS[st.lesson - 1].title}`, stepText(st) || 'усі уроки пройдено']
+  ]
+  const started = !d.done && (d.part > 0 || d.sec > 0)
+  app.innerHTML = `<div class="hero"><section>
+      <p class="date">${cap1(date.toLocaleDateString('uk', { weekday: 'long', day: 'numeric', month: 'long' }))}</p>
+      <h1>${d.done ? 'На сьогодні все' : started ? 'Продовжимо' : 'Сьогодні'}</h1>
+      <p>${s ? `Серія: ${num(s, ...DAY_F)}${s > 1 ? ' поспіль' : ''}.` : 'Серія днів почнеться сьогодні.'} ${d.a ? `Відповідей сьогодні: ${d.a}.` : ''}</p>
+      <ol class="plan">${parts.map(([a, b], i) => `<li class="${d.done || d.part > i ? 'done' : ''}"><b>${esc(a)}</b><span>${d.done || d.part > i ? 'зроблено' : esc(b)}</span></li>`).join('')}</ol>
+      <div class="btns"><button type="button" class="main" id="start">${d.done ? 'Позайматися ще' : started ? 'Продовжити' : 'Почати'}</button></div>
+    </section>${grid(verbs[seed % verbs.length], PRONOUNS[seed % 7])}</div>`
+  $('#start').onclick = () => { if (d.done) { d.part = 0; d.sec = 0; save() } go('today/go') }
+}
+
+// Заняття з трьох частин. Поступ лежить у day(), тому його можна перервати й продовжити.
+export function todayGo() {
+  const d = day(), exit = () => go('today')
+  const nextPart = () => { d.part++; save(); part() }
+  const between = (title, stats, next) => result({ title, stats, buttons: [{ text: next, go: part }, { text: 'Перерва', go: exit }] })
+  function part() {
+    if (d.part === 0) {
+      const { lesson } = todayStep()
+      return run({
+        make: n => makeForms(n, { pool: LESSONS.slice(0, lesson).flatMap(l => l.verbs) }),
+        seconds: 300, spent: d.sec, exit, skip: { text: 'До слів', go: nextPart },
+        onTick(sec) { if (Math.floor(sec / 5) !== Math.floor(d.sec / 5)) { d.sec = sec; save() } else d.sec = sec },
+        onDone(stats) { d.part = 1; save(); between('Схему зроблено', stats, 'Далі: слова') }
+      })
+    }
+    if (d.part === 1) {
+      const w = wordPlan(todayStep().lesson), queue = cardQueue(w.due, w.fresh)
+      if (!queue.length) return nextPart()
+      return run({ queue, exit, skip: { text: 'До уроку', go: nextPart }, onDone(stats) { d.part = 2; save(); between('Слова зроблено', stats, 'Далі: урок') } })
+    }
+    const { lesson, step } = todayStep()
+    runSteps(step, exit, () => {
+      d.done = true
+      save()
+      const pr = progress(lesson), rate = d.a ? Math.round(d.ok / d.a * 100) : 0
+      result({
+        title: 'Заняття зроблено',
+        text: `${num(d.a, 'відповідь', 'відповіді', 'відповідей')} за день, правильних ${rate}%. Урок ${lesson} пройдено на ${pr.pct}%. Серія: ${num(streak(), ...DAY_F)}.`,
+        buttons: [{ text: 'Готово', go: exit }, { text: `До уроку ${lesson}`, go: () => go('lesson/' + lesson) }]
+      })
+    })
+  }
+  part()
+}
+
+// Кроки уроку один за одним.
+function runSteps(steps, exit, done) {
+  const [s, ...rest] = steps
+  if (!s) return done()
+  const onDone = () => runSteps(rest, exit, done)
+  if (s.kind === 'rules') rules({ ...s, exit, onDone })
+  else if (s.kind === 'verb') sheet({ verb: s.verb, exit, onDone })
+  else if (s.kind === 'practice') run({ queue: s.idx.map(i => sentence(s.lesson, i)), exit, onDone })
+  else run({
+    queue: summaryQueue(s.lesson), exit,
+    onDone(stats) {
+      lessonState(s.lesson).s = { ok: stats.ok, total: stats.first, d: ymd() }
+      save()
+      onDone()
+    }
+  })
+}
+
+// ---------- Уроки ----------
+
+export function lessons() {
+  const cur = currentLesson()
+  app.innerHTML = `<div class="wrap"><h1>Уроки</h1><p>Усі відкриті. «Сьогодні» веде по черзі, але можна зайти в будь-який.</p>
+    <ol class="lessons">${LESSONS.map(l => {
+      const p = progress(l.id)
+      return `<li><a href="#/lesson/${l.id}"${l.id === cur ? ' aria-current="step"' : ''}><span class="n">${l.id}</span><span><b>${esc(l.title)}</b>
+        <small>${[num(l.rules.length, ...RULE_F), p.words[1] && num(p.words[1], ...WORD_F), num(l.verbs.length, ...VERB_F)].filter(Boolean).join(', ')}</small>${bar(p.pct)}</span><span class="pct">${p.pct}%</span></a></li>`
+    }).join('')}</ol></div>`
+}
+
+export function lesson(id) {
+  const l = LESSONS[id - 1]
+  if (!l) return go('lessons')
+  const s = lessonState(id), p = progress(id), next = stepOf(id), of = a => `${a[0]} з ${a[1]}`
+  const secs = [['rules', 'Правила'], ['words', 'Слова'], ['verbs', 'Дієслова'], ['practice', 'Речення'], ['summary', 'Підсумок']].filter(x => p[x[0]][1])
+  app.innerHTML = `<div class="wrap lesson">
+    <p class="date"><a href="#/lessons">Уроки</a>, ${id} з ${LESSONS.length}</p><h1>${esc(l.title)}</h1>
+    <div class="lead">${bar(p.pct)}<span class="pct">${p.pct}%</span>${next.length ? '<button type="button" class="main" data-go="next">Продовжити урок</button>' : ''}</div>
+    <div class="chips">${secs.map(([k, t]) => `<button type="button" data-to="${k}">${t} <small>${of(p[k])}</small></button>`).join('')}</div>
+
+    <section id="s-rules"><div class="sec"><h2>Правила</h2><button type="button" class="link" id="tr" aria-pressed="false">Сховати переклад</button></div>
+      <div class="rules">${l.rules.map((r, i) => `<article>${ruleHtml(r)}<label class="check"><input type="checkbox" id="rule-${i}" data-r="${i}"${s.r[i] ? ' checked' : ''}> Зрозуміло</label></article>`).join('')}</div></section>
+    ${l.topics.length ? `<section id="s-words"><h2>Слова</h2>${l.topics.map((t, i) => {
+      const fresh = t.words.filter(w => !state.srs[w.key]).length
+      return `<div class="sec"><h3>${esc(t.title)}</h3><button type="button" data-go="words/${i}">${fresh ? `Вчити (${fresh})` : 'Повторити'}</button></div><ul class="words">${t.words.map(wordRow).join('')}</ul>`
+    }).join('')}</section>` : ''}
+    <section id="s-verbs"><h2>Дієслова</h2><p>Для кожного дієслова дев'ять українських речень, по одному на форму.</p>
+      <ul class="verbs">${l.verbs.map(v => `<li class="${s.v[v.en] ? 'done' : ''}">${speaker(v.en)}<span><b><a href="#/verbs/${v.en}">${esc(v.en)}</a></b> <span class="ipa">/${esc(v.ipa)}/</span><span class="tr">${esc(v.uk)}</span></span><button type="button" data-go="verb/${v.en}">${s.v[v.en] ? 'Ще раз' : 'Тренувати'}</button></li>`).join('')}</ul></section>
+    <section id="s-practice"><h2>Переклад речень</h2><p>Перекладено ${of(p.practice)}. ${p.practice[0] === p.practice[1] ? 'Можна пройти всі ще раз.' : 'Скорочення приймаються, а якщо ваш варіант теж правильний, його можна зарахувати.'}</p>
+      <button type="button" data-go="practice">${p.practice[0] === p.practice[1] ? 'Пройти ще раз' : 'Перекладати'}</button></section>
+    <section id="s-summary"><h2>Підсумок</h2><p>${s.s ? `Останній результат: ${s.s.ok} з ${s.s.total} з першого разу, ${toDate(s.s.d).toLocaleDateString('uk')}.` : 'Форми, слова й речення уроку впереміш.'}</p>
+      <button type="button" data-go="summary">${s.s ? 'Перевірити ще раз' : 'Перевірити себе'}</button></section></div>`
+
+  app.firstChild.onclick = e => {
+    const b = e.target.closest('button')
+    if (b?.dataset.go) go(`lesson/${id}/${b.dataset.go}`)
+    if (b?.dataset.to) $('#s-' + b.dataset.to).scrollIntoView({ block: 'start' })
+    if (b?.id === 'tr') {
+      const hide = $('.rules').classList.toggle('hide-tr')
+      b.setAttribute('aria-pressed', hide)
+      b.textContent = hide ? 'Показати переклад' : 'Сховати переклад'
+    }
+  }
+  $('.rules').onchange = e => {
+    const i = e.target.dataset.r
+    e.target.checked ? s.r[i] = 1 : delete s.r[i]
+    save()
+    const q = progress(id)
+    $('.lead .bar i').style.width = q.pct + '%'
+    $('.lead .pct').textContent = q.pct + '%'
+    $('[data-to=rules] small').textContent = of(q.rules)
+  }
+}
+
+export function lessonGo(id, what, arg) {
+  const l = LESSONS[id - 1], exit = () => go('lesson/' + id)
+  if (!l) return go('lessons')
+  const end = (title, again) => stats => result({ title, stats, buttons: [{ text: 'До уроку', go: exit }, ...again ? [{ text: 'Ще раз', go: again }] : []] })
+  if (what === 'next') return runSteps(stepOf(id), exit, () => result({ title: 'Крок зроблено', text: `Урок пройдено на ${progress(id).pct}%.`, buttons: [{ text: 'До уроку', go: exit }] }))
+  if (what === 'words' && l.topics[arg]) return studyWords(l.topics[arg].words, exit)
+  if (what === 'verb' && VERB[arg]) return verbSheet(VERB[arg], exit, l.verbs)
+  if (what === 'practice') {
+    const all = l.practice.map((_, i) => i), left = all.filter(i => !lessonState(id).p[i])
+    return run({ queue: (left.length ? left : shuffle(all)).map(i => sentence(id, i)), exit, onDone: end('Речення перекладено', () => lessonGo(id, 'practice')) })
+  }
+  if (what === 'summary') return runSteps([{ kind: 'summary', lesson: id }], exit, () => {
+    const r = lessonState(id).s
+    result({ title: `Урок ${id}: ${r.ok} з ${r.total}`, text: r.ok >= r.total * 0.8 ? 'Схема й слова тримаються. Можна йти далі.' : 'Помилки повернуться в повтореннях. За день-два спробуйте ще раз.', buttons: [{ text: 'До уроку', go: exit }, { text: 'Ще раз', go: () => lessonGo(id, 'summary') }] })
+  })
+  exit()
+}
+
+function verbSheet(verb, exit, list) {
+  const again = v => () => verbSheet(v, exit, list)
+  sheet({
+    verb, exit,
+    onDone(stats) {
+      const next = list[(list.indexOf(verb) + 1) % list.length]
+      result({ title: verb.en, stats, buttons: [...next !== verb ? [{ text: `Далі: ${next.en}`, go: again(next) }] : [], { text: 'Ще раз', go: again(verb) }, { text: 'Готово', go: exit }] })
+    }
+  })
+}
+
+// Нові слова в межах денного ліміту, решта — на повторення.
+function studyWords(words, exit) {
+  const known = words.filter(w => state.srs[w.key]), all = words.filter(w => !state.srs[w.key]), fresh = all.slice(0, newLeft())
+  const due = known.filter(w => isDue(w.key))
+  const queue = cardQueue(due.length || fresh.length ? due : known, fresh)
+  const limit = `Нових слів на сьогодні досить: ${day().n} з ${state.settings.newPerDay}. Число можна змінити на сторінці «Прогрес».`
+  if (!queue.length) return result({ title: 'Продовжимо завтра', text: limit, buttons: [{ text: 'Назад', go: exit }] })
+  run({
+    queue, exit,
+    onDone(stats) { result({ title: 'Слова зроблено', text: all.length > fresh.length ? limit : '', stats, buttons: [{ text: 'Готово', go: exit }] }) }
+  })
+}
+
+// ---------- Тренажер ----------
+
+const MODES = [['scheme', 'Схема'], ['translate', 'Переклад дієслова'], ['table', 'Таблиця'], ['speed', 'На швидкість']]
+const HINT = {
+  scheme: 'Бачите займенник, дієслово, час і вид речення. Пишете готове речення.',
+  translate: 'Одне дієслово й дев\'ять українських речень, по одному на кожну форму.',
+  table: 'Усі дев\'ять форм разом. Натисніть на форму, щоб її почути.',
+  speed: '60 секунд. Правильна відповідь одразу дає наступне завдання.'
+}
+
+export function trainer() {
+  const c = state.trainer
+  if (!VERB[c.verb]) c.verb = 'come'
+  const redraw = () => { save(); trainer() }
+  const pool = `<label for="t-verbs">Дієслова</label><select id="t-verbs">${opt('all', 'Усі', c.verbs)}${opt('irregular', 'Лише неправильні', c.verbs)}${weakVerbs(1).length ? opt('weak', 'Слабкі місця', c.verbs) : ''}${lessonOptions(c.verbs, 'l')}</select>`
+  const chips = (name, list, label) => list.map(x => `<button type="button" class="chip ${name === 'tenses' ? x : ''}" data-${name}="${x}" aria-pressed="${c[name].includes(x)}">${label(x)}</button>`).join('')
+  const input = `<span class="lab">Відповідь</span><div class="seg">${[['type', 'Вводити'], ['choice', 'Вибір із чотирьох']].map(([k, t]) => `<button type="button" data-input="${k}" aria-pressed="${state.settings.input === k}">${t}</button>`).join('')}</div>`
+  const cells = `<span class="lab">Часи</span><div class="row">${chips('tenses', TENSES, x => cap1(TENSE_UK[x]))}</div>
+    <span class="lab">Речення</span><div class="row">${chips('types', TYPES, x => `${SIGN[x]} ${TYPE_UK[x]}`)}</div>`
+  const start = '<div class="btns"><button type="button" class="main" id="t-go">Почати</button></div>'
+  const best = state.best[state.settings.input]
+  const body = {
+    scheme: () => `<div class="set">${pool}${cells}<label for="t-count">Завдань</label><select id="t-count">${[10, 20, 40, 60].map(n => opt(n, n, c.count)).join('')}</select>${input}</div>${start}`,
+    speed: () => `<p class="record">Рекорд: <b>${Number(best) || 0}</b> ${plural(Number(best) || 0, 'правильна відповідь', 'правильні відповіді', 'правильних відповідей')} за хвилину</p><div class="set">${pool}${cells}${input}</div>${start}`,
+    translate: () => `<div class="set"><label for="t-verb">Дієслово</label><div class="row"><select id="t-verb">${verbSelect(c.verb)}</select><button type="button" id="t-rnd">Випадкове</button></div>${input}</div>${start}`,
+    table: () => `<div class="set"><label for="t-verb">Дієслово</label><div class="row"><select id="t-verb">${verbSelect(c.verb)}</select><button type="button" id="t-rnd">Випадкове</button></div><span class="lab">Займенник</span>${pronouns(c.pronoun)}</div>`
+  }[c.mode]()
+  app.innerHTML = `<div class="wrap trainer"><h1>Тренажер схеми</h1>
+    <div class="tabs" role="group" aria-label="Режим">${MODES.map(([k, t]) => `<button type="button" data-mode="${k}" aria-pressed="${k === c.mode}">${t}</button>`).join('')}</div>
+    <p>${HINT[c.mode]}</p>${body}</div>${c.mode === 'table' ? grid(VERB[c.verb], c.pronoun) : ''}`
+
+  const wrap = $('.trainer')
+  wrap.onclick = e => {
+    const b = e.target.closest('button'), x = b?.dataset
+    if (!b) return
+    if (x.mode) { c.mode = x.mode; redraw() }
+    if (x.input) { state.settings.input = x.input; redraw() }
+    if (x.p) { c.pronoun = x.p; redraw() }
+    for (const name of ['tenses', 'types']) if (x[name]) {
+      const on = c[name].includes(x[name])
+      if (on && c[name].length === 1) return toast('Потрібен хоча б один варіант')
+      const all = name === 'tenses' ? TENSES : TYPES
+      c[name] = all.filter(k => k === x[name] ? !on : c[name].includes(k))
+      redraw()
+    }
+    if (b.id === 't-rnd') { c.verb = pick(VERBS).en; redraw() }
+    if (b.id === 't-go') go(c.mode === 'translate' ? `trainer/verb/${c.verb}` : `trainer/${c.mode}`)
+  }
+  wrap.onchange = e => {
+    if (e.target.id === 't-verbs') c.verbs = e.target.value
+    if (e.target.id === 't-verb') c.verb = e.target.value
+    if (e.target.id === 't-count') c.count = Number(e.target.value)
+    redraw()
+  }
+}
+
+export function trainerGo(what, arg) {
+  const c = state.trainer, exit = () => go('trainer')
+  let pool = verbPool(c.verbs)
+  if (!pool.length) pool = VERBS
+  const conf = { pool, tenses: c.tenses, types: c.types }
+  if (what === 'verb' && VERB[arg]) return verbSheet(VERB[arg], exit, LESSONS[VERB[arg].lesson - 1].verbs)
+  if (what === 'scheme') return run({
+    queue: makeForms(c.count, conf), exit,
+    onDone: stats => result({ title: 'Схему зроблено', stats, buttons: [{ text: 'Ще раз', go: () => trainerGo(what) }, { text: 'Готово', go: exit }] })
+  })
+  if (what === 'speed') {
+    const mode = state.settings.input
+    return run({
+      make: n => makeForms(n, conf), seconds: 60, speed: true, exit,
+      onDone(stats) {
+        const old = Number(state.best[mode]) || 0, record = stats.right > old
+        if (record) { state.best[mode] = stats.right; save() }
+        result({
+          title: `${num(stats.right, 'правильна', 'правильні', 'правильних')} за хвилину`, text: record ? `Новий рекорд, попередній був ${old}.` : `Рекорд: ${old}.`,
+          stats: { wrong: stats.wrong }, buttons: [{ text: 'Ще раз', go: () => trainerGo(what) }, { text: 'Готово', go: exit }]
+        })
+      }
+    })
+  }
+  if (what === 'weak') {
+    const vs = weakVerbs(8).map(v => VERB[v]), fs = weakForms(9)
+    const queue = makeForms(20, {
+      pool: vs.length > 2 ? vs : [...vs, ...LESSONS[currentLesson() - 1].verbs],
+      ...fs.length && { tenses: TENSES.filter(t => fs.some(f => f.startsWith(t))), types: TYPES.filter(y => fs.some(f => f.endsWith(y))) }
+    })
+    const back = () => go('progress')
+    return run({ queue, exit: back, onDone: stats => result({ title: 'Слабкі місця', stats, buttons: [{ text: 'Готово', go: back }, { text: 'Ще раз', go: () => trainerGo(what) }] }) })
+  }
+  exit()
+}
+
+// ---------- Слова ----------
+
+const wf = { q: '', lesson: '', status: '' }
+const STATUS = { '': 'Усі', new: 'Ще не вчили', due: 'Пора повторити', learning: 'У роботі', known: 'Вивчені' }
+const statusOf = w => { const c = state.srs[w.key]; return !c ? 'new' : isDue(w.key) ? 'due' : c.b === 5 ? 'known' : 'learning' }
+const found = () => {
+  const q = wf.q.trim().toLowerCase()
+  return WORDS.filter(w => (!wf.lesson || w.lesson === Number(wf.lesson)) && (!wf.status || statusOf(w) === wf.status) && (!q || w.en.toLowerCase().includes(q) || w.uk.toLowerCase().includes(q)))
+}
+export function words() {
+  const due = WORDS.filter(w => isDue(w.key)).length
+  app.innerHTML = `<div class="wrap"><h1>Слова</h1>
+    <div class="lead"><p>${due ? `На сьогодні ${num(due, ...WORD_F)} до повторення.` : 'Повторювати сьогодні нічого.'} Нових можна ще ${newLeft()}.</p>${due ? '<button type="button" class="main" id="w-due">Повторити</button>' : ''}</div>
+    <div class="filters"><input type="search" id="w-q" placeholder="Пошук англійською чи українською" aria-label="Пошук слова" value="${esc(wf.q)}">
+      <select id="w-lesson" aria-label="Урок">${opt('', 'Усі уроки', wf.lesson)}${LESSONS.filter(l => l.topics.length).map(l => opt(l.id, `Урок ${l.id}. ${l.title}`, wf.lesson)).join('')}</select>
+      <select id="w-status" aria-label="Стан">${Object.entries(STATUS).map(([k, t]) => opt(k, t, wf.status)).join('')}</select></div>
+    <div class="sec"><p id="w-n"></p><button type="button" id="w-set">Вчити показані</button></div><ul class="words" id="w-list"></ul></div>`
+  const draw = () => {
+    const f = found()
+    $('#w-n').textContent = f.length ? `Показано ${num(f.length, ...WORD_F)}` : 'Нічого не знайшлося. Спробуйте інше слово або зніміть фільтр.'
+    $('#w-set').hidden = !f.length
+    $('#w-list').innerHTML = f.map(wordRow).join('')
+  }
+  $('.filters').oninput = () => { wf.q = $('#w-q').value; wf.lesson = $('#w-lesson').value; wf.status = $('#w-status').value; draw() }
+  if (due) $('#w-due').onclick = () => go('words/due')
+  $('#w-set').onclick = () => go('words/shown')
+  draw()
+}
+export function wordsGo(what) {
+  const exit = () => go('words')
+  if (what === 'due') return run({ queue: cardQueue(wordPlan(0).due, []), exit, onDone: stats => result({ title: 'Повторення зроблено', stats, buttons: [{ text: 'Готово', go: exit }] }) })
+  studyWords(shuffleKnown(found()), exit)
+}
+// Для довгого списку беремо 40 слів, починаючи з тих, що ближче до повторення.
+const shuffleKnown = list => [...list].sort((a, b) => (state.srs[a.key]?.d ?? '0') < (state.srs[b.key]?.d ?? '0') ? -1 : 1).slice(0, 40)
+
+// ---------- Дієслова ----------
+
+const vf = { q: '', lesson: '', irregular: false }
+export function verbs() {
+  app.innerHTML = `<div class="wrap"><h1>Дієслова</h1><p>Натисніть на дієслово, щоб побачити всі дев'ять форм.</p>
+    <div class="filters"><input type="search" id="v-q" placeholder="Пошук" aria-label="Пошук дієслова" value="${esc(vf.q)}">
+      <select id="v-lesson" aria-label="Урок">${opt('', 'Усі уроки', vf.lesson)}${lessonOptions(vf.lesson)}</select>
+      <label class="check"><input type="checkbox" id="v-irr"${vf.irregular ? ' checked' : ''}> Лише неправильні</label></div>
+    <p id="v-n"></p><table class="vt"><thead><tr><th>Дієслово</th><th>Минуле</th><th>Третя форма</th><th>Переклад</th></tr></thead><tbody></tbody></table></div>`
+  const draw = () => {
+    const q = vf.q.trim().toLowerCase()
+    const f = VERBS.filter(v => (!vf.lesson || v.lesson === Number(vf.lesson)) && (!vf.irregular || !v.regular) && (!q || [v.en, v.past, v.participle, v.uk].some(x => x.toLowerCase().includes(q))))
+    $('#v-n').textContent = f.length ? num(f.length, ...VERB_F) : 'Нічого не знайшлося.'
+    $('.vt').hidden = !f.length
+    $('.vt tbody').innerHTML = f.map(v => `<tr class="${v.regular ? '' : 'irr'}"><td>${speaker(v.en)}<a href="#/verbs/${v.en}">${esc(v.en)}</a><span class="ipa">/${esc(v.ipa)}/</span></td>
+      <td>${esc(v.past)}${v.en === 'read' ? ' <span class="ipa">/red/</span>' : ''}</td><td>${esc(v.participle) || '–'}</td><td>${esc(v.uk)}</td></tr>`).join('')
+  }
+  $('.filters').oninput = () => { vf.q = $('#v-q').value; vf.lesson = $('#v-lesson').value; vf.irregular = $('#v-irr').checked; draw() }
+  draw()
+}
+
+export function verb(en) {
+  const v = VERB[en], c = state.trainer
+  if (!v) return go('verbs')
+  const bits = state.verbs[en]
+  const forms = [[v.en, v.en], [v.past, pastSound(v)], [v.participle, v.en === 'read' ? 'red' : v.participle]].filter(f => f[0])
+  app.innerHTML = `<div class="wrap"><p class="date"><a href="#/verbs">Дієслова</a>, <a href="#/lesson/${v.lesson}">урок ${v.lesson}</a></p>
+    <h1>${esc(v.en)}</h1><p><span class="ipa">/${esc(v.ipa)}/</span> ${esc(v.uk)}. ${v.regular ? 'Правильне' : 'Неправильне'}.${bits ? ` Правильних відповідей: ${pctOk(bits)}%.` : ''}</p>
+    <p class="forms">${forms.map(([t, s]) => `<span>${speaker(s, t)}<b>${esc(t)}</b></span>`).join('')}</p>
+    ${v.en === 'read' ? '<p>Пишеться всюди однаково, але в минулому й третій формі читається /red/.</p>' : ''}
+    <div class="lead">${pronouns(c.pronoun)}<button type="button" class="main" id="v-go">Тренувати</button></div></div>${grid(v, c.pronoun)}`
+  $('.seg').onclick = e => { const p = e.target.dataset.p; if (p) { c.pronoun = p; save(); verb(en) } }
+  $('#v-go').onclick = () => go(`verbs/${en}/go`)
+}
+export const verbGo = en => VERB[en] ? verbSheet(VERB[en], () => go('verbs/' + en), LESSONS[VERB[en].lesson - 1].verbs) : go('verbs')
+
+// ---------- Прогрес ----------
+
+export function progressPage() {
+  const s = state.settings, now = ymd(), known = WORDS.filter(w => state.srs[w.key])
+  const box = [0, 1, 2, 3, 4, 5].map(b => b ? known.filter(w => Math.max(1, state.srs[w.key].b) === b).length : WORDS.length - known.length)
+  const done = LESSONS.filter(l => progress(l.id).pct === 100).length
+  const wv = weakVerbs(6), wf = weakForms(4), ww = weakWords(8), max = Math.max(...box, 1)
+  const from = addDays(now, -34 - (toDate(now).getDay() + 6) % 7 + 6)
+  const days = Array.from({ length: 35 }, (_, i) => addDays(from, i))
+  const v = voice()
+  app.innerHTML = `<div class="wrap prog"><h1>Прогрес</h1>
+    <dl class="facts"><div><dt>Серія</dt><dd>${num(streak(), ...DAY_F)}</dd></div><div><dt>Уроки</dt><dd>${done} з ${LESSONS.length}</dd></div>
+      <div><dt>Слова в роботі</dt><dd>${known.length} з ${WORDS.length}</dd></div><div><dt>Вивчено слів</dt><dd>${box[5]}</dd></div></dl></div>
+    <div class="wrap"><h2>Дев'ять форм</h2><p>Скільки правильних з останніх 20 відповідей на кожну форму.</p></div>${grid(VERB.work, 'she', { uk: false, acc: true })}
+    <div class="wrap prog"><div class="two"><section><h2>Слова за коробками</h2><ul class="boxes">${box.map((n, i) => `<li><span>${i ? `${i}. Повтор через ${num(INTERVALS[i - 1], ...DAY_F)}` : 'Ще не вчили'}</span><span class="bar"><i style="width:${n / max * 100}%"></i></span><b>${n}</b></li>`).join('')}</ul></section>
+      <section><h2>Останні п'ять тижнів</h2><ol class="cal">${days.map(d => { const x = state.days[d]; return `<li class="${counted(x) ? 'on' : x?.a ? 'some' : ''}${d === now ? ' now' : ''}${d > now ? ' off' : ''}" title="${toDate(d).toLocaleDateString('uk')}: ${num(x?.a ?? 0, 'відповідь', 'відповіді', 'відповідей')}"><span>${toDate(d).getDate()}</span></li>` }).join('')}</ol><p>День зараховано до серії, коли є хоча б 10 відповідей або завершене заняття.</p></section></div>
+    <section><h2>Слабкі місця</h2>${wv.length + wf.length + ww.length ? `${wf.length ? `<p>Форми: ${wf.map(f => { const y = f.slice(-1), t = f.slice(0, -1); return `<b class="tag ${t}">${TENSE_UK[t]}, ${TYPE_UK[y]} ${pctOk(state.forms[f])}%</b>` }).join(' ')}</p>` : ''}
+      ${wv.length ? `<p>Дієслова: ${wv.map(x => `<a href="#/verbs/${x}">${x}</a> ${pctOk(state.verbs[x])}%`).join(', ')}</p>` : ''}
+      ${ww.length ? `<p>Слова: ${ww.map(w => `<b>${esc(w.en)}</b> ${esc(w.uk)}`).join(', ')}</p>` : ''}
+      <div class="btns">${wv.length + wf.length ? '<a class="btn main" href="#/trainer/weak">Потренувати слабкі форми</a>' : ''}</div>` : '<p>Поки що їх не видно: потрібно трохи відповідей у тренажері та словах.</p>'}</section>
+    <section><h2>Налаштування</h2><div class="set">
+      <label for="p-new">Нових слів на день</label><input type="number" id="p-new" min="0" max="100" inputmode="numeric" value="${Number(s.newPerDay)}">
+      <label for="p-dir">Картки</label><select id="p-dir">${opt('mix', 'По черзі', s.dir)}${opt('en', 'Англійська → українська', s.dir)}${opt('uk', 'Українська → англійська', s.dir)}</select>
+      <label for="p-theme">Тема</label><select id="p-theme">${opt('auto', 'Як у системі', s.theme)}${opt('light', 'Світла', s.theme)}${opt('dark', 'Темна', s.theme)}</select>
+      <span class="lab">Голос</span><p>${v ? `${esc(v.name)}${v.lang.replace('_', '-') === 'en-GB' ? '' : `. Британського на цьому пристрої немає, тому звучить ${esc(v.lang)}`}` : 'Англійського голосу на цьому пристрої не знайдено. Його можна додати в налаштуваннях мови системи.'}</p></div></section>
+    <section><h2>Резервна копія</h2><p>Прогрес зберігається лише в цьому браузері. Щоб перенести його на телефон чи інший комп'ютер, збережіть файл тут і відкрийте його там.</p>
+      <div class="btns"><button type="button" id="p-exp">Зберегти у файл</button><button type="button" id="p-imp">Відкрити файл</button><input type="file" id="p-file" accept=".json,application/json" hidden></div><div id="p-ask"></div></section></div>`
+
+  $('#p-new').onchange = e => { s.newPerDay = Math.min(100, Math.max(0, Math.round(Number(e.target.value)) || 0)); e.target.value = s.newPerDay; save() }
+  $('#p-dir').onchange = e => { s.dir = e.target.value; save() }
+  $('#p-theme').onchange = e => { s.theme = e.target.value; save(); applyTheme() }
+  $('#p-exp').onclick = () => {
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob([exportText()], { type: 'application/json' }))
+    a.href = url
+    a.download = `english16-${ymd()}.json`
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  $('#p-imp').onclick = () => $('#p-file').click()
+  $('#p-file').onchange = async e => {
+    const file = e.target.files[0]
+    e.target.value = ''
+    if (!file) return
+    let next
+    try { next = parseImport(await file.text()) } catch { $('#p-ask').innerHTML = '<p class="warn">Це не файл прогресу з цього сайту. Поточний прогрес не змінився.</p>'; return }
+    const size = x => `${num(Object.keys(x.srs).length, ...WORD_F)}, ${num(Object.keys(x.days).filter(d => counted(x.days[d])).length, ...DAY_F)} занять`
+    $('#p-ask').innerHTML = `<p>У файлі: ${size(next)}. Зараз у браузері: ${size(state)}. Файл замінить поточний прогрес повністю.</p><div class="btns"><button type="button" class="main" id="p-yes">Замінити</button><button type="button" id="p-no">Скасувати</button></div>`
+    $('#p-yes').onclick = () => { replaceState(next); applyTheme(); progressPage(); toast('Прогрес відновлено') }
+    $('#p-no').onclick = () => { $('#p-ask').innerHTML = '' }
+  }
+}
+
+export function applyTheme() {
+  const t = state.settings.theme
+  if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+  else delete document.documentElement.dataset.theme
+}

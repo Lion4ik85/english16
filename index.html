@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Англійська за 16 уроків</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Особистий тренажер англійської: дев'ять форм дієслова, 16 уроків, слова з повторенням.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+<script>
+// Тему ставимо до першого малювання, щоб екран не блимав.
+try { const t = JSON.parse(localStorage.getItem('en16')).settings.theme; if (t !== 'auto') document.documentElement.dataset.theme = t } catch {}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/today">Англійська за 16 уроків</a>
+  <nav id="nav" aria-label="Розділи"></nav>
+  <button id="rate" class="plain" type="button"></button>
+</header>
+<main id="app" tabindex="-1"><p class="wrap">Завантаження…</p></main>
+<div id="toast" role="status"></div>
+<script src="js/english16-trainer.js"></script>
+<script type="module" src="js/app.js"></script>
+<script>
+if (location.protocol === 'file:') document.getElementById('app').innerHTML =
+  '<div class="wrap"><h1>Запустіть сайт через start.cmd</h1><p>Відкритий просто з папки, він не може прочитати файл з уроками. Двічі клацніть <b>start.cmd</b> поруч із цим файлом.</p></div>'
+</script>
+</body>
+</html>
