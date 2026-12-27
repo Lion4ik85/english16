@@ -258,7 +258,21 @@ body:has(.hero) main { padding-bottom: 0 }
 .card p { max-width: none }
 .card .two { display: grid; grid-template-columns: 1fr 1fr; max-width: 460px; margin-inline: auto }
 .card .two button { min-height: 56px; padding-inline: 8px }
-@media (pointer: coarse) { .card kbd, .pick kbd { display: none } }
+@media (pointer: coarse) { .card kbd, .pick kbd, .quiz kbd { display: none } }
+.quiz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px }
+.quiz button { min-height: 60px; font-size: 18px; line-height: 1.2; background: var(--soft); border: 2px solid transparent; overflow-wrap: anywhere }
+.quiz .ok:disabled { background: var(--ok); color: var(--bg) }
+.quiz .no, .letters .no { border-color: var(--no); color: var(--no) }
+.quiz .sel { background: var(--ink); color: var(--bg) }
+.quiz .used, .letters .used { visibility: hidden }
+.quiz.pairs { margin-top: 12px }
+.answer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; font-size: 18px }
+.card .answer .ipa { margin: 0; font-size: 18px }
+.slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 24px auto; font-size: 28px; font-weight: 700 }
+.slots span { min-width: 24px; border-bottom: 3px solid var(--ink) }
+.slots i { font-style: normal }
+.letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px }
+.letters button { min-width: 48px; min-height: 48px; font-size: 22px; background: var(--soft) }
 #run-b:has(.verb-h) { padding-top: 16px }
 .verb-h .big { margin-left: 0 }
 .verb-h summary { cursor: pointer; color: var(--dim); padding: 8px 0 }

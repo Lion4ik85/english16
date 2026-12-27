@@ -6,7 +6,7 @@ import {
 } from './store.js'
 import {
   TENSE_UK, TYPE_UK, SIGN, COLS, form, enOf, ukOf, soundOf, sentence, makeForms, verbPool, weakVerbs, weakForms, weakWords,
-  isDue, wordPlan, cardQueue, progress, currentLesson, stepOf, todayStep, summaryQueue
+  isDue, wordPlan, cardQueue, WORD_MODES, progress, currentLesson, stepOf, todayStep, summaryQueue
 } from './tasks.js'
 import { run, sheet, rules, result, ruleHtml } from './session.js'
 
@@ -344,10 +344,18 @@ const found = () => {
   const q = wf.q.trim().toLowerCase()
   return WORDS.filter(w => (!wf.lesson || w.lesson === Number(wf.lesson)) && (!wf.status || statusOf(w) === wf.status) && (!q || w.en.toLowerCase().includes(q) || w.uk.toLowerCase().includes(q)))
 }
+const WORD_HINT = {
+  cards: 'Згадайте переклад, відкрийте його й чесно скажіть, чи знали.',
+  quiz: 'Виберіть правильний переклад із чотирьох.',
+  pairs: 'З\'єднайте шість слів з перекладами.',
+  build: 'Складіть англійське слово з літер. Довгі фрази будуть у вікторині.'
+}
 export function words() {
   const due = WORDS.filter(w => isDue(w.key)).length
   app.innerHTML = `<div class="wrap"><h1>Слова</h1>
     <div class="lead"><p>${due ? `На сьогодні ${num(due, ...WORD_F)} до повторення.` : 'Повторювати сьогодні нічого.'} Нових можна ще ${newLeft()}.</p>${due ? '<button type="button" class="main" id="w-due">Повторити</button>' : ''}</div>
+    <div class="tabs" id="w-mode" role="group" aria-label="Як вчити">${Object.entries(WORD_MODES).map(([k, t]) => `<button type="button" data-w="${k}" aria-pressed="${k === state.settings.words}">${t}</button>`).join('')}</div>
+    <p id="w-hint">${WORD_HINT[state.settings.words]}</p>
     <div class="filters"><input type="search" id="w-q" placeholder="Пошук англійською чи українською" aria-label="Пошук слова" value="${esc(wf.q)}">
       <select id="w-lesson" aria-label="Урок">${opt('', 'Усі уроки', wf.lesson)}${LESSONS.filter(l => l.topics.length).map(l => opt(l.id, `Урок ${l.id}. ${l.title}`, wf.lesson)).join('')}</select>
       <select id="w-status" aria-label="Стан">${Object.entries(STATUS).map(([k, t]) => opt(k, t, wf.status)).join('')}</select></div>
@@ -359,6 +367,14 @@ export function words() {
     $('#w-list').innerHTML = f.map(wordRow).join('')
   }
   $('.filters').oninput = () => { wf.q = $('#w-q').value; wf.lesson = $('#w-lesson').value; wf.status = $('#w-status').value; draw() }
+  $('#w-mode').onclick = e => {
+    const k = e.target.dataset.w
+    if (!k) return
+    state.settings.words = k
+    save()
+    for (const b of $$('#w-mode button')) b.setAttribute('aria-pressed', b.dataset.w === k)
+    $('#w-hint').textContent = WORD_HINT[k]
+  }
   if (due) $('#w-due').onclick = () => go('words/due')
   $('#w-set').onclick = () => go('words/shown')
   draw()

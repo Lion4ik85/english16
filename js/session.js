@@ -1,7 +1,7 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
 import { $, $$, esc, shuffle, onKey, onLeave, leave, say, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { state, save, introduce, gradeCard, lessonState } from './store.js'
-import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide } from './tasks.js'
+import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
 
 const isEnter = e => e.key === 'Enter' && !e.isComposing && !e.repeat
 // Місце для повтору: через 3–5 завдань і після попередніх повторів, щоб їх не відсунути далі.
@@ -225,7 +225,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     cur = pend.shift()
     if (!cur) return finish()
     draw()
-    const isCard = cur.kind === 'card' || cur.kind === 'new'
+    const isCard = ['card', 'new', 'pairs'].includes(cur.kind)
     box.el.hidden = isCard
     cardEl.hidden = !isCard
     prompt.innerHTML = isCard ? '' : promptHtml(cur)
@@ -239,44 +239,130 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     onDone(stats)
   }
 
-  // Картки слів
-  let onCardKey = () => {}
+  // Слова: нове показуємо, далі картка, вікторина, пари або складання по літерах.
+  let onCardKey = () => {}, wait
+  onLeave(() => clearTimeout(wait))
+  const button = (text, go) => {
+    $('.btns', cardEl).innerHTML = `<button type="button" class="main">${text}</button>`
+    $('.btns .main', cardEl).onclick = go
+    $('.btns .main', cardEl).focus({ preventScroll: true })
+    onCardKey = e => { if (isEnter(e)) { e.preventDefault(); go() } }
+  }
+  // Правильно: коротка пауза й далі. Помилка: чекаємо на «Далі».
+  function graded(w, ok) {
+    onCardKey = () => {}
+    gradeCard(w.key, ok)
+    const go = () => { count(ok, ''); next() }
+    ok ? wait = setTimeout(go, 600) : button('Далі', go)
+  }
+  const full = w => `<p class="answer"><b>${esc(w.en)}</b> ${speaker(w.en)} <span class="ipa">/${esc(w.ipa)}/</span> <span>${esc(w.uk)}</span></p>`
   function showCard() {
+    if (cur.kind === 'pairs') return showPairs()
     const w = WORD[cur.key], where = `<p class="ask-top">${esc(w.topic)}${cur.kind === 'new' ? ', нове слово' : ''}</p>`
     if (cur.kind === 'new') {
-      cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>
-        <div class="btns"><button type="button" class="main" data-g="seen">Далі</button></div>`
-      const seen = () => { introduce(w.key); pend.splice(slot(pend), 0, { ...card(w.key), back: true }); next() }
-      $('[data-g=seen]', cardEl).onclick = seen
-      onCardKey = e => { if (isEnter(e)) { e.preventDefault(); seen() } }
-    } else {
-      const side = cur.again ? 'uk' : cardSide(w.key)
-      cardEl.innerHTML = `${where}${cardHtml(w, side)}<div class="btns"><button type="button" class="main" data-g="show">Показати</button></div>`
-      const show = () => {
-        cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>
-          <div class="btns two"><button type="button" data-g="no">Не згадав<kbd>1</kbd></button><button type="button" class="main" data-g="yes">Згадав<kbd>2</kbd></button></div>`
-        const grade = ok => { gradeCard(w.key, ok); count(ok, ''); next() }
-        $('[data-g=no]', cardEl).onclick = () => grade(false)
-        $('[data-g=yes]', cardEl).onclick = () => grade(true)
-        onCardKey = e => {
-          if (e.key === '1') grade(false)
-          else if (e.key === '2') grade(true)
-          else if (isEnter(e)) { e.preventDefault(); grade(true) }
-        }
-        $('[data-g=yes]', cardEl).focus({ preventScroll: true })
-      }
-      $('[data-g=show]', cardEl).onclick = show
-      onCardKey = e => { if (isEnter(e)) { e.preventDefault(); show() } }
+      const k = cur
+      cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p><div class="btns"></div>`
+      return button('Далі', () => { introduce(w.key); if (!k.solo) pend.splice(slot(pend), 0, { ...card(w.key), back: true }); next() })
     }
-    $('.main', cardEl).focus({ preventScroll: true })
+    ({ cards: showFlip, quiz: showQuiz, build: showBuild })[wordMode(w)](w, where)
   }
-
+  function showFlip(w, where) {
+    cardEl.innerHTML = `${where}${cardHtml(w, cur.again ? 'uk' : cardSide(w.key))}<div class="btns"></div>`
+    button('Показати переклад', () => {
+      cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>
+        <div class="btns two"><button type="button" data-g="no">Ще повторю<kbd>1</kbd></button><button type="button" class="main" data-g="yes">Знаю<kbd>2</kbd></button></div>`
+      const grade = ok => { gradeCard(w.key, ok); count(ok, ''); next() }
+      $('[data-g=no]', cardEl).onclick = () => grade(false)
+      $('[data-g=yes]', cardEl).onclick = () => grade(true)
+      onCardKey = e => {
+        if (e.key === '1') grade(false)
+        else if (e.key === '2') grade(true)
+        else if (isEnter(e)) { e.preventDefault(); grade(true) }
+      }
+      $('[data-g=yes]', cardEl).focus({ preventScroll: true })
+    })
+  }
+  function showQuiz(w, where) {
+    const side = cardSide(w.key), other = side === 'en' ? 'uk' : 'en', opts = wordOptions(w)
+    cardEl.innerHTML = `${where}${cardHtml(w, side)}<div class="quiz">${opts.map((o, i) => `<button type="button" data-n="${i}"><kbd>${i + 1}</kbd><span>${esc(o[other])}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="btns"></div>`
+    const bs = $$('.quiz button', cardEl)
+    const choose = i => {
+      const ok = opts[i] === w
+      bs.forEach((b, n) => { b.disabled = true; if (opts[n] === w) b.classList.add('ok'); else if (n === i) b.classList.add('no') })
+      $('.fb', cardEl).innerHTML = full(w)
+      graded(w, ok)
+    }
+    bs.forEach((b, i) => { b.onclick = () => choose(i) })
+    onCardKey = e => { if (/^[1-4]$/.test(e.key) && bs[e.key - 1]) choose(e.key - 1) }
+  }
+  function showBuild(w, where) {
+    const chars = [...w.en], isLetter = c => /[a-zé]/i.test(c), need = chars.filter(isLetter)
+    let got = 0, miss = false
+    cardEl.innerHTML = `${where}${cardHtml(w, 'uk')}<p class="slots" aria-live="polite"></p><div class="letters">${shuffle(need).map(c => `<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="btns"><button type="button" class="link">Показати слово</button></div>`
+    const draw = () => { let k = 0; $('.slots', cardEl).innerHTML = chars.map(c => !isLetter(c) ? `<i>${c === ' ' ? '&nbsp;' : esc(c)}</i>` : `<span>${k++ < got ? esc(c) : '&nbsp;'}</span>`).join('') }
+    const end = ok => { got = need.length; draw(); $('.letters', cardEl).hidden = true; $('.fb', cardEl).innerHTML = full(w); $('.btns', cardEl).innerHTML = ''; graded(w, ok) }
+    const put = b => {
+      if (b.dataset.c.toLowerCase() !== need[got].toLowerCase()) {
+        miss = true
+        b.classList.add('no')
+        setTimeout(() => b.classList.remove('no'), 400)
+        return
+      }
+      got++
+      b.classList.add('used')
+      b.disabled = true
+      draw()
+      if (got === need.length) end(!miss)
+    }
+    draw()
+    $('.letters', cardEl).onclick = e => { const b = e.target.closest('button'); if (b) put(b) }
+    $('.btns button', cardEl).onclick = () => end(false)
+    onCardKey = e => {
+      if (!/^[a-zé]$/i.test(e.key)) return
+      const b = $$('.letters button:not(.used)', cardEl).find(b => b.dataset.c.toLowerCase() === e.key.toLowerCase())
+      if (b) put(b); else miss = true
+    }
+  }
+  function showPairs() {
+    const ws = cur.keys.map(k => WORD[k]), missed = new Set(), en = shuffle(ws), uk = shuffle(ws)
+    let sel = null, left = ws.length
+    onCardKey = () => {}
+    cardEl.innerHTML = `<p class="ask-top">З'єднайте слово з перекладом</p><div class="quiz pairs">${ws.map((_, i) => [[en[i], 'en'], [uk[i], 'uk']].map(([w, side]) => `<button type="button" data-k="${esc(w.key)}" data-side="${side}">${esc(w[side])}</button>`).join('')).join('')}</div>`
+    $('.pairs', cardEl).onclick = e => {
+      const b = e.target.closest('button')
+      if (!b) return
+      if (!sel || sel.dataset.side === b.dataset.side) {
+        sel?.classList.remove('sel')
+        sel = sel === b ? null : b
+        sel?.classList.add('sel')
+        return
+      }
+      const a = sel
+      sel = null
+      a.classList.remove('sel')
+      if (a.dataset.k !== b.dataset.k) {
+        missed.add(a.dataset.k)
+        for (const x of [a, b]) { x.classList.add('no'); setTimeout(() => x.classList.remove('no'), 500) }
+        return
+      }
+      for (const x of [a, b]) { x.classList.add('used'); x.disabled = true }
+      if (--left) return
+      // кожне слово оцінюємо окремо, сплутані повернуться у вікторині
+      for (const w of ws) {
+        const ok = !missed.has(w.key)
+        gradeCard(w.key, ok)
+        cur = { ...card(w.key) }
+        count(ok, '')
+      }
+      wait = setTimeout(next, 400)
+    }
+  }
   onKey(e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return
     if (e.key === 'Escape') return exit()
     if (e.target.closest?.('#run-exit, #run-skip')) return
     if (cardEl.hidden) return box.key(e)
-    if (/^[sі]$/i.test(e.key) && $('.say', cardEl)) return say(WORD[cur.key].en)
+    if (/^[sі]$/i.test(e.key) && $('.say', cardEl) && !$('.letters:not([hidden])', cardEl)) return say(WORD[cur.key].en)
     if (e.target.closest?.('.say, [data-g=no]') && isEnter(e)) return
     onCardKey(e)
   })

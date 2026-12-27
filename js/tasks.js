@@ -147,16 +147,45 @@ export function wordPlan(maxLesson) {
   const fresh = WORDS.filter(w => w.lesson <= maxLesson && !state.srs[w.key]).slice(0, newLeft())
   return { due: due.slice(0, MAX_REVIEW), allDue: due.length, fresh }
 }
+// Чотири способи вчити слова, як на канікулярному сайті.
+export const WORD_MODES = { cards: 'Картки', quiz: 'Вікторина', pairs: 'Пари', build: 'Склади слово' }
+// Довгу фразу по літерах не складаємо, пара для одного слова не має сенсу: тоді вікторина.
+export function wordMode(w) {
+  const m = state.settings.words
+  return m === 'cards' ? m : m === 'build' && w.en.replace(/[^a-zé]/gi, '').length <= 14 ? m : 'quiz'
+}
+const meanings = s => s.toLowerCase().replace(/\(.*?\)/g, '').split(/[,;!?]/).map(x => x.trim()).filter(Boolean)
+const clash = (a, b) => a.en.toLowerCase() === b.en.toLowerCase() || meanings(a.uk).some(m => meanings(b.uk).includes(m))
+// Правильне слово й три інші: спершу з тієї ж теми, потім з уроку, потім будь-які.
+export function wordOptions(w) {
+  const out = [w]
+  for (const list of [WORDS.filter(x => x.lesson === w.lesson && x.topic === w.topic), WORDS.filter(x => x.lesson === w.lesson), WORDS]) {
+    for (const x of shuffle(list)) if (out.length < 4 && !out.some(y => clash(x, y))) out.push(x)
+  }
+  return shuffle(out)
+}
+// Групи до 6 слів без однакових значень. Слово, якому немає пари, піде окремо.
+function groups(words) {
+  const out = []
+  for (const w of words) {
+    const g = out.find(g => g.length < 6 && !g.some(x => clash(x, w)))
+    g ? g.push(w) : out.push([w])
+  }
+  return out
+}
 // Нові слова рівномірно розкладаємо між повтореннями.
 export function cardQueue(due, fresh) {
+  if (state.settings.words === 'pairs') {
+    const game = g => g.length < 3 ? g.map(w => card(w.key)) : [{ kind: 'pairs', keys: g.map(w => w.key) }]
+    return [...groups(shuffle(due)).flatMap(game), ...groups(fresh).flatMap(g => [...g.map(w => ({ ...card(w.key, true), solo: true })), ...game(g)])]
+  }
   const a = shuffle(due).map(w => card(w.key)), b = fresh.map(w => card(w.key, true))
   if (!b.length) return a
   const out = [], step = a.length / b.length
   let taken = 0
   b.forEach((x, i) => { out.push(x); while (taken < Math.round(step * (i + 1))) out.push(a[taken++]) })
   return out
-}
-export function cardSide(key) {
+}export function cardSide(key) {
   const d = state.settings.dir
   return d === 'mix' ? (state.srs[key]?.n ?? 0) % 2 ? 'uk' : 'en' : d
 }
