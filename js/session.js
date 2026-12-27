@@ -1,7 +1,7 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
 import { $, $$, esc, onKey, onLeave, leave, say, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { state, save, introduce, gradeCard, lessonState } from './store.js'
-import { answersOf, isRight, record, accept, reason, options, promptHtml, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide } from './tasks.js'
+import { answersOf, isRight, record, accept, reason, options, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide } from './tasks.js'
 
 const isEnter = e => e.key === 'Enter' && !e.isComposing && !e.repeat
 // Місце для повтору: через 3–5 завдань і після попередніх повторів, щоб їх не відсунути далі.
@@ -108,6 +108,7 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
     ask(k) {
       task = k; phase = 'ask'; given = ''
       input.value = ''
+      input.placeholder = askFor(k)
       go.textContent = 'Перевірити'
       tools.hidden = false
       if (!quick) { fb.className = 'fb'; fb.innerHTML = '' }
@@ -126,7 +127,7 @@ const cardHtml = (w, side) => side === 'en'
   : `<p class="big">${esc(w.uk)}</p>`
 
 // Черга завдань. seconds + make — заняття на час, інакше йдемо до кінця черги.
-export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, style = 'scheme', exit, skip, onTick, onDone }) {
+export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, exit, skip, onTick, onDone }) {
   const sh = shell({ exit, skip })
   const pend = [...queue], stats = { first: 0, ok: 0, all: 0, right: 0, done: 0, wrong: [] }
   let cur, el = spent, over = false, redo = null
@@ -171,7 +172,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, s
     const isCard = cur.kind === 'card' || cur.kind === 'new'
     box.el.hidden = isCard
     cardEl.hidden = !isCard
-    prompt.innerHTML = isCard ? '' : promptHtml(cur, style)
+    prompt.innerHTML = isCard ? '' : promptHtml(cur)
     isCard ? showCard() : box.ask(cur)
     scrollTo(0, 0)
   }
@@ -247,7 +248,7 @@ export function sheet({ verb, exit, skip, onDone }) {
     <details><summary>Підглянути форми</summary><p>${[verb.en, verb.past, verb.participle].filter(Boolean).map(esc).join(' – ')} ${speaker(pastSound(verb), verb.past)}</p></details></div>
     <ol class="rows"></ol>`
   const list = $('.rows', sh.body)
-  const row = k => { const li = document.createElement('li'); li.innerHTML = `<p class="uk">${esc(ukOf(k))}</p>`; k.li = li; return li }
+  const row = k => { const li = document.createElement('li'); li.innerHTML = `<p class="uk">${signHtml(k)}<span>${esc(ukOf(k))}</span></p>`; k.li = li; return li }
   list.append(...tasks.map(row))
 
   const box = answerBox({

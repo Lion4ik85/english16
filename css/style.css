@@ -205,6 +205,14 @@ body:has(.hero) main { padding-bottom: 0 }
 #run-b { padding-top: clamp(16px, 7vh, 72px) }
 .ask-top { color: var(--dim); margin-bottom: 6px }
 .ask { font-size: clamp(26px, 5vw, 38px); line-height: 1.2; font-weight: 700; letter-spacing: -.015em; margin-bottom: 22px }
+.ask-form { display: flex; align-items: center; gap: 16px; margin-bottom: 22px }
+.ask-form p { margin-bottom: 0 }
+.ask-form b { color: var(--t) }
+.sign { display: inline-grid; place-items: center; flex: none; width: 76px; height: 76px; border-radius: 10px; background: var(--head); color: #fff; font-size: 52px; font-weight: 700; line-height: 1 }
+.sign.future { background: var(--future) }
+.sign.present { background: var(--present) }
+.sign.past { background: var(--past) }
+.ans input::placeholder { color: var(--dim); opacity: 1 }
 .scheme i { font-style: normal; font-weight: 400; color: var(--dim) }
 .scheme span { white-space: nowrap }
 .future { --t: var(--future-t) }
@@ -244,7 +252,10 @@ body:has(.hero) main { padding-bottom: 0 }
 .rows { margin-top: 12px; border-top: 1px solid var(--line) }
 .rows li { padding: 12px 0; border-bottom: 1px solid var(--line) }
 .rows p { margin: 0 }
-.rows .uk { color: var(--dim) }
+.rows .uk { color: var(--dim); display: flex; align-items: center; gap: 10px }
+.rows .sign { width: 28px; height: 28px; font-size: 20px; border-radius: 6px }
+.rows .on .sign { width: 48px; height: 48px; font-size: 34px; border-radius: 8px }
+.rows .done .sign { display: none }
 .rows .on { padding: 18px 0 }
 .rows .on .uk { font-size: 24px; font-weight: 700; color: var(--ink); margin-bottom: 12px }
 .rows .again:not(.on, .done) .uk::after { content: " (ще раз)" }

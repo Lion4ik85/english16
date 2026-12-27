@@ -97,12 +97,14 @@ export const isRight = (k, text) => [...answersOf(k), ...(k.kind === 'sentence' 
 export const record = (k, ok) => k.kind === 'form' ? recordForm(k.verb.en, k.t, k.y, ok, k.again) : recordSentence(k.lesson, k.i, ok, k.again)
 export const accept = (k, text) => acceptSentence(k.lesson, k.i, text, k.again)
 
-export function promptHtml(k, style) {
+// Великий знак одразу каже, що писати: ? питання, + ствердження, − заперечення.
+export const signHtml = (k, tone = '') => `<span class="sign ${tone}" role="img" aria-label="${TYPE_UK[k.y]}">${SIGN[k.y]}</span>`
+export const askFor = k => k.kind === 'sentence' ? 'Переклад англійською' : `Напишіть ${TYPE_UK[k.y]}`
+export function promptHtml(k) {
   if (k.kind === 'sentence') return `<p class="ask-top">Перекладіть</p><p class="ask">${esc(sentData(k).uk)}</p>`
-  if (style === 'uk') return `<p class="ask-top">${esc(verbLabel(k))}</p><p class="ask">${esc(ukOf(k))}</p>`
-  return `<p class="ask scheme"><span>${k.p}</span> <i>·</i> <span>${esc(verbLabel(k))}</span> <i>·</i> <span class="${k.t}">${TENSE_UK[k.t]}</span> <i>·</i> <span>${TYPE_UK[k.y]}</span></p>`
+  return `<div class="ask-form">${signHtml(k, k.t)}<div><p class="ask-top"><b class="${k.t}">${TENSE_UK[k.t]}</b>, ${TYPE_UK[k.y]}</p>
+    <p class="ask scheme"><span>${k.p}</span> <i>·</i> <span>${esc(verbLabel(k))}</span></p></div></div>`
 }
-
 // ---------- добір завдань ----------
 
 const weakness = bits => errorRate(bits?.slice(-12)) ?? 0.3
