@@ -19,16 +19,38 @@ const opt = (v, text, cur) => `<option value="${esc(v)}"${String(v) === String(c
 const bar = pct => `<span class="bar"><i style="width:${pct}%"></i></span>`
 const pctOk = bits => Math.round((1 - errorRate(bits)) * 100)
 
-// Дев'ять форм: стовпець — час, рядок — вид речення.
+// Розташування як у підручнику: рядок — час, стовпець — питання, ствердження, заперечення.
+const COLS = ['?', '+', '-']
+
+// Дев'ять готових речень для одного займенника.
 function grid(verb, p, { uk = true, acc = false } = {}) {
   let x
-  return `<div class="grid" role="group" aria-label="Дев'ять форм: ${esc(verb.en)}">${TENSES.map(t =>
-    `<h3 class="${t}">${cap1(TENSE_UK[t])}</h3>` + TYPES.map(y => {
+  return `<div class="grid" role="group" aria-label="Дев'ять форм: ${esc(verb.en)}"><span class="head"></span>${COLS.map(y => `<span class="head" aria-label="${TYPE_UK[y]}">${SIGN[y]}</span>`).join('')}${TENSES.map(t =>
+    `<h3 class="${t}"><span>${cap1(TENSE_UK[t])}</span></h3>` + COLS.map(y => {
       const k = form(verb, p, t, y, x)
       x = k.x ?? x
       const bits = acc && state.forms[t + y]
       return `<button type="button" class="${t}" data-say="${esc(soundOf(k))}"><b>${esc(enOf(k))}</b>${uk ? `<span lang="uk">${esc(ukOf(k))}</span>` : ''}${acc ? `<em>${bits ? pctOk(bits) + '%' : 'ще не було'}</em>` : ''}</button>`
     }).join('')).join('')}</div>`
+}
+
+// Повна схема з усіма займенниками. Без verb показує формулу, з verb — приклад, де займенник озвучує речення.
+const MANY = ['I', 'you', 'we', 'they'], ONE = ['he', 'she', 'it']
+function schema(verb) {
+  const base = verb ? esc(verb.en) : 'дієслово'
+  const ending = (full, tail) => !verb ? `${base} <i>+ ${tail}</i>` : full.startsWith(verb.en) ? `${base}<i>${esc(full.slice(verb.en.length))}</i>` : `<i>${esc(full)}</i>`
+  const who = (list, t, y) => `<td class="who"><ul>${list.map(p => {
+    const text = y === '?' ? p : cap1(p)
+    return `<li>${verb ? `<button type="button" data-say="${esc(soundOf(form(verb, p, t, y)))}" aria-label="${esc(enOf(form(verb, p, t, y)))}">${text}</button>` : text}</li>`
+  }).join('')}</ul></td>`
+  const steps = words => `<td class="steps">${words.map(w => `<span>${w}</span>`).join(' ')}</td>`
+  const row = (t, list, { label = '', aux, plus, not, span = 1, first = true }) => `<tr>${label}<td class="aux">${cap1(aux)}</td>${who(list, t, '?')}${first ? `<td${span > 1 ? ` rowspan="${span}"` : ''}>${base}</td>` : ''}${who(list, t, '+')}<td>${plus}</td>${who(list, t, '-')}${steps([...not, base])}</tr>`
+  const label = (t, span) => `<th scope="rowgroup" rowspan="${span}"><span>${cap1(TENSE_UK[t])}</span></th>`
+  const all = [...MANY, ...ONE]
+  return `<table class="schema"><thead><tr><td></td>${[['?', 3], ['+', 2], ['-', 2]].map(([y, n]) => `<th scope="colgroup" colspan="${n}" aria-label="${TYPE_UK[y]}">${SIGN[y]}</th>`).join('')}</tr></thead>
+    <tbody class="future">${row('future', all, { label: label('future', 1), aux: 'will', plus: `will ${base}`, not: ['will', 'not'] })}</tbody>
+    <tbody class="present">${row('present', MANY, { label: label('present', 2), aux: 'do', plus: base, not: ['don\'t'], span: 2 })}${row('present', ONE, { aux: 'does', plus: ending(verb ? addS(verb.en) : '', '-s'), not: ['doesn\'t'], first: false })}</tbody>
+    <tbody class="past">${row('past', all, { label: label('past', 1), aux: 'did', plus: ending(verb?.past ?? '', '-ed'), not: ['didn\'t'] })}</tbody></table>`
 }
 const pronouns = cur => `<div class="seg" role="group" aria-label="Займенник">${PRONOUNS.map(p => `<button type="button" data-p="${p}" aria-pressed="${p === cur}">${p}</button>`).join('')}</div>`
 const verbSelect = cur => LESSONS.map(l => `<optgroup label="Урок ${l.id}">${l.verbs.map(v => opt(v.en, `${v.en}: ${v.uk}`, cur)).join('')}</optgroup>`).join('')
@@ -50,8 +72,9 @@ function stepText({ step }) {
 
 export function today() {
   const d = day(), st = todayStep(), words = wordPlan(st.lesson), s = streak()
-  const verbs = LESSONS[st.lesson - 1].verbs, date = new Date()
-  const seed = Math.floor(date.getTime() / 864e5)
+  // be і can мають власну схему, тому прикладом тут не бувають
+  const verbs = LESSONS[st.lesson - 1].verbs.filter(v => v.en !== 'be' && v.en !== 'can'), date = new Date()
+  const sample = verbs[Math.floor(date.getTime() / 864e5) % verbs.length], byExample = state.settings.schema === 'example'
   const parts = [
     ['Схема', d.part === 0 && d.sec ? `лишилося ${Math.ceil((300 - d.sec) / 60)} хв` : '5 хвилин дев\'яти форм'],
     ['Слова', [words.due.length && num(words.due.length, ...WORD_F) + ' повторити', words.fresh.length && num(words.fresh.length, 'нове', 'нові', 'нових')].filter(Boolean).join(', ') || 'на сьогодні все'],
@@ -64,7 +87,9 @@ export function today() {
       <p>${s ? `Серія: ${num(s, ...DAY_F)}${s > 1 ? ' поспіль' : ''}.` : 'Серія днів почнеться сьогодні.'} ${d.a ? `Відповідей сьогодні: ${d.a}.` : ''}</p>
       <ol class="plan">${parts.map(([a, b], i) => `<li class="${d.done || d.part > i ? 'done' : ''}"><b>${esc(a)}</b><span>${d.done || d.part > i ? 'зроблено' : esc(b)}</span></li>`).join('')}</ol>
       <div class="btns"><button type="button" class="main" id="start">${d.done ? 'Позайматися ще' : started ? 'Продовжити' : 'Почати'}</button></div>
-    </section>${grid(verbs[seed % verbs.length], PRONOUNS[seed % 7])}</div>`
+    </section><section class="scheme-box"><div class="sec"><h2>Схема дієслова</h2><div class="seg" role="group" aria-label="Що показувати в таблиці">${[['formula', 'Формула'], ['example', `Приклад: ${esc(sample.en)}`]].map(([k, t]) => `<button type="button" data-schema="${k}" aria-pressed="${(k === 'example') === byExample}">${t}</button>`).join('')}</div></div>
+      <div class="scroll">${schema(byExample ? sample : null)}</div></section></div>`
+  $('.scheme-box .seg').onclick = e => { const k = e.target.dataset.schema; if (k) { state.settings.schema = k; save(); today() } }
   $('#start').onclick = () => { if (d.done) { d.part = 0; d.sec = 0; save() } go('today/go') }
 }
 
@@ -237,7 +262,7 @@ export function trainer() {
   const chips = (name, list, label) => list.map(x => `<button type="button" class="chip ${name === 'tenses' ? x : ''}" data-${name}="${x}" aria-pressed="${c[name].includes(x)}">${label(x)}</button>`).join('')
   const input = `<span class="lab">Відповідь</span><div class="seg">${[['type', 'Вводити'], ['choice', 'Вибір із чотирьох']].map(([k, t]) => `<button type="button" data-input="${k}" aria-pressed="${state.settings.input === k}">${t}</button>`).join('')}</div>`
   const cells = `<span class="lab">Часи</span><div class="row">${chips('tenses', TENSES, x => cap1(TENSE_UK[x]))}</div>
-    <span class="lab">Речення</span><div class="row">${chips('types', TYPES, x => `${SIGN[x]} ${TYPE_UK[x]}`)}</div>`
+    <span class="lab">Речення</span><div class="row">${chips('types', COLS, x => `${SIGN[x]} ${TYPE_UK[x]}`)}</div>`
   const start = '<div class="btns"><button type="button" class="main" id="t-go">Почати</button></div>'
   const best = state.best[state.settings.input]
   const body = {

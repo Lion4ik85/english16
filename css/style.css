@@ -1,4 +1,4 @@
-/* Три кольори часів однакові на всьому сайті: майбутнє синє, теперішнє сливове, минуле вохристе.
+/* Три кольори часів однакові на всьому сайті, як у підручнику: майбутнє бузкове, теперішнє персикове, минуле блакитне.
    Решта інтерфейсу чорно-біла, щоб колір завжди означав час. */
 :root {
   color-scheme: light dark;
@@ -7,12 +7,18 @@
   --dim: light-dark(#5c5c66, #a7a7b2);
   --line: light-dark(#dcdce1, #37373e);
   --soft: light-dark(#f3f3f5, #222227);
-  --future: light-dark(#1d5bb0, #24529a);
-  --present: light-dark(#8a2f6a, #7e2f63);
-  --past: light-dark(#8f5600, #7a4b06);
-  --future-t: light-dark(#1d5bb0, #92bdff);
-  --present-t: light-dark(#8a2f6a, #f0a3d2);
-  --past-t: light-dark(#8f5600, #efb865);
+  /* насичений (кнопки), для тексту, тло таблиці */
+  --future: light-dark(#7d4a6b, #7d4a6b);
+  --present: light-dark(#a14d0c, #96480c);
+  --past: light-dark(#2a5d90, #2a5d90);
+  --future-t: light-dark(#7d4a6b, #e2b3d0);
+  --present-t: light-dark(#9c4808, #f6b57f);
+  --past-t: light-dark(#235789, #9ec6f2);
+  --future-b: light-dark(#e6dbe3, #46353f);
+  --present-b: light-dark(#f5dfc8, #57402a);
+  --past-b: light-dark(#cfdce9, #2b3f53);
+  --head: light-dark(#68686f, #55555d);
+  --focus: light-dark(#1d5bb0, #92bdff);
   --ok: light-dark(#17703a, #74d79b);
   --no: light-dark(#b3261e, #ff9d94);
   --font: "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", system-ui, "Noto Sans", sans-serif;
@@ -50,7 +56,7 @@ button:disabled { cursor: default }
 .main:hover { opacity: .88 }
 .plain, .link { border-color: transparent; background: none; padding-inline: 8px }
 .link { text-decoration: underline; text-underline-offset: 3px; font-weight: 500; color: var(--dim) }
-:focus-visible { outline: 3px solid var(--future-t); outline-offset: 2px }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
 select, input[type=text], input[type=search], input[type=number] { min-height: 44px; padding: 8px 12px; border: 1px solid var(--dim); border-radius: 8px; background: var(--bg); max-width: 100% }
 input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--ink) }
 .check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer }
@@ -77,23 +83,46 @@ kbd { font: 13px var(--font); border: 1px solid currentColor; border-radius: 4px
 #nav svg { display: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.700; stroke-linejoin: round; stroke-linecap: round }
 #rate { font-variant-numeric: tabular-nums; white-space: nowrap }
 
-/* Схема: дев'ять форм */
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(3, minmax(0, 1fr)); grid-auto-flow: column; color: #fff }
-.grid h3 { margin: 0; padding: 20px clamp(10px, 2vw, 26px) 4px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 600 }
-.grid button { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; border: 0; border-radius: 0; padding: clamp(12px, 1.8vw, 24px) clamp(10px, 2vw, 26px); text-align: left; font-weight: 400; box-shadow: inset 0 1px rgb(255 255 255 / .28) }
-.grid button:hover { box-shadow: inset 0 1px rgb(255 255 255 / .28), inset 0 0 0 99px rgb(255 255 255 / .1) }
-.grid button:focus-visible { outline-color: #fff; outline-offset: -5px }
-.grid b { font-size: clamp(16px, 2.1vw, 26px); line-height: 1.18; letter-spacing: -.01em }
-.grid span { font-size: clamp(13px, 1.2vw, 16px); line-height: 1.35 }
+/* Схема: рядок — час, стовпець — вид речення */
+.scroll { overflow-x: auto }
+.head, .schema thead th { background: var(--head); color: #fff; font-size: 22px; font-weight: 700; line-height: 1; padding: 9px 0; text-align: center }
+.grid { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 4px }
+.grid h3, .schema tbody th { margin: 0; padding: 10px 6px; font-size: 14px; font-weight: 600; text-align: center }
+.grid h3 { display: grid; place-items: center }
+.grid h3 span, .schema tbody th span { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .02em }
+.grid button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-height: 96px; border: 0; border-radius: 0; padding: clamp(10px, 1.6vw, 22px) clamp(8px, 1.8vw, 24px); text-align: left; font-weight: 400 }
+.grid button:hover { box-shadow: inset 0 0 0 2px var(--t) }
+.grid button:focus-visible { outline-offset: -4px }
+.grid b { font-size: clamp(16px, 1.9vw, 24px); line-height: 1.18; letter-spacing: -.01em }
+.grid button span { font-size: clamp(13px, 1.2vw, 16px); line-height: 1.35 }
 .grid em { font-style: normal; font-size: clamp(14px, 1.5vw, 18px) }
-.grid .future { background: var(--future) }
-.grid .present { background: var(--present) }
-.grid .past { background: var(--past) }
+.grid .future, .schema .future { background: var(--future-b) }
+.grid .present, .schema .present { background: var(--present-b) }
+.grid .past, .schema .past { background: var(--past-b) }
+.grid { max-width: 1080px; margin-inline: auto; padding-inline: var(--gut) }
 .wrap + .grid { margin-top: 28px }
 
+.schema { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 17px }
+.schema td, .schema tbody th { border-left: 1px solid var(--bg); padding: 12px clamp(4px, 1vw, 14px); font-weight: 700 }
+.schema tbody th { border-left: 0; padding-inline: 6px }
+.schema tbody tr:first-child > *, .schema thead td { border-top: 5px solid var(--bg) }
+.schema thead td { background: var(--head) }
+.schema thead tr > * { border-top: 0 }
+/* широкі проміжки між «?», «+» і «−» */
+.schema thead th, .schema .aux, .schema .aux ~ .who ~ .who { border-left: 5px solid var(--bg) }
+.schema .aux + .who { border-left-width: 1px }
+.schema .who { font-weight: 400 }
+.schema .who button { display: flex; min-height: 28px; padding: 0 6px; margin-left: -6px; border: 0; background: none; font-weight: 400; border-radius: 4px }
+.schema .who button:hover { background: var(--bg) }
+.schema i { font-style: normal; color: var(--t); white-space: nowrap }
+.schema .steps span { display: block; width: fit-content }
+.schema .steps span:nth-child(2) { margin-left: 1.2em }
+.schema .steps span:nth-child(3) { margin-left: 2.4em }
 /* Сьогодні */
-.hero { display: grid; grid-template-columns: minmax(320px, 4fr) 7fr; min-height: calc(100dvh - 57px) }
-.hero > section { padding: clamp(24px, 5vw, 64px) var(--gut); align-self: center }
+.hero { display: grid; grid-template-columns: minmax(300px, 4fr) 8fr; min-height: calc(100dvh - 57px); align-items: center }
+.hero > section { padding: 24px var(--gut) }
+.hero .scheme-box { padding-left: 0 }
+.scheme-box .sec { margin-bottom: 14px }
 .plan { margin-top: 24px; border-top: 1px solid var(--line) }
 .plan li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line) }
 .plan span { color: var(--dim) }
@@ -262,12 +291,25 @@ body:has(.hero) main { padding-bottom: 0 }
   #nav svg { display: block }
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0 }
   .hero > section { padding-block: 24px 28px }
+  .hero .scheme-box { padding-left: var(--gut) }
   .plan { margin-top: 14px }
   .plan li { padding: 9px 0 }
   body:has(.hero) main { padding-bottom: 62px }
 }
 @media (max-width: 600px) {
   .wrap { padding-top: 24px }
+  .grid { padding-inline: 0; gap: 3px }
+  .seg button { padding-inline: 11px }
+  .grid h3 { padding-inline: 2px }
+  .hero .scheme-box { padding-inline: 0 }
+  .scheme-box .sec { padding-inline: var(--gut) }
+  .schema { font-size: 13px; letter-spacing: -.02em }
+  .schema td { padding: 12px 3px }
+  .schema tbody th { padding: 10px 1px; font-size: 13px }
+  .schema thead th, .schema .aux, .schema .aux ~ .who ~ .who { border-left-width: 3px }
+  .schema .who button { min-height: 30px; padding: 0 3px; margin-left: -3px; letter-spacing: inherit }
+  .schema .steps span:nth-child(2) { margin-left: .4em }
+  .schema .steps span:nth-child(3) { margin-left: .8em }
   .set { grid-template-columns: minmax(0, 1fr); gap: 6px }
   .set > :nth-child(odd):not(:first-child) { margin-top: 10px }
   .words li { grid-template-columns: 44px minmax(0, 1fr) 46px; padding: 4px 0 }
