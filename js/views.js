@@ -6,7 +6,7 @@ import {
 } from './store.js'
 import {
   TENSE_UK, TYPE_UK, SIGN, COLS, form, enOf, ukOf, soundOf, sentence, makeForms, verbGroups, groupName, verbPool, weakVerbs, weakForms, weakWords,
-  isDue, wordPlan, cardQueue, WORD_MODES, progress, currentLesson, stepOf, todayStep, summaryQueue
+  isDue, wordPlan, mixWords, cardQueue, WORD_MODES, progress, currentLesson, stepOf, todayStep, summaryQueue
 } from './tasks.js'
 import { mini, forRule } from './mini.js'
 import { run, sheet, rules, result, ruleHtml } from './session.js'
@@ -173,10 +173,10 @@ export function lesson(id) {
     <div class="fix" id="l-table">${mini({})}</div>
     <section id="s-rules"><div class="sec"><h2>Правила</h2><button type="button" class="link" id="tr" aria-pressed="false">Сховати переклад</button></div>
       <div class="rules">${l.rules.map((r, i) => `<article>${ruleHtml(r)}<label class="check"><input type="checkbox" id="rule-${i}" data-r="${i}"${s.r[i] ? ' checked' : ''}> Зрозуміло</label></article>`).join('')}</div></section>
-    ${l.topics.length ? `<section id="s-words"><h2>Слова</h2>${l.topics.map((t, i) => {
-      const fresh = t.words.filter(w => !state.srs[w.key]).length
-      return `<div class="sec"><h3>${esc(t.title)}</h3><button type="button" data-go="words/${i}">${fresh ? `Вчити (${fresh})` : 'Повторити'}</button></div><ul class="words">${t.words.map(wordRow).join('')}</ul>`
-    }).join('')}</section>` : ''}
+    ${l.topics.length ? `<section id="s-words"><div class="sec"><h2>Слова</h2><button type="button" class="${p.words[0] < p.words[1] ? 'main' : ''}" data-go="words">${p.words[0] < p.words[1] ? `Вчити всі (${p.words[1] - p.words[0]})` : 'Повторити всі'}</button></div>
+      <p>Усі слова уроку впереміш. Можна вийти будь-коли, пройдене збережеться.</p>
+      <ul class="words">${l.topics.flatMap(t => t.words).map(wordRow).join('')}</ul>
+</section>` : ''}
     <section id="s-verbs"><h2>Дієслова</h2><p>По чотири разом. За українським реченням згадайте, яке дієслово потрібне й у якій формі.</p>
       ${verbGroups(l.verbs).map((g, i) => `<div class="sec group"><h3>${esc(groupName(g))}</h3><button type="button" class="${g.every(v => s.v[v.en]) ? '' : 'main'}" data-go="group/${i}">${g.every(v => s.v[v.en]) ? 'Ще раз' : 'Тренувати'}</button></div>
       <ul class="verbs">${g.map(v => `<li class="${s.v[v.en] ? 'done' : ''}">${speaker(v.en)}<span><b><a href="#/verbs/${v.en}">${esc(v.en)}</a></b> <span class="ipa">/${esc(v.ipa)}/</span><span class="tr">${esc(v.uk)}</span></span></li>`).join('')}</ul>`).join('')}</section>
@@ -227,7 +227,7 @@ export function lessonGo(id, what, arg) {
   if (!l) return go('lessons')
   const end = (title, again) => stats => result({ title, stats, buttons: [{ text: 'До уроку', go: exit }, ...again ? [{ text: 'Ще раз', go: again }] : []] })
   if (what === 'next') return runSteps(stepOf(id), exit, () => result({ title: 'Крок зроблено', text: `Урок пройдено на ${progress(id).pct}%.`, buttons: [{ text: 'До уроку', go: exit }] }))
-  if (what === 'words' && l.topics[arg]) return studyWords(l.topics[arg].words, exit)
+  if (what === 'words') return studyWords(l.topics.flatMap(t => t.words), exit, true)
   if (what === 'group' && verbGroups(l.verbs)[arg]) return groupSheet(verbGroups(l.verbs), Number(arg), exit)
   if (what === 'verb' && VERB[arg]) return verbSheet(VERB[arg], exit, l.verbs)
   if (what === 'practice') {
@@ -263,8 +263,9 @@ function verbSheet(verb, exit, list) {
 }
 
 // Нові слова в межах денного ліміту, решта — на повторення.
-function studyWords(words, exit) {
-  const known = words.filter(w => state.srs[w.key]), all = words.filter(w => !state.srs[w.key]), fresh = all.slice(0, newLeft())
+// В уроці (every) — усі одразу, бо людина сама так вирішила.
+function studyWords(words, exit, every = false) {
+  const known = words.filter(w => state.srs[w.key]), all = words.filter(w => !state.srs[w.key]), fresh = mixWords(every ? all : all.slice(0, newLeft()))
   const due = known.filter(w => isDue(w.key))
   const queue = cardQueue(due.length || fresh.length ? due : known, fresh)
   const limit = `Нових слів на сьогодні досить: ${day().n} з ${state.settings.newPerDay}. Число можна змінити на сторінці «Прогрес».`

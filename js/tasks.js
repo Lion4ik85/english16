@@ -193,10 +193,19 @@ export const weakWords = n => Object.entries(state.srs).filter(([k, c]) => WORD[
 export const isDue = key => state.srs[key]?.d <= ymd()
 const MAX_REVIEW = 40
 export const card = (key, isNew = false) => ({ kind: isNew ? 'new' : 'card', key })
+// Слова впереміш, без поділу на теми. Минула форма завжди йде після свого дієслова.
+export function mixWords(words) {
+  const out = shuffle(words.filter(w => !w.base))
+  for (const w of shuffle(words.filter(w => w.base))) {
+    const at = out.findIndex(x => x.en === w.base && !x.base && x.lesson === w.lesson) + 1
+    out.splice(at + rnd(out.length - at + 1), 0, w)
+  }
+  return out
+}
 export function wordPlan(maxLesson) {
   const due = WORDS.filter(w => isDue(w.key)).sort((a, b) => state.srs[a.key].d < state.srs[b.key].d ? -1 : 1)
   const fresh = WORDS.filter(w => w.lesson <= maxLesson && !state.srs[w.key]).slice(0, newLeft())
-  return { due: due.slice(0, MAX_REVIEW), allDue: due.length, fresh }
+  return { due: due.slice(0, MAX_REVIEW), allDue: due.length, fresh: mixWords(fresh) }
 }
 // Чотири способи вчити слова, як на канікулярному сайті.
 export const WORD_MODES = { cards: 'Картки', quiz: 'Вікторина', pairs: 'Пари', build: 'Склади слово' }
@@ -207,10 +216,10 @@ export function wordMode(w) {
 }
 const meanings = s => s.toLowerCase().replace(/\(.*?\)/g, '').split(/[,;!?]/).map(x => x.trim()).filter(Boolean)
 const clash = (a, b) => a.en.toLowerCase() === b.en.toLowerCase() || meanings(a.uk).some(m => meanings(b.uk).includes(m))
-// Правильне слово й три інші: спершу з тієї ж теми, потім з уроку, потім будь-які.
+// Правильне слово й три інші: спершу з того ж уроку, потім будь-які. Минулі форми лише між собою.
 export function wordOptions(w) {
   const out = [w]
-  for (const list of [WORDS.filter(x => x.lesson === w.lesson && x.topic === w.topic), WORDS.filter(x => x.lesson === w.lesson), WORDS]) {
+  for (const list of [WORDS.filter(x => x.lesson === w.lesson && !x.base === !w.base), WORDS.filter(x => !x.base === !w.base)]) {
     for (const x of shuffle(list)) if (out.length < 4 && !out.some(y => clash(x, y))) out.push(x)
   }
   return shuffle(out)

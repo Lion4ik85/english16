@@ -277,7 +277,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
   const full = w => `<p class="answer">${picHtml(w)} <b>${esc(w.en)}</b> ${speaker(w.en)} ${ipaHtml(w)} <span>${esc(w.uk)}</span></p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}`
   function showCard() {
     if (cur.kind === 'pairs') return showPairs()
-    const w = WORD[cur.key], where = `<p class="ask-top">${esc(w.topic)}${cur.kind === 'new' ? ', нове слово' : ''}</p>`
+    const w = WORD[cur.key], where = cur.kind === 'new' ? '<p class="ask-top">Нове слово</p>' : ''
     if (cur.kind === 'new') {
       const k = cur
       autoSay(w.en)
