@@ -1,6 +1,6 @@
 // Завдання: з чого складаються, що вважаємо правильним, чому помилка.
 // build, buildUk, ukPresent, check, normalize, PRONOUNS, TENSES, TYPES, UK, cap — з english16-trainer.js.
-import { LESSONS, VERBS, VERB, WORDS, WORD, BE_OBJECT, esc, pick, rnd, shuffle, weighted } from './core.js'
+import { verbKey, LESSONS, VERBS, VERB, WORDS, WORD, BE_OBJECT, esc, pick, rnd, shuffle, weighted } from './core.js'
 import { state, median, GOAL_MS, ymd, errorRate, newLeft, lessonState, recordForm, recordSentence, acceptSentence } from './store.js'
 
 export const TENSE_UK = { future: 'майбутнє', present: 'теперішнє', past: 'минуле' }
@@ -101,7 +101,7 @@ export const askFor = k => k.kind === 'sentence' ? 'Переклад англі�
 export function promptHtml(k) {
   if (k.kind === 'sentence') return `<p class="ask-top">Перекладіть</p><p class="ask">${esc(sentData(k).uk)}</p>`
   return `<div class="ask-form">${signHtml(k, k.t)}<div><p class="ask-top"><b class="${k.t}">${TENSE_UK[k.t]}</b>, ${TYPE_UK[k.y]}</p>
-    <p class="ask scheme"><span>${k.p}</span> <i>·</i> <span>${esc(verbLabel(k))}</span></p></div></div>`
+    <p class="ask scheme"><span>${k.p}</span> <i>·</i> <span>${esc(verbLabel(k))}</span></p>${(state.srs[verbKey(k.verb)]?.b ?? 0) < 3 ? `<p class="mean">${esc(k.verb.uk)}</p>` : ''}</div></div>`
 }
 // ---------- добір завдань ----------
 

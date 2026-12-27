@@ -3,6 +3,9 @@ import { state } from './store.js'
 
 export let LESSONS = [], WORDS = [], VERBS = [], WORD = {}, VERB = {}, BE_OBJECT = 'at home'
 
+export const VERB_TOPIC = 'Дієслова', PAST_TOPIC = 'Минула форма'
+export const verbKey = v => `${v.lesson}/${VERB_TOPIC}/${v.en}`
+export const ipaHtml = w => w.ipa ? `<span class="ipa">/${esc(w.ipa)}/</span>` : ''
 export async function loadData() {
   const res = await fetch('data/english16-data.json')
   if (!res.ok) throw new Error(res.status)
@@ -13,7 +16,18 @@ export async function loadData() {
     { en: 'be', ipa: 'biː', uk: 'бути', past: 'was, were', participle: 'been', regular: false },
     { en: 'can', ipa: 'kæn', uk: 'могти, вміти', past: 'could', participle: '', regular: false }
   ]
-  LESSONS = data.lessons.map(l => ({ ...l, verbs: l.id === 3 ? [...extra, ...l.verbs] : l.verbs }))
+  // Дієслова вчимо ще й як слова: значення, а для неправильних окремо минулу форму.
+  const verbTopics = verbs => {
+    const past = verbs.filter(v => !v.regular && v.past !== v.en && v.en !== 'be')
+    return [
+      { title: VERB_TOPIC, words: verbs.map(v => ({ en: v.en, ipa: v.ipa, uk: v.uk, note: [v.en, v.past, v.participle].filter(Boolean).join(' – ') })) },
+      { title: PAST_TOPIC, words: past.map(v => ({ en: v.past, ipa: '', uk: `${v.en} у минулому`, note: `${v.uk}: ${[v.en, v.past, v.participle].filter(Boolean).join(' – ')}` })) }
+    ].filter(t => t.words.length)
+  }
+  LESSONS = data.lessons.map(l => {
+    const verbs = l.id === 3 ? [...extra, ...l.verbs] : l.verbs
+    return { ...l, verbs, topics: [...verbTopics(verbs), ...l.topics] }
+  })
   for (const l of LESSONS) {
     for (const t of l.topics) {
       t.words = t.words.map(w => ({ ...w, key: `${l.id}/${t.title}/${w.en}`, lesson: l.id, topic: t.title }))

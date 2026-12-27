@@ -263,6 +263,8 @@ body:has(.hero) main { padding-bottom: 0 }
 .sign.present { background: var(--present) }
 .sign.past { background: var(--past) }
 .ans input::placeholder { color: var(--dim); opacity: 1 }
+.mean, .note { color: var(--dim) }
+.card .note { margin: 8px auto 0; font-weight: 600 }
 .scheme i { font-style: normal; font-weight: 400; color: var(--dim) }
 .scheme span { white-space: nowrap }
 .future { --t: var(--future-t) }

@@ -1,5 +1,5 @@
 // Сторінки сайту.
-import { $, $$, onLeave, LESSONS, WORDS, VERBS, WORD, VERB, esc, num, plural, toast, say, speaker, pastSound, shuffle, pick, voice } from './core.js'
+import { $, $$, ipaHtml, verbKey, onLeave, LESSONS, WORDS, VERBS, WORD, VERB, esc, num, plural, toast, say, speaker, pastSound, shuffle, pick, voice } from './core.js'
 import {
   state, save, median, secs, GOAL_MS, day, streak, counted, ymd, addDays, toDate, errorRate, newLeft, lessonState,
   INTERVALS, exportText, parseImport, replaceState
@@ -56,7 +56,7 @@ const pronouns = cur => `<div class="seg" role="group" aria-label="Займен�
 const verbSelect = cur => LESSONS.map(l => `<optgroup label="Урок ${l.id}">${l.verbs.map(v => opt(v.en, `${v.en}: ${v.uk}`, cur)).join('')}</optgroup>`).join('')
 const lessonOptions = (cur, prefix = '') => LESSONS.map(l => opt(prefix + l.id, `Урок ${l.id}. ${l.title}`, cur)).join('')
 const dots = c => `<span class="dots" role="img" aria-label="${c ? `коробка ${c.b} з 5` : 'ще не вчили'}">${[1, 2, 3, 4, 5].map(i => `<i class="${c && c.b >= i ? 'on' : ''}"></i>`).join('')}</span>`
-const wordRow = w => `<li>${speaker(w.en)}<span><b>${esc(w.en)}</b> <span class="ipa">/${esc(w.ipa)}/</span></span><span class="tr">${esc(w.uk)}</span>${dots(state.srs[w.key])}</li>`
+const wordRow = w => `<li>${speaker(w.en)}<span><b>${esc(w.en)}</b> ${ipaHtml(w)}</span><span class="tr">${esc(w.uk)}</span>${dots(state.srs[w.key])}</li>`
 
 // ---------- Сьогодні ----------
 
@@ -101,9 +101,10 @@ export function todayGo() {
   const between = (title, stats, next) => result({ title, stats, buttons: [{ text: next, go: part }, { text: 'Перерва', go: exit }] })
   function part() {
     if (d.part === 0) {
-      const { lesson } = todayStep()
+      // Схему тренуємо на дієсловах, які вже вчили як слова.
+      const { lesson } = todayStep(), all = LESSONS.slice(0, lesson).flatMap(l => l.verbs), known = all.filter(v => state.srs[verbKey(v)])
       return run({
-        make: n => makeForms(n, { pool: LESSONS.slice(0, lesson).flatMap(l => l.verbs) }),
+        make: n => makeForms(n, { pool: known.length > 3 ? known : all }),
         seconds: 300, spent: d.sec, exit, skip: { text: 'До слів', go: nextPart },
         onTick(sec) { if (Math.floor(sec / 5) !== Math.floor(d.sec / 5)) { d.sec = sec; save() } else d.sec = sec },
         onDone(stats) { d.part = 1; save(); between('Схему зроблено', stats, 'Далі: слова') }

@@ -1,5 +1,5 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
-import { $, $$, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
+import { $, $$, ipaHtml, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { mini, forRule } from './mini.js'
 import { state, save, secs, median, GOAL_MS, introduce, gradeCard, lessonState } from './store.js'
 import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
@@ -103,7 +103,7 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
     autoSay(ok && picking() && !(isForm() && task.verb.en === 'read') ? given : isForm() ? soundOf(task) : best)
     if (quick || ok && (instantOk || picking())) {
       phase = 'wait'
-      const note = ok ? `<p class="said ok">✓ ${spoken(best)}${ms ? ` <span class="${ms <= GOAL_MS ? 'fast' : 'slow'}">${secs(ms)}</span>` : ''}</p>` : `<p class="said no">✕ Правильно: ${spoken(best)}</p>`
+      const note = ok ? `<p class="said ok">✓ ${spoken(best)}${isForm() ? ` <span class="tr">${esc(ukOf(task))}</span>` : ''}${ms ? ` <span class="${ms <= GOAL_MS ? 'fast' : 'slow'}">${secs(ms)}</span>` : ''}</p>` : `<p class="said no">✕ Правильно: ${spoken(best)}</p>`
       const move = () => { onNext(ok); if (!instantOk) fb.innerHTML = note }
       onResult(ok, given, ms)
       if (quick) return move()
@@ -117,6 +117,7 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
     fb.className = 'fb ' + (ok ? 'ok' : 'no')
     fb.innerHTML = `<p class="verdict">${ok ? 'Правильно' : given ? 'Не так' : 'Запам\'ятайте'}</p>
       <p class="right ${isForm() ? task.t : ''}"><span>${esc(best)}</span>${speaker(isForm() ? soundOf(task) : best, best)}</p>
+      ${isForm() ? `<p class="tr">${esc(ukOf(task))}</p>` : ''}
       ${!ok && right.length > 1 ? `<p>Або: ${right.filter(a => a !== best).map(esc).join(' / ')}</p>` : ''}
       ${!ok && isForm() ? `<p>${esc(reason(task))}</p>` : ''}
       ${!ok && given && !(picking() && isForm()) ? `<p class="yours">Ваша відповідь: <s>${esc(given)}</s></p>` : ''}
@@ -195,7 +196,7 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
   }
 }
 const cardHtml = (w, side) => side === 'en'
-  ? `<p class="big">${esc(w.en)} ${speaker(w.en)}</p><p class="ipa">/${esc(w.ipa)}/</p>`
+  ? `<p class="big">${esc(w.en)} ${speaker(w.en)}</p>${w.ipa ? `<p class="ipa">/${esc(w.ipa)}/</p>` : ''}`
   : `<p class="big">${esc(w.uk)}</p>`
 
 // Черга завдань. seconds + make — заняття на час, інакше йдемо до кінця черги.
@@ -271,14 +272,14 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     const go = () => { count(ok, ''); next() }
     ok ? wait = setTimeout(go, 1000) : button('Далі', go)
   }
-  const full = w => `<p class="answer"><b>${esc(w.en)}</b> ${speaker(w.en)} <span class="ipa">/${esc(w.ipa)}/</span> <span>${esc(w.uk)}</span></p>`
+  const full = w => `<p class="answer"><b>${esc(w.en)}</b> ${speaker(w.en)} ${ipaHtml(w)} <span>${esc(w.uk)}</span></p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}`
   function showCard() {
     if (cur.kind === 'pairs') return showPairs()
     const w = WORD[cur.key], where = `<p class="ask-top">${esc(w.topic)}${cur.kind === 'new' ? ', нове слово' : ''}</p>`
     if (cur.kind === 'new') {
       const k = cur
       autoSay(w.en)
-      cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p><div class="btns"></div>`
+      cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}<div class="btns"></div>`
       return button('Далі', () => { introduce(w.key); if (!k.solo) pend.splice(slot(pend), 0, { ...card(w.key), back: true }); next() })
     }
     ({ cards: showFlip, quiz: showQuiz, build: showBuild })[wordMode(w)](w, where)
