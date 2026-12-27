@@ -43,6 +43,7 @@ const drawRate = () => {
   $('#rate').textContent = `Звук ${r}×`
   $('#rate').setAttribute('aria-label', `Швидкість озвучення ${r}. Перемкнути`)
 }
+$('#theme').onclick = v.toggleTheme
 $('#rate').onclick = () => { state.settings.rate = state.settings.rate === 1 ? 0.8 : 1; save(); drawRate() }
 
 document.addEventListener('click', e => {

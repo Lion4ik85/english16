@@ -478,8 +478,24 @@ export function progressPage() {
   }
 }
 
+const systemDark = matchMedia('(prefers-color-scheme: dark)')
+const isDark = () => state.settings.theme === 'dark' || state.settings.theme !== 'light' && systemDark.matches
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>'
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg>'
 export function applyTheme() {
-  const t = state.settings.theme
+  const t = state.settings.theme, dark = isDark(), b = $('#theme')
   if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
   else delete document.documentElement.dataset.theme
+  // на кнопці — тема, яка ввімкнеться
+  b.innerHTML = dark ? SUN : MOON
+  b.title = dark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему'
+  b.setAttribute('aria-label', b.title)
+  for (const m of $$('meta[name=theme-color]')) m.content = dark ? '#5e363b' : '#f3c6bd'
+  if ($('#p-theme')) $('#p-theme').value = t
 }
+export function toggleTheme() {
+  state.settings.theme = isDark() ? 'light' : 'dark'
+  save()
+  applyTheme()
+}
+systemDark.addEventListener('change', applyTheme)
