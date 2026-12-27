@@ -69,7 +69,8 @@ export function onKey(fn) {
 const synth = window.speechSynthesis
 synth?.getVoices() // перший виклик лише запускає завантаження голосів
 export function voice() {
-  const all = synth?.getVoices() ?? [], lang = v => v.lang.replace('_', '-').toLowerCase()
+  // Онлайнові голоси без інтернету мовчать, тоді беремо встановлений на пристрої.
+  const all = (synth?.getVoices() ?? []).filter(v => navigator.onLine || v.localService), lang = v => v.lang.replace('_', '-').toLowerCase()
   return all.find(v => lang(v) === 'en-gb') ?? all.find(v => lang(v).startsWith('en'))
 }
 export function say(text) {
