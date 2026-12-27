@@ -1,5 +1,5 @@
 // Сторінки сайту.
-import { $, $$, ipaHtml, verbKey, onLeave, LESSONS, WORDS, VERBS, WORD, VERB, esc, num, plural, toast, say, speaker, pastSound, shuffle, pick, voice } from './core.js'
+import { $, $$, ipaHtml, picHtml, verbKey, onLeave, LESSONS, WORDS, VERBS, WORD, VERB, esc, num, plural, toast, say, speaker, pastSound, shuffle, pick, voice } from './core.js'
 import {
   state, save, median, secs, GOAL_MS, day, streak, counted, ymd, addDays, toDate, errorRate, newLeft, lessonState,
   INTERVALS, exportText, parseImport, replaceState
@@ -56,7 +56,7 @@ const pronouns = cur => `<div class="seg" role="group" aria-label="Займен�
 const verbSelect = cur => LESSONS.map(l => `<optgroup label="Урок ${l.id}">${l.verbs.map(v => opt(v.en, `${v.en}: ${v.uk}`, cur)).join('')}</optgroup>`).join('')
 const lessonOptions = (cur, prefix = '') => LESSONS.map(l => opt(prefix + l.id, `Урок ${l.id}. ${l.title}`, cur)).join('')
 const dots = c => `<span class="dots" role="img" aria-label="${c ? `коробка ${c.b} з 5` : 'ще не вчили'}">${[1, 2, 3, 4, 5].map(i => `<i class="${c && c.b >= i ? 'on' : ''}"></i>`).join('')}</span>`
-const wordRow = w => `<li>${speaker(w.en)}<span><b>${esc(w.en)}</b> ${ipaHtml(w)}</span><span class="tr">${esc(w.uk)}</span>${dots(state.srs[w.key])}</li>`
+const wordRow = w => `<li>${speaker(w.en)}<span><b>${esc(w.en)}</b> ${ipaHtml(w)}</span><span class="tr">${picHtml(w)} ${esc(w.uk)}</span>${dots(state.srs[w.key])}</li>`
 
 // ---------- Сьогодні ----------
 

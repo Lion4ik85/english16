@@ -1,5 +1,5 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
-import { $, $$, ipaHtml, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
+import { $, $$, ipaHtml, picHtml, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { mini, forRule } from './mini.js'
 import { state, save, secs, median, GOAL_MS, introduce, gradeCard, lessonState } from './store.js'
 import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
@@ -197,7 +197,7 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
 }
 const cardHtml = (w, side) => side === 'en'
   ? `<p class="big">${esc(w.en)} ${speaker(w.en)}</p>${w.ipa ? `<p class="ipa">/${esc(w.ipa)}/</p>` : ''}`
-  : `<p class="big">${esc(w.uk)}</p>`
+  : `<p class="big">${picHtml(w)} ${esc(w.uk)}</p>`
 
 // Черга завдань. seconds + make — заняття на час, інакше йдемо до кінця черги.
 export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, exit, skip, onTick, onDone }) {
@@ -272,14 +272,14 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     const go = () => { count(ok, ''); next() }
     ok ? wait = setTimeout(go, 1000) : button('Далі', go)
   }
-  const full = w => `<p class="answer"><b>${esc(w.en)}</b> ${speaker(w.en)} ${ipaHtml(w)} <span>${esc(w.uk)}</span></p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}`
+  const full = w => `<p class="answer">${picHtml(w)} <b>${esc(w.en)}</b> ${speaker(w.en)} ${ipaHtml(w)} <span>${esc(w.uk)}</span></p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}`
   function showCard() {
     if (cur.kind === 'pairs') return showPairs()
     const w = WORD[cur.key], where = `<p class="ask-top">${esc(w.topic)}${cur.kind === 'new' ? ', нове слово' : ''}</p>`
     if (cur.kind === 'new') {
       const k = cur
       autoSay(w.en)
-      cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}<div class="btns"></div>`
+      cardEl.innerHTML = `${where}<div class="bigpic">${picHtml(w)}</div>${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}<div class="btns"></div>`
       return button('Далі', () => { introduce(w.key); if (!k.solo) pend.splice(slot(pend), 0, { ...card(w.key), back: true }); next() })
     }
     ({ cards: showFlip, quiz: showQuiz, build: showBuild })[wordMode(w)](w, where)
@@ -290,7 +290,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     if (side === 'en') autoSay(w.en)
     button('Показати переклад', () => {
       if (side === 'uk') autoSay(w.en)
-      cardEl.innerHTML = `${where}${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>
+      cardEl.innerHTML = `${where}<div class="bigpic">${picHtml(w)}</div>${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>
         <div class="btns two"><button type="button" data-g="no">Ще повторю<kbd>1</kbd></button><button type="button" class="main" data-g="yes">Знаю<kbd>2</kbd></button></div>`
       const grade = ok => { gradeCard(w.key, ok); count(ok, ''); next() }
       $('[data-g=no]', cardEl).onclick = () => grade(false)
@@ -350,7 +350,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     const ws = cur.keys.map(k => WORD[k]), missed = new Set(), en = shuffle(ws), uk = shuffle(ws)
     let sel = null, left = ws.length
     onCardKey = () => {}
-    cardEl.innerHTML = `<p class="ask-top">З'єднайте слово з перекладом</p><div class="quiz pairs">${ws.map((_, i) => [[en[i], 'en'], [uk[i], 'uk']].map(([w, side]) => `<button type="button" data-k="${esc(w.key)}" data-side="${side}">${esc(w[side])}</button>`).join('')).join('')}</div>`
+    cardEl.innerHTML = `<p class="ask-top">З'єднайте слово з перекладом</p><div class="quiz pairs">${ws.map((_, i) => [[en[i], 'en'], [uk[i], 'uk']].map(([w, side]) => `<button type="button" data-k="${esc(w.key)}" data-side="${side}">${side === 'uk' ? picHtml(w) : ''}<span>${esc(w[side])}</span></button>`).join('')).join('')}</div>`
     $('.pairs', cardEl).onclick = e => {
       const b = e.target.closest('button')
       if (!b) return

@@ -1,10 +1,12 @@
 // Дані уроків, дрібні помічники, озвучення.
 import { state } from './store.js'
+import { picOf } from './pics.js'
 
 export let LESSONS = [], WORDS = [], VERBS = [], WORD = {}, VERB = {}, BE_OBJECT = 'at home'
 
 export const VERB_TOPIC = 'Дієслова', PAST_TOPIC = 'Минула форма'
 export const verbKey = v => `${v.lesson}/${VERB_TOPIC}/${v.en}`
+export const picHtml = w => w?.pic ? `<span class="pic" aria-hidden="true">${w.pic}</span>` : ''
 export const ipaHtml = w => w.ipa ? `<span class="ipa">/${esc(w.ipa)}/</span>` : ''
 export async function loadData() {
   const res = await fetch('data/english16-data.json')
@@ -21,7 +23,7 @@ export async function loadData() {
     const past = verbs.filter(v => !v.regular && v.past !== v.en && v.en !== 'be')
     return [
       { title: VERB_TOPIC, words: verbs.map(v => ({ en: v.en, ipa: v.ipa, uk: v.uk, note: [v.en, v.past, v.participle].filter(Boolean).join(' – ') })) },
-      { title: PAST_TOPIC, words: past.map(v => ({ en: v.past, ipa: '', uk: `${v.en} у минулому`, note: `${v.uk}: ${[v.en, v.past, v.participle].filter(Boolean).join(' – ')}` })) }
+      { title: PAST_TOPIC, words: past.map(v => ({ en: v.past, base: v.en, ipa: '', uk: `${v.en} у минулому`, note: `${v.uk}: ${[v.en, v.past, v.participle].filter(Boolean).join(' – ')}` })) }
     ].filter(t => t.words.length)
   }
   LESSONS = data.lessons.map(l => {
@@ -30,7 +32,7 @@ export async function loadData() {
   })
   for (const l of LESSONS) {
     for (const t of l.topics) {
-      t.words = t.words.map(w => ({ ...w, key: `${l.id}/${t.title}/${w.en}`, lesson: l.id, topic: t.title }))
+      t.words = t.words.map(w => ({ ...w, key: `${l.id}/${t.title}/${w.en}`, lesson: l.id, topic: t.title, pic: picOf(l.id, w.base ?? w.en) }))
       WORDS.push(...t.words)
     }
     for (const v of l.verbs) { v.lesson = l.id; VERBS.push(v); VERB[v.en] = v }

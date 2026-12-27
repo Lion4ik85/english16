@@ -263,6 +263,10 @@ body:has(.hero) main { padding-bottom: 0 }
 .sign.present { background: var(--present) }
 .sign.past { background: var(--past) }
 .ans input::placeholder { color: var(--dim); opacity: 1 }
+.pic { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; font-weight: 400; letter-spacing: 0; line-height: 1 }
+.bigpic { font-size: 72px; line-height: 1.15; margin-bottom: 8px }
+.bigpic:empty { display: none }
+.quiz .pic, .answer .pic { font-size: 24px }
 .mean, .note { color: var(--dim) }
 .card .note { margin: 8px auto 0; font-weight: 600 }
 .scheme i { font-style: normal; font-weight: 400; color: var(--dim) }
