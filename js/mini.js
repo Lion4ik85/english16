@@ -1,4 +1,5 @@
-// Маленька схема до пояснення: уся таблиця, а підсвічено лише те, про що правило.
+// Головна таблиця сайту. Її видно повністю під час усього навчання: у завданні без підказки,
+// після відповіді й у правилі підсвічено саме ту клітинку, про яку йдеться.
 import { esc } from './core.js'
 import { TENSE_UK, TYPE_UK, SIGN, COLS } from './tasks.js'
 
@@ -22,7 +23,7 @@ function rowsOf(verb, x) {
       ['past', ALL, `Could … ${o}?`, `could ${o}`, `couldn't ${o}`]
     ]
   }
-  const v = verb?.en ?? 'дієслово'
+  const v = verb?.en ?? 'дія'
   return [
     ['future', ALL, `Will … ${v}?`, `will ${v}`, `will not ${v}`],
     ['present', MANY, `Do … ${v}?`, v, `don't ${v}`],
@@ -56,5 +57,5 @@ const BY_RULE = {
   'To do: робити і допомагати': { marks: [{ t: ['present', 'past'], y: ['?', '-'] }] },
   'Can, could, be able to': { verb: { en: 'can' } }
 }
-export const miniForRule = title => BY_RULE[title] ? mini(BY_RULE[title]) : ''
+export const forRule = title => BY_RULE[title] ?? {}
 export const RULES_WITH_TABLE = Object.keys(BY_RULE)

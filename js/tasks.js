@@ -1,7 +1,7 @@
 // Завдання: з чого складаються, що вважаємо правильним, чому помилка.
 // build, buildUk, ukPresent, check, normalize, PRONOUNS, TENSES, TYPES, UK, cap — з english16-trainer.js.
 import { LESSONS, VERBS, VERB, WORDS, WORD, BE_OBJECT, esc, pick, rnd, shuffle, weighted } from './core.js'
-import { state, ymd, errorRate, newLeft, lessonState, recordForm, recordSentence, acceptSentence } from './store.js'
+import { state, median, GOAL_MS, ymd, errorRate, newLeft, lessonState, recordForm, recordSentence, acceptSentence } from './store.js'
 
 export const TENSE_UK = { future: 'майбутнє', present: 'теперішнє', past: 'минуле' }
 export const TYPE_UK = { '+': 'ствердження', '-': 'заперечення', '?': 'питання' }
@@ -92,7 +92,7 @@ export const wordsOf = k => sentData(k).en[0].replace(/[–—]/g, ' ').replace(
   .map((w, i) => i || /^I('|$)/.test(w) ? w : w[0].toLowerCase() + w.slice(1))
 export const answersOf = k => k.kind === 'form' ? [enOf(k)] : sentData(k).en
 export const isRight = (k, text) => [...answersOf(k), ...(k.kind === 'sentence' ? state.accept[`${k.lesson}/${k.i}`] ?? [] : [])].some(a => same(text, a))
-export const record = (k, ok) => k.kind === 'form' ? recordForm(k.verb.en, k.t, k.y, ok, k.again) : recordSentence(k.lesson, k.i, ok, k.again)
+export const record = (k, ok, ms) => k.kind === 'form' ? recordForm(k.verb.en, k.t, k.y, ok, k.again, ms) : recordSentence(k.lesson, k.i, ok, k.again)
 export const accept = (k, text) => acceptSentence(k.lesson, k.i, text, k.again)
 
 // Великий знак одразу каже, що писати: ? питання, + ствердження, − заперечення.
@@ -105,6 +105,8 @@ export function promptHtml(k) {
 }
 // ---------- добір завдань ----------
 
+// Повільні клітинки таблиці теж трапляються частіше: від 0 до 2.
+const slowness = key => { const m = median(state.times[key]); return m ? Math.min(2, Math.max(0, m / GOAL_MS - 1)) : 0.5 }
 const weakness = bits => errorRate(bits?.slice(-12)) ?? 0.3
 export const pronoun = () => weighted(PRONOUNS, p => p === 'it' ? 0.5 : 1)
 
@@ -112,7 +114,7 @@ export function makeForms(n, { pool, tenses = TENSES, types = TYPES }) {
   const cells = tenses.flatMap(t => types.map(y => ({ t, y })))
   const out = []
   while (out.length < n) {
-    const c = weighted(cells, c => 1 + 4 * weakness(state.forms[c.t + c.y]))
+    const c = weighted(cells, c => 1 + 4 * weakness(state.forms[c.t + c.y]) + slowness(c.t + c.y))
     const v = weighted(pool, v => 1 + 4 * weakness(state.verbs[v.en]))
     const prev = out[out.length - 1]
     if (prev && pool.length > 1 && prev.verb === v) continue

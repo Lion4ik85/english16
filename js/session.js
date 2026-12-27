@@ -1,7 +1,7 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
 import { $, $$, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
-import { mini, miniForRule } from './mini.js'
-import { state, save, introduce, gradeCard, lessonState } from './store.js'
+import { mini, forRule } from './mini.js'
+import { state, save, secs, median, GOAL_MS, introduce, gradeCard, lessonState } from './store.js'
 import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, nineForms, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
 
 const isEnter = e => e.key === 'Enter' && !e.isComposing && !e.repeat
@@ -15,16 +15,24 @@ export function shell({ exit, skip }) {
   document.body.classList.add('session')
   onLeave(() => document.body.classList.remove('session'))
   const app = $('#app')
-  app.innerHTML = `<div class="run">
+  app.innerHTML = `<div class="run"><div class="fix">
     <div class="run-h"><button type="button" class="plain" id="run-exit">Вийти</button>
       <div class="bar" role="progressbar" aria-label="Поступ заняття" aria-valuemin="0" aria-valuemax="100"><i></i></div>
       <span id="run-n"></span>${skip ? `<button type="button" class="plain" id="run-skip">${esc(skip.text)}</button>` : ''}</div>
+    <div id="run-t">${mini({})}</div></div>
     <div id="run-b"></div></div>`
   $('#run-exit').onclick = exit
   if (skip) $('#run-skip').onclick = skip.go
   scrollTo(0, 0)
   return {
     body: $('#run-b'),
+    table(conf) { const t = $('#run-t'); if (t) t.innerHTML = mini(conf) },
+    // У завданні: чиста схема. Після відповіді: це дієслово в ній і підсвічена клітинка.
+    show(k, answered) {
+      if (k.kind !== 'form') return this.table({})
+      const own = ['be', 'can'].includes(k.verb.en)
+      this.table(answered ? { verb: k.verb, x: k.x, marks: [{ t: [k.t], y: [k.y], p: [k.p] }] } : { verb: own ? k.verb : null })
+    },
     bar(share, text) {
       const p = Math.round(Math.min(1, share) * 100)
       $('.run-h .bar i').style.width = p + '%'
@@ -36,8 +44,8 @@ export function shell({ exit, skip }) {
 
 // Відповідь. Зазвичай її вибирають: форму — у трьох колонках: питання, ствердження, заперечення, речення — складають зі слів.
 // Хто хоче писати, перемикається на поле. Воно одне на все заняття, щоб телефон не ховав клавіатуру.
-const FLASH = 350 // мс, поки видно зелену клітинку
-function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false }) {
+const FLASH = 500 // мс, поки видно зелену відповідь і її клітинку в таблиці
+function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk = false }) {
   const el = document.createElement('div')
   el.className = 'ans'
   el.innerHTML = `<form autocomplete="off"><input id="answer" type="text" lang="en" aria-label="Відповідь англійською" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
@@ -45,7 +53,7 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
     <div class="pick"></div><div class="fb" aria-live="polite"></div>
     <div class="tools"><button type="button" class="link" data-a="dunno">Не знаю</button><button type="button" class="link" data-a="mode"></button></div>`
   const input = $('input', el), go = $('form button', el), pick = $('.pick', el), fb = $('.fb', el), tools = $('.tools', el)
-  let task, phase = 'ask', given = '', timer, built = [], bank = []
+  let task, phase = 'ask', given = '', timer, built = [], bank = [], from = 0
   onLeave(() => clearTimeout(timer))
 
   const picking = () => state.settings.answer === 'pick'
@@ -63,7 +71,7 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
   function drawTable() {
     const rows = choices(task), cols = COLS.map(y => shuffle(rows).map(r => ({ t: r.t, y, text: r.cells[y] })))
     pick.className = 'pick table'
-    pick.innerHTML = rows.map((_, i) => cols.map(c => c[i]).map(c => `<button type="button" class="${c.t}" data-y="${c.y}" data-o="${esc(c.text)}"><kbd>${i + 1}</kbd><span>${esc(c.text)}</span></button>`).join('')).join('')
+    pick.innerHTML = rows.map((_, i) => cols.map(c => c[i]).map(c => `<button type="button" class="${c.t}" data-y="${c.y}" data-o="${esc(c.text)}"><kbd>${i + 1}</kbd><span>${esc(task.verb.en === 'be' ? c.text.replace(' at home', '') : c.text)}</span></button>`).join('')).join('')
   }  function drawWords() {
     pick.className = 'pick words-pick'
     pick.innerHTML = `<p class="line">${built.map((b, n) => `<button type="button" data-back="${n}">${esc(bank[b])}</button>`).join('') || '<span>Натискайте слова по черзі</span>'}</p>
@@ -87,14 +95,16 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
   const spoken = best => `<b>${esc(best)}</b>${speaker(isForm() ? soundOf(task) : best, best)}`
   function check(text) {
     given = text.trim()
+    const ms = picking() && isForm() ? performance.now() - from : 0
+    onShow(task, true)
     const ok = given !== '' && isRight(task, given)
     const right = answersOf(task), best = right.find(a => same(a, given)) ?? right[0]
     if (quick || ok && (instantOk || picking())) {
       phase = 'wait'
-      const note = ok ? `<p class="said ok">✓ ${spoken(best)}</p>` : `<p class="said no">✕ Правильно: ${spoken(best)}</p>`
+      const note = ok ? `<p class="said ok">✓ ${spoken(best)}${ms ? ` <span class="${ms <= GOAL_MS ? 'fast' : 'slow'}">${secs(ms)}</span>` : ''}</p>` : `<p class="said no">✕ Правильно: ${spoken(best)}</p>`
       const move = () => { onNext(ok); if (!instantOk) fb.innerHTML = note }
-      onResult(ok, given)
-      if (quick || instantOk) return move()
+      onResult(ok, given, ms)
+      if (quick) return move()
       mark(best)
       timer = setTimeout(move, FLASH)
       return
@@ -106,7 +116,7 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
     fb.innerHTML = `<p class="verdict">${ok ? 'Правильно' : given ? 'Не так' : 'Запам\'ятайте'}</p>
       <p class="right ${isForm() ? task.t : ''}"><span>${esc(best)}</span>${speaker(isForm() ? soundOf(task) : best, best)}</p>
       ${!ok && right.length > 1 ? `<p>Або: ${right.filter(a => a !== best).map(esc).join(' / ')}</p>` : ''}
-      ${!ok && isForm() ? `<p>${esc(reason(task))}</p>${mini({ verb: task.verb, x: task.x, marks: [{ t: [task.t], y: [task.y], p: [task.p] }] })}` : ''}
+      ${!ok && isForm() ? `<p>${esc(reason(task))}</p>` : ''}
       ${!ok && given && !(picking() && isForm()) ? `<p class="yours">Ваша відповідь: <s>${esc(given)}</s></p>` : ''}
       ${!ok && given && !isForm() ? '<button type="button" id="mine">Мій варіант теж правильний</button>' : ''}`
     if (picking()) {
@@ -168,7 +178,9 @@ function answerBox({ onResult, onFlip, onNext, quick = false, instantOk = false 
       tools.hidden = false
       fb.className = 'fb'
       fb.innerHTML = ''
+      onShow(k, false)
       draw()
+      from = performance.now()
     },
     key(e) {
       if (isEnter(e)) {
@@ -187,11 +199,11 @@ const cardHtml = (w, side) => side === 'en'
 // Черга завдань. seconds + make — заняття на час, інакше йдемо до кінця черги.
 export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, exit, skip, onTick, onDone }) {
   const sh = shell({ exit, skip })
-  const pend = [...queue], stats = { first: 0, ok: 0, all: 0, right: 0, done: 0, wrong: [] }
+  const pend = [...queue], stats = { first: 0, ok: 0, all: 0, right: 0, done: 0, wrong: [], times: [] }
   let cur, el = spent, over = false, redo = null
 
   sh.body.innerHTML = '<div class="prompt"></div>'
-  const box = answerBox({ onResult, onFlip, onNext: next, quick: speed })
+  const box = answerBox({ onShow: (k, a) => sh.show(k, a), onResult, onFlip, onNext: next, quick: speed })
   const prompt = $('.prompt', sh.body), cardEl = document.createElement('div')
   cardEl.className = 'card'
   sh.body.append(cardEl, box.el)
@@ -203,8 +215,9 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     if (!cur.again) { stats.first++; if (ok) stats.ok++ }
     if (!ok) { if (!cur.again) stats.wrong.push({ task: cur, given }); later(cur) }
   }
-  function onResult(ok, given) {
-    record(cur, ok)
+  function onResult(ok, given, ms) {
+    if (ok && ms) stats.times.push(ms)
+    record(cur, ok, ms)
     count(ok, given)
     draw()
   }
@@ -230,7 +243,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     box.el.hidden = isCard
     cardEl.hidden = !isCard
     prompt.innerHTML = isCard ? '' : promptHtml(cur)
-    isCard ? showCard() : box.ask(cur)
+    if (isCard) { sh.table({}); showCard() } else box.ask(cur)
     scrollTo(0, 0)
   }
   function finish() {
@@ -392,7 +405,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
 // Одне дієслово, дев'ять українських речень.
 export function sheet({ verb, exit, skip, onDone }) {
   const sh = shell({ exit, skip })
-  const tasks = nineForms(verb), stats = { first: 0, ok: 0, all: 0, wrong: [] }
+  const tasks = nineForms(verb), stats = { first: 0, ok: 0, all: 0, wrong: [], times: [] }
   let i = -1
   sh.body.innerHTML = `<div class="verb-h"><p class="big">${esc(verb.en)} ${speaker(verb.en)}</p><p><span class="ipa">/${esc(verb.ipa)}/</span> ${esc(verb.uk)}</p>
     <details><summary>Підглянути форми</summary><p>${[verb.en, verb.past, verb.participle].filter(Boolean).map(esc).join(' – ')} ${speaker(pastSound(verb), verb.past)}</p></details></div>
@@ -403,9 +416,11 @@ export function sheet({ verb, exit, skip, onDone }) {
 
   const box = answerBox({
     instantOk: true,
-    onResult(ok, given) {
+    onShow: (k, a) => sh.show(k, a),
+    onResult(ok, given, ms) {
       const k = tasks[i]
-      record(k, ok)
+      if (ok && ms) stats.times.push(ms)
+      record(k, ok, ms)
       stats.all++
       if (!k.again) { stats.first++; ok ? stats.ok++ : stats.wrong.push({ task: k, given }) }
       k.ok = ok
@@ -451,7 +466,7 @@ export function sheet({ verb, exit, skip, onDone }) {
 }
 
 export const exampleHtml = e => `<div class="ex">${speaker(e.en)}<p><b>${esc(e.en)}</b><span class="tr">${esc(e.uk)}</span></p></div>`
-export const ruleHtml = r => `<h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>${miniForRule(r.title)}${r.examples.map(exampleHtml).join('')}`
+export const ruleHtml = r => `<h3>${esc(r.title)}</h3><p>${esc(r.text)}</p>${r.examples.map(exampleHtml).join('')}`
 
 // Правила по одному на екран.
 export function rules({ lesson, idx, exit, skip, onDone }) {
@@ -459,6 +474,7 @@ export function rules({ lesson, idx, exit, skip, onDone }) {
   let i = 0
   const show = () => {
     sh.bar(i / idx.length, `${i + 1} з ${idx.length}`)
+    sh.table(forRule(LESSONS[lesson - 1].rules[idx[i]].title))
     sh.body.innerHTML = `<article class="rule"><p class="ask-top">Урок ${lesson}, правило</p>${ruleHtml(LESSONS[lesson - 1].rules[idx[i]])}<div class="btns"><button type="button" class="main">Зрозуміло</button></div></article>`
     $('.main', sh.body).onclick = go
     scrollTo(0, 0)
@@ -484,6 +500,7 @@ export function result({ title, text = '', stats, buttons }) {
   document.title = `${title} · Англійська за 16 уроків`
   $('#app').innerHTML = `<div class="wrap end"><h1>${esc(title)}</h1>${text ? `<p>${esc(text)}</p>` : ''}
     ${stats?.first ? `<p class="score"><b>${stats.ok}</b> з ${stats.first} з першого разу</p>` : ''}
+    ${stats?.times?.length ? `<p class="score">Зазвичай <b>${secs(median(stats.times))}</b> на відповідь. ${median(stats.times) <= GOAL_MS ? 'Це вже без роздумів.' : `Мета: до ${secs(GOAL_MS)}`}</p>` : ''}
     ${wrong.length ? `<h2>Варто повторити</h2><ul class="wrong">${wrong.slice(0, 12).map(w => `<li>${speaker(taskName(w.task).split(':')[0])}<span>${esc(taskName(w.task))}</span></li>`).join('')}</ul>` : ''}
     <div class="btns">${buttons.map((b, i) => `<button type="button" class="${i ? '' : 'main'}" data-i="${i}">${esc(b.text)}</button>`).join('')}</div></div>`
   for (const b of $$('.end [data-i]')) b.onclick = buttons[b.dataset.i].go

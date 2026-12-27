@@ -10,6 +10,7 @@ const fresh = () => ({
   trainer: { mode: 'scheme', verbs: 'l1', tenses: ['future', 'present', 'past'], types: ['+', '-', '?'], count: 20, verb: '', pronoun: 'she' },
   srs: {}, // 'урок/тема/слово': { b: коробка, d: дата повтору, e: помилок, n: відповідей }
   forms: {}, // 'past?': '1101…'
+  times: {}, // 'past?': [мс правильних відповідей]
   verbs: {}, // 'come': '1101…'
   sent: {}, // '3/5': '01…'
   accept: {}, // '3/5': [власні варіанти перекладу]
@@ -57,11 +58,12 @@ export function streak() {
 const push = (bits, ok) => ((bits || '') + (ok ? 1 : 0)).slice(-HISTORY)
 function answered(ok) { const d = day(); d.a++; if (ok) d.ok++ }
 
-export function recordForm(verb, tense, type, ok, again) {
+export function recordForm(verb, tense, type, ok, again, ms) {
   answered(ok)
   if (!again) {
     state.forms[tense + type] = push(state.forms[tense + type], ok)
     state.verbs[verb] = push(state.verbs[verb], ok)
+    if (ok && ms) state.times[tense + type] = [...(state.times[tense + type] ?? []), Math.round(ms)].slice(-HISTORY)
   }
   save()
 }
@@ -101,6 +103,10 @@ export function gradeCard(key, ok) {
   save()
 }
 
+// Мета: відповідати не задумуючись.
+export const GOAL_MS = 2000
+export const median = list => list?.length ? [...list].sort((a, b) => a - b)[list.length >> 1] : null
+export const secs = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' с'
 // Частка помилок в останніх відповідях. Без історії: null.
 export const errorRate = bits => bits ? [...bits].filter(b => b === '0').length / bits.length : null
 

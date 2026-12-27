@@ -134,20 +134,29 @@ kbd { font: 13px var(--font); border: 1px solid currentColor; border-radius: 4px
 .wrap > .date { padding: 30px 0 0 }
 .wrap > .date + h1 { padding-top: 8px }
 
-/* Маленька схема в поясненнях */
-.mini { width: 100%; border-collapse: separate; border-spacing: 2px; margin: 12px 0; font-size: 15px; line-height: 1.25 }
-.mini td, .mini th { padding: 7px 6px }
-.mini thead th { background: var(--head); color: #fff; font: 700 18px/1 var(--title) }
+/* Головна таблиця, закріплена вгорі */
+.fix { position: sticky; top: 0; z-index: 4; background: var(--bg); padding-bottom: 6px }
+#l-table { top: 60px; padding-top: 8px; margin-top: 18px }
+.lesson > section { scroll-margin-top: 260px }
+.lesson .rules { grid-template-columns: minmax(0, 1fr) }
+.rules .cur { box-shadow: inset 4px 0 var(--acc) }
+.said .fast { font-weight: 700 }
+.said .slow { color: var(--dim) }
+.mini { width: 100%; border-collapse: separate; border-spacing: 2px; margin: 0; font-size: 15px; line-height: 1.2 }
+.mini td, .mini th { padding: 5px 6px }
+.mini thead th { background: var(--head); color: #fff; font: 700 18px/1 var(--title); padding: 3px }
+.mini thead td { padding: 0 }
+.mini .who { white-space: nowrap }
 .mini .future > * { background: var(--future-b) }
 .mini .present > * { background: var(--present-b) }
 .mini .past > * { background: var(--past-b) }
 .mini tbody th { font-size: 13px; font-weight: 600; padding: 4px 2px }
 .mini tbody th span { writing-mode: vertical-rl; transform: rotate(180deg); margin: auto; display: block }
 .mini .who { font-size: 13px }
-.mini.marked tbody td:not(.hit, .on) { opacity: .42 }
+.mini.marked tbody td:not(.hit, .on) { opacity: .65 }
 .mini .hit { background: var(--acc); color: #fff; font-weight: 700; box-shadow: 0 0 0 2px var(--acc) }
 .mini .on b { color: var(--acc-t); font-size: 15px }
-@media (max-width: 600px) { .mini { font-size: 13px } .mini td { padding: 6px 4px } .mini tbody th { font-size: 12px } }
+@media (max-width: 600px) { .mini { font-size: 13px; letter-spacing: -.02em } .mini td { padding: 5px 3px } .mini .who { letter-spacing: -.04em } .mini tbody th { padding: 0; font-size: 10px; width: 16px } .mini tbody th span { letter-spacing: -.02em } .sign { width: 56px; height: 56px; font-size: 38px } .ask-form .ask { font-size: 24px } .quiz { margin-top: 14px } .quiz button { min-height: 52px } .verb-h { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px } .verb-h p { margin: 0 } .verb-h .big { font-size: 26px } .verb-h details { flex-basis: 100% } .rows { margin-top: 4px } .rows .on { padding: 8px 0 } }
 
 /* Сьогодні */
 .hero { display: grid; grid-template-columns: minmax(300px, 4fr) 7fr; align-items: center; background: var(--pink); padding-block: 20px 44px }

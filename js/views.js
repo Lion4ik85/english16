@@ -1,13 +1,14 @@
 // Сторінки сайту.
-import { $, $$, LESSONS, WORDS, VERBS, WORD, VERB, esc, num, plural, toast, say, speaker, pastSound, shuffle, pick, voice } from './core.js'
+import { $, $$, onLeave, LESSONS, WORDS, VERBS, WORD, VERB, esc, num, plural, toast, say, speaker, pastSound, shuffle, pick, voice } from './core.js'
 import {
-  state, save, day, streak, counted, ymd, addDays, toDate, errorRate, newLeft, lessonState,
+  state, save, median, secs, GOAL_MS, day, streak, counted, ymd, addDays, toDate, errorRate, newLeft, lessonState,
   INTERVALS, exportText, parseImport, replaceState
 } from './store.js'
 import {
   TENSE_UK, TYPE_UK, SIGN, COLS, form, enOf, ukOf, soundOf, sentence, makeForms, verbPool, weakVerbs, weakForms, weakWords,
   isDue, wordPlan, cardQueue, WORD_MODES, progress, currentLesson, stepOf, todayStep, summaryQueue
 } from './tasks.js'
+import { mini, forRule } from './mini.js'
 import { run, sheet, rules, result, ruleHtml } from './session.js'
 
 const app = $('#app')
@@ -29,7 +30,7 @@ function grid(verb, p, { uk = true, acc = false } = {}) {
       const k = form(verb, p, t, y, x)
       x = k.x ?? x
       const bits = acc && state.forms[t + y]
-      return `<button type="button" class="${t}" data-say="${esc(soundOf(k))}"><b>${esc(enOf(k))}</b>${uk ? `<span lang="uk">${esc(ukOf(k))}</span>` : ''}${acc ? `<em>${bits ? pctOk(bits) + '%' : 'ще не було'}</em>` : ''}</button>`
+      return `<button type="button" class="${t}" data-say="${esc(soundOf(k))}"><b>${esc(enOf(k))}</b>${uk ? `<span lang="uk">${esc(ukOf(k))}</span>` : ''}${acc ? `<em>${bits ? pctOk(bits) + '%' + (state.times[t + y] ? ', ' + secs(median(state.times[t + y])) : '') : 'ще не було'}</em>` : ''}</button>`
     }).join('')).join('')}</div>`
 }
 
@@ -168,6 +169,7 @@ export function lesson(id) {
     <div class="lead">${bar(p.pct)}<span class="pct">${p.pct}%</span>${next.length ? '<button type="button" class="main" data-go="next">Продовжити урок</button>' : ''}</div>
     <div class="chips">${secs.map(([k, t]) => `<button type="button" data-to="${k}">${t} <small>${of(p[k])}</small></button>`).join('')}</div>
 
+    <div class="fix" id="l-table">${mini({})}</div>
     <section id="s-rules"><div class="sec"><h2>Правила</h2><button type="button" class="link" id="tr" aria-pressed="false">Сховати переклад</button></div>
       <div class="rules">${l.rules.map((r, i) => `<article>${ruleHtml(r)}<label class="check"><input type="checkbox" id="rule-${i}" data-r="${i}"${s.r[i] ? ' checked' : ''}> Зрозуміло</label></article>`).join('')}</div></section>
     ${l.topics.length ? `<section id="s-words"><h2>Слова</h2>${l.topics.map((t, i) => {
@@ -180,6 +182,22 @@ export function lesson(id) {
       <button type="button" data-go="practice">${p.practice[0] === p.practice[1] ? 'Пройти ще раз' : 'Перекладати'}</button></section>
     <section id="s-summary"><h2>Підсумок</h2><p>${s.s ? `Останній результат: ${s.s.ok} з ${s.s.total} з першого разу, ${toDate(s.s.d).toLocaleDateString('uk')}.` : 'Форми, слова й речення уроку впереміш.'}</p>
       <button type="button" data-go="summary">${s.s ? 'Перевірити ще раз' : 'Перевірити себе'}</button></section></div>`
+
+  // Таблиця весь час на екрані й показує місце правила, яке зараз читають.
+  const cards = $$('.rules article'), table = $('#l-table')
+  let shown = null
+  const follow = () => {
+    const top = table.getBoundingClientRect().bottom + 50
+    const i = cards.findIndex(c => c.getBoundingClientRect().bottom > top)
+    const now = i >= 0 && cards[i].getBoundingClientRect().top < innerHeight * .7 ? i : -1
+    if (now === shown) return
+    shown = now
+    cards.forEach((c, n) => c.classList.toggle('cur', n === now))
+    table.innerHTML = mini(now < 0 ? {} : forRule(l.rules[now].title))
+  }
+  addEventListener('scroll', follow, { passive: true })
+  onLeave(() => removeEventListener('scroll', follow))
+  follow()
 
   app.firstChild.onclick = e => {
     const b = e.target.closest('button')
@@ -251,7 +269,7 @@ const HINT = {
   scheme: 'Знак каже, що написати: ? питання, + ствердження, − заперечення. Колір знака означає час.',
   translate: 'Одне дієслово й дев\'ять українських речень, по одному на кожну форму.',
   table: 'Усі дев\'ять форм разом. Натисніть на форму, щоб її почути.',
-  speed: '60 секунд. Правильна відповідь одразу дає наступне завдання.'
+  speed: 'Щоб відповідати не задумуючись. 60 секунд. Правильна відповідь одразу дає наступне завдання.'
 }
 
 export function trainer() {
@@ -437,7 +455,7 @@ export function progressPage() {
   app.innerHTML = `<div class="wrap prog"><h1>Прогрес</h1>
     <dl class="facts"><div><dt>Серія</dt><dd>${num(streak(), ...DAY_F)}</dd></div><div><dt>Уроки</dt><dd>${done} з ${LESSONS.length}</dd></div>
       <div><dt>Слова в роботі</dt><dd>${known.length} з ${WORDS.length}</dd></div><div><dt>Вивчено слів</dt><dd>${box[5]}</dd></div></dl></div>
-    <div class="wrap"><h2>Дев'ять форм</h2><p>Скільки правильних з останніх 20 відповідей на кожну форму.</p></div>${grid(VERB.work, 'she', { uk: false, acc: true })}
+    <div class="wrap"><h2>Дев'ять форм</h2><p>Скільки правильних з останніх 20 відповідей і за скільки зазвичай відповідаєте. Мета: 100% і до ${secs(GOAL_MS)} у кожній клітинці. Слабкі й повільні трапляються частіше.</p></div>${grid(VERB.work, 'she', { uk: false, acc: true })}
     <div class="wrap prog"><div class="two"><section><h2>Слова за коробками</h2><ul class="boxes">${box.map((n, i) => `<li><span>${i ? `${i}. Повтор через ${num(INTERVALS[i - 1], ...DAY_F)}` : 'Ще не вчили'}</span><span class="bar"><i style="width:${n / max * 100}%"></i></span><b>${n}</b></li>`).join('')}</ul></section>
       <section><h2>Останні п'ять тижнів</h2><ol class="cal">${days.map(d => { const x = state.days[d]; return `<li class="${counted(x) ? 'on' : x?.a ? 'some' : ''}${d === now ? ' now' : ''}${d > now ? ' off' : ''}" title="${toDate(d).toLocaleDateString('uk')}: ${num(x?.a ?? 0, 'відповідь', 'відповіді', 'відповідей')}"><span>${toDate(d).getDate()}</span></li>` }).join('')}</ol><p>День зараховано до серії, коли є хоча б 10 відповідей або завершене заняття.</p></section></div>
     <section><h2>Слабкі місця</h2>${wv.length + wf.length + ww.length ? `${wf.length ? `<p>Форми: ${wf.map(f => { const y = f.slice(-1), t = f.slice(0, -1); return `<b class="tag ${t}">${TENSE_UK[t]}, ${TYPE_UK[y]} ${pctOk(state.forms[f])}%</b>` }).join(' ')}</p>` : ''}
