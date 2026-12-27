@@ -2,11 +2,11 @@
    Решта інтерфейсу чорно-біла, щоб колір завжди означав час. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #17171a);
-  --ink: light-dark(#1a1a1e, #ececef);
-  --dim: light-dark(#5c5c66, #a7a7b2);
-  --line: light-dark(#dcdce1, #37373e);
-  --soft: light-dark(#f3f3f5, #222227);
+  --bg: light-dark(#ffffff, #0b272d);
+  --ink: light-dark(#1a1a1e, #eaf3f4);
+  --dim: light-dark(#5c5c66, #a3bfc4);
+  --line: light-dark(#dcdce1, #2b525a);
+  --soft: light-dark(#f3f3f5, #16393f);
   /* насичений (кнопки), для тексту, тло таблиці */
   --future: light-dark(#7d4a6b, #7d4a6b);
   --present: light-dark(#a14d0c, #96480c);
@@ -14,11 +14,11 @@
   --future-t: light-dark(#7d4a6b, #e2b3d0);
   --present-t: light-dark(#9c4808, #f6b57f);
   --past-t: light-dark(#235789, #9ec6f2);
-  --future-b: light-dark(#e6dbe3, #46353f);
-  --present-b: light-dark(#f5dfc8, #57402a);
-  --past-b: light-dark(#cfdce9, #2b3f53);
-  --head: light-dark(#68686f, #55555d);
-  --focus: light-dark(#1d5bb0, #92bdff);
+  --future-b: light-dark(#e6dbe3, #583a50);
+  --present-b: light-dark(#f5dfc8, #67452a);
+  --past-b: light-dark(#cfdce9, #2b4d7a);
+  --head: light-dark(#68686f, #3c636b);
+  --focus: light-dark(#1d5bb0, #8fdcea);
   --ok: light-dark(#17703a, #74d79b);
   --no: light-dark(#b3261e, #ff9d94);
   --font: "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", system-ui, "Noto Sans", sans-serif;
