@@ -1,7 +1,7 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
 import { $, $$, ipaHtml, picHtml, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
 import { mini, forRule } from './mini.js'
-import { state, save, recordDrill, gradeRule, secs, median, GOAL_MS, introduce, gradeCard, lessonState } from './store.js'
+import { state, save, recordDrill, recordGame, gradeRule, secs, median, GOAL_MS, introduce, gradeCard, lessonState } from './store.js'
 import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, drillOf, ruleTitle, nineForms, groupTasks, groupChoices, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
 
 const isEnter = e => e.key === 'Enter' && !e.isComposing && !e.repeat
@@ -274,6 +274,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
   function graded(w, ok) {
     onCardKey = () => {}
     gradeCard(w.key, ok)
+    if (ok && cur.game) recordGame(cur.game, w.key)
     const go = () => { count(ok, ''); next() }
     ok ? wait = setTimeout(go, 1000) : button('Далі', go)
   }
@@ -281,14 +282,14 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
   function showCard() {
     if (cur.kind === 'pairs') return showPairs()
     if (cur.kind === 'drill') return showDrill()
-    const w = WORD[cur.key], where = cur.kind === 'new' ? '<p class="ask-top">Нове слово</p>' : ''
+    const w = WORD[cur.key], where = cur.kind === 'new' && !cur.game ? '<p class="ask-top">Нове слово</p>' : ''
     if (cur.kind === 'new') {
       const k = cur
       autoSay(w.en)
       cardEl.innerHTML = `${where}<div class="bigpic">${picHtml(w)}</div>${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}<div class="btns"></div>`
-      return button('Далі', () => { introduce(w.key); if (!k.solo) pend.splice(slot(pend), 0, { ...card(w.key), back: true }); next() })
+      return button('Далі', () => { introduce(w.key); if (k.game) recordGame(k.game, w.key); if (!k.solo) pend.splice(slot(pend), 0, { ...card(w.key), back: true }); next() })
     }
-    ({ cards: showFlip, quiz: showQuiz, build: showBuild })[wordMode(w)](w, where)
+    ({ cards: showFlip, quiz: showQuiz, build: showBuild })[cur.mode ?? wordMode(w)](w, where)
   }
   // Завдання до правила. До відповіді таблиця чиста, після неї показує місце правила.
   function showDrill() {
@@ -378,7 +379,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     }
   }
   function showPairs() {
-    const ws = cur.keys.map(k => WORD[k]), missed = new Set(), en = shuffle(ws), uk = shuffle(ws)
+    const { game } = cur, ws = cur.keys.map(k => WORD[k]), missed = new Set(), en = shuffle(ws), uk = shuffle(ws)
     let sel = null, left = ws.length
     onCardKey = () => {}
     cardEl.innerHTML = `<p class="ask-top">З'єднайте слово з перекладом</p><div class="quiz pairs">${ws.map((_, i) => [[en[i], 'en'], [uk[i], 'uk']].map(([w, side]) => `<button type="button" data-k="${esc(w.key)}" data-side="${side}">${side === 'uk' ? picHtml(w) : ''}<span>${esc(w[side])}</span></button>`).join('')).join('')}</div>`
@@ -406,7 +407,8 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
       for (const w of ws) {
         const ok = !missed.has(w.key)
         gradeCard(w.key, ok)
-        cur = { ...card(w.key) }
+        if (ok && game) recordGame(game, w.key)
+        cur = { ...card(w.key), ...game && { mode: 'quiz', game } }
         count(ok, '')
       }
       wait = setTimeout(next, 400)

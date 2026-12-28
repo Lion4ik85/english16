@@ -6,7 +6,7 @@ import {
 } from './store.js'
 import {
   TENSE_UK, TYPE_UK, SIGN, COLS, form, enOf, ukOf, soundOf, sentence, makeForms, verbGroups, groupName, verbPool, weakVerbs, weakForms, weakWords,
-  isDue, wordPlan, mixWords, cardQueue, WORD_MODES, progress, currentLesson, stepOf, todayStep, summaryQueue
+  isDue, wordPlan, cardQueue, WORD_MODES, GAMES, gameWords, gameDone, gameQueue, progress, currentLesson, stepOf, todayStep, summaryQueue
 } from './tasks.js'
 import { mini, forRule } from './mini.js'
 import { drills, dueRules } from './tasks.js'
@@ -186,10 +186,9 @@ export function lesson(id) {
     <div class="fix" id="l-table">${mini({})}</div>
     <section id="s-rules"><div class="sec"><h2>Правила</h2><div class="row"><button type="button" class="link" id="tr" aria-pressed="false">Сховати переклад</button><button type="button" data-go="rules">Усі впереміш</button></div></div>
       <div class="rules">${l.rules.map((r, i) => `<article>${ruleHtml(r)}<div class="btns"><button type="button" class="${state.rules[`${id}/${i}`] ? '' : 'main'}" data-go="rule/${i}">${state.rules[`${id}/${i}`] ? 'Вправа ще раз' : 'Вправа'}</button>${s.r[i] ? '<span class="passed">✓ пройдено</span>' : ''}</div></article>`).join('')}</div></section>
-    ${l.topics.length ? `<section id="s-words"><div class="sec"><h2>Слова</h2><button type="button" class="${p.words[0] < p.words[1] ? 'main' : ''}" data-go="words">${p.words[0] < p.words[1] ? `Вчити всі (${p.words[1] - p.words[0]})` : 'Повторити всі'}</button></div>
-      <p>Усі слова уроку впереміш. Можна вийти будь-коли, пройдене збережеться.</p>
-      <ul class="words">${l.topics.flatMap(t => t.words).map(wordRow).join('')}</ul>
-</section>` : ''}
+    ${l.topics.length ? `<section id="s-words"><h2>Слова</h2><p>Чотири вправи на всі слова уроку. Починайте з картинок. Вийти можна будь-коли, пройдене збережеться.</p>
+      ${gamesHtml(l.topics.flatMap(t => t.words), `lesson/${id}/game`)}
+      <details class="wlist"><summary>Список слів (${p.words[1]})</summary><ul class="words">${l.topics.flatMap(t => t.words).map(wordRow).join('')}</ul></details></section>` : ''}
     <section id="s-verbs"><h2>Дієслова</h2><p>По чотири разом. За українським реченням згадайте, яке дієслово потрібне й у якій формі.</p>
       ${verbGroups(l.verbs).map((g, i) => `<div class="sec group"><h3>${esc(groupName(g))}</h3><button type="button" class="${g.every(v => s.v[v.en]) ? '' : 'main'}" data-go="group/${i}">${g.every(v => s.v[v.en]) ? 'Ще раз' : 'Тренувати'}</button></div>
       <ul class="verbs">${g.map(v => `<li class="${s.v[v.en] ? 'done' : ''}">${speaker(v.en)}<span><b><a href="#/verbs/${v.en}">${esc(v.en)}</a></b> <span class="ipa">/${esc(v.ipa)}/</span><span class="tr">${esc(v.uk)}</span></span></li>`).join('')}</ul>`).join('')}</section>
@@ -216,6 +215,7 @@ export function lesson(id) {
 
   app.firstChild.onclick = e => {
     const b = e.target.closest('button')
+    if (b?.dataset.game) go(b.dataset.game)
     if (b?.dataset.go) go(`lesson/${id}/${b.dataset.go}`)
     if (b?.dataset.to) $('#s-' + b.dataset.to).scrollIntoView({ block: 'start' })
     if (b?.id === 'tr') {
@@ -233,7 +233,7 @@ export function lessonGo(id, what, arg) {
   if (what === 'next') return runSteps(stepOf(id), exit, () => result({ title: 'Крок зроблено', text: `Урок пройдено на ${progress(id).pct}%.`, buttons: [{ text: 'До уроку', go: exit }] }))
   if (what === 'rule' && l.rules[arg]) return run({ queue: drills(`${id}/${arg}`), exit, onDone: end(l.rules[arg].title, () => lessonGo(id, 'rule', arg)) })
   if (what === 'rules') return run({ queue: shuffle(l.rules.flatMap((_, i) => drills(`${id}/${i}`, 3))), exit, onDone: end('Правила уроку', () => lessonGo(id, 'rules')) })
-  if (what === 'words') return studyWords(l.topics.flatMap(t => t.words), exit, true)
+  if (what === 'game') return playGame(arg, l.topics.flatMap(t => t.words), exit, g => go(`lesson/${id}/game/${g}`))
   if (what === 'group' && verbGroups(l.verbs)[arg]) return groupSheet(verbGroups(l.verbs), Number(arg), exit)
   if (what === 'verb' && VERB[arg]) return verbSheet(VERB[arg], exit, l.verbs)
   if (what === 'practice') {
@@ -268,17 +268,28 @@ function verbSheet(verb, exit, list) {
   })
 }
 
-// Нові слова в межах денного ліміту, решта — на повторення.
-// В уроці (every) — усі одразу, бо людина сама так вирішила.
-function studyWords(words, exit, every = false) {
-  const known = words.filter(w => state.srs[w.key]), all = words.filter(w => !state.srs[w.key]), fresh = mixWords(every ? all : all.slice(0, newLeft()))
-  const due = known.filter(w => isDue(w.key))
-  const queue = cardQueue(due.length || fresh.length ? due : known, fresh)
-  const limit = `Нових слів на сьогодні досить: ${day().n} з ${state.settings.newPerDay}. Число можна змінити на сторінці «Прогрес».`
-  if (!queue.length) return result({ title: 'Продовжимо завтра', text: limit, buttons: [{ text: 'Назад', go: exit }] })
+// Блок із чотирьох вправ на одні й ті самі слова. path — адреса, до якої додається назва вправи.
+function gamesHtml(words, path) {
+  return `<div class="games">${Object.entries(GAMES).map(([k, [icon, title, text]]) => {
+    const list = gameWords(k, words), n = list.filter(w => gameDone(k, w)).length, all = list.length > 0 && n === list.length
+    return `<button type="button" data-game="${path}/${k}" class="${all ? 'done' : ''}"${list.length ? '' : ' disabled'}><span class="pic" aria-hidden="true">${icon}</span><b>${title}</b><span class="tr">${text}</span>
+      ${bar(list.length ? n / list.length * 100 : 0)}<small>${all ? '✓ пройдено, ще раз' : `${n} з ${list.length}`}</small></button>`
+  }).join('')}</div>`
+}
+// Спершу слова, яких у цій вправі ще не було. Коли пройдено всі — усе коло знову.
+function playGame(game, words, exit, open) {
+  const list = GAMES[game] ? gameWords(game, words) : []
+  if (!list.length) return exit()
+  const left = list.filter(w => !gameDone(game, w))
   run({
-    queue, exit,
-    onDone(stats) { result({ title: 'Слова зроблено', text: all.length > fresh.length ? limit : fresh.length ? `Нових слів зараховано: ${fresh.length}. Повторення завтра.` : due.length ? '' : 'Ці слова вже були зараховані, тож риски не змінилися. Нова риска додається в день повторення.', stats, buttons: [{ text: 'Готово', go: exit }] }) }
+    queue: gameQueue(game, left.length ? left : list), exit,
+    onDone(stats) {
+      const names = Object.keys(GAMES), next = names[names.indexOf(game) + 1]
+      result({
+        title: GAMES[game][1], text: `Пройдено слів: ${list.filter(w => gameDone(game, w)).length} з ${list.length}.`, stats,
+        buttons: [...next ? [{ text: `Далі: ${GAMES[next][1]}`, go: () => open(next) }] : [], { text: 'Готово', go: exit }, { text: 'Ще раз', go: () => playGame(game, words, exit, open) }]
+      })
+    }
   })
 }
 
@@ -381,57 +392,41 @@ export function trainerGo(what, arg) {
 
 // ---------- Слова ----------
 
-const wf = { q: '', lesson: '', status: '' }
+const wf = { q: '', lesson: null, status: '' }
 const STATUS = { '': 'Усі', new: 'Ще не вчили', due: 'Пора повторити', learning: 'У роботі', known: 'Вивчені' }
 const statusOf = w => { const c = state.srs[w.key]; return !c ? 'new' : isDue(w.key) ? 'due' : c.b === 5 ? 'known' : 'learning' }
 const found = () => {
   const q = wf.q.trim().toLowerCase()
   return WORDS.filter(w => (!wf.lesson || w.lesson === Number(wf.lesson)) && (!wf.status || statusOf(w) === wf.status) && (!q || w.en.toLowerCase().includes(q) || w.uk.toLowerCase().includes(q)))
 }
-const WORD_HINT = {
-  cards: 'Згадайте переклад, відкрийте його й чесно скажіть, чи знали.',
-  quiz: 'Виберіть правильний переклад із чотирьох.',
-  pairs: 'З\'єднайте шість слів з перекладами.',
-  build: 'Складіть англійське слово з літер. Довгі фрази будуть у вікторині.'
-}
 export function words() {
+  wf.lesson ??= String(currentLesson())
   const due = WORDS.filter(w => isDue(w.key)).length
   app.innerHTML = `<div class="wrap"><h1>Слова</h1>
-    <div class="lead"><p>${due ? `На сьогодні ${num(due, ...WORD_F)} до повторення.` : 'Повторювати сьогодні нічого.'} Нових можна ще ${newLeft()}.</p>${due ? '<button type="button" class="main" id="w-due">Повторити</button>' : ''}</div>
-    <div class="tabs" id="w-mode" role="group" aria-label="Як вчити">${Object.entries(WORD_MODES).map(([k, t]) => `<button type="button" data-w="${k}" aria-pressed="${k === state.settings.words}">${t}</button>`).join('')}</div>
-    <p id="w-hint">${WORD_HINT[state.settings.words]}</p>
+    <div class="lead"><p>${due ? `На сьогодні ${num(due, ...WORD_F)} до повторення.` : 'Повторювати сьогодні нічого.'}</p>${due ? '<button type="button" class="main" id="w-due">Повторити</button>' : ''}</div>
     <div class="filters"><input type="search" id="w-q" placeholder="Пошук англійською чи українською" aria-label="Пошук слова" value="${esc(wf.q)}">
       <select id="w-lesson" aria-label="Урок">${opt('', 'Усі уроки', wf.lesson)}${LESSONS.filter(l => l.topics.length).map(l => opt(l.id, `Урок ${l.id}. ${l.title}`, wf.lesson)).join('')}</select>
       <select id="w-status" aria-label="Стан">${Object.entries(STATUS).map(([k, t]) => opt(k, t, wf.status)).join('')}</select></div>
+    <div id="w-games"></div>
     <p class="legend"><b>✓ завтра</b> – слово пройдене, повторення завтра. Риски показують міцність: нова додається за правильну відповідь у день повторення.</p>
-    <div class="sec"><p id="w-n"></p><button type="button" id="w-set">Вчити показані</button></div><ul class="words" id="w-list"></ul></div>`
+    <p id="w-n"></p><ul class="words" id="w-list"></ul></div>`
   const draw = () => {
     const f = found()
     $('#w-n').textContent = f.length ? `Показано ${num(f.length, ...WORD_F)}, пройдено ${f.filter(w => state.srs[w.key]).length}.` : 'Нічого не знайшлося. Спробуйте інше слово або зніміть фільтр.'
-    $('#w-set').hidden = !f.length
+    $('#w-games').innerHTML = f.length ? gamesHtml(f, 'words') : ''
     $('#w-list').innerHTML = f.map(wordRow).join('')
   }
   $('.filters').oninput = () => { wf.q = $('#w-q').value; wf.lesson = $('#w-lesson').value; wf.status = $('#w-status').value; draw() }
-  $('#w-mode').onclick = e => {
-    const k = e.target.dataset.w
-    if (!k) return
-    state.settings.words = k
-    save()
-    for (const b of $$('#w-mode button')) b.setAttribute('aria-pressed', b.dataset.w === k)
-    $('#w-hint').textContent = WORD_HINT[k]
-  }
   if (due) $('#w-due').onclick = () => go('words/due')
-  $('#w-set').onclick = () => go('words/shown')
+  app.firstChild.onclick = e => { const b = e.target.closest('[data-game]'); if (b) go(b.dataset.game) }
   draw()
 }
 export function wordsGo(what) {
+  wf.lesson ??= String(currentLesson())
   const exit = () => go('words')
   if (what === 'due') return run({ queue: cardQueue(wordPlan(0).due, []), exit, onDone: stats => result({ title: 'Повторення зроблено', stats, buttons: [{ text: 'Готово', go: exit }] }) })
-  studyWords(shuffleKnown(found()), exit)
+  playGame(what, wf.lesson ? found() : found().slice(0, 60), exit, g => go('words/' + g))
 }
-// Для довгого списку беремо 40 слів, починаючи з тих, що ближче до повторення.
-const shuffleKnown = list => [...list].sort((a, b) => (state.srs[a.key]?.d ?? '0') < (state.srs[b.key]?.d ?? '0') ? -1 : 1).slice(0, 40)
-
 // ---------- Дієслова ----------
 
 const vf = { q: '', lesson: '', irregular: false }
@@ -490,6 +485,7 @@ export function progressPage() {
       <div class="btns">${wv.length + wf.length ? '<a class="btn main" href="#/trainer/weak">Потренувати слабкі форми</a>' : ''}</div>` : '<p>Поки що їх не видно: потрібно трохи відповідей у тренажері та словах.</p>'}</section>
     <section><h2>Налаштування</h2><div class="set">
       <label for="p-new">Нових слів на день</label><input type="number" id="p-new" min="0" max="100" inputmode="numeric" value="${Number(s.newPerDay)}">
+      <label for="p-words">Повторення слів</label><select id="p-words">${Object.entries(WORD_MODES).map(([k, t]) => opt(k, t, s.words)).join('')}</select>
       <label for="p-dir">Картки</label><select id="p-dir">${opt('mix', 'По черзі', s.dir)}${opt('en', 'Англійська → українська', s.dir)}${opt('uk', 'Українська → англійська', s.dir)}</select>
       <label for="p-sound">Озвучувати слова й речення</label><select id="p-sound">${opt('1', 'Автоматично', s.sound ? '1' : '')}${opt('', 'Лише за кнопкою', s.sound ? '1' : '')}</select>
       <label for="p-theme">Тема</label><select id="p-theme">${opt('auto', 'Як у системі', s.theme)}${opt('light', 'Світла', s.theme)}${opt('dark', 'Темна', s.theme)}</select>
@@ -498,6 +494,7 @@ export function progressPage() {
       <div class="btns"><button type="button" id="p-exp">Зберегти у файл</button><button type="button" id="p-imp">Відкрити файл</button><input type="file" id="p-file" accept=".json,application/json" hidden></div><div id="p-ask"></div></section></div>`
 
   $('#p-new').onchange = e => { s.newPerDay = Math.min(100, Math.max(0, Math.round(Number(e.target.value)) || 0)); e.target.value = s.newPerDay; save() }
+  $('#p-words').onchange = e => { s.words = e.target.value; save() }
   $('#p-dir').onchange = e => { s.dir = e.target.value; save() }
   $('#p-sound').onchange = e => { s.sound = !!e.target.value; save() }
   $('#p-theme').onchange = e => { s.theme = e.target.value; save(); applyTheme() }

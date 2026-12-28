@@ -15,6 +15,7 @@ const fresh = () => ({
   sent: {}, // '3/5': '01…'
   rules: {}, // '2/0': { b: коробка, d: дата повтору }
   seen: {}, // '2/0': [номери вже пройдених речень]
+  games: {}, // вправа: { ключ слова: 1 } — які слова в ній пройдено
   accept: {}, // '3/5': [власні варіанти перекладу]
   lessons: {}, // 3: { r: {}, v: {}, p: {}, s: null }
   days: {}, // '2026-12-27': { a: відповідей, ok, n: нових слів, part, sec, done }
@@ -109,7 +110,9 @@ export function introduce(key) {
   day().n++
   save()
 }
+export function recordGame(game, key) { (state.games[game] ??= {})[key] = 1; save() }
 export function gradeCard(key, ok) {
+  introduce(key)
   const c = state.srs[key], today = ymd()
   answered(ok)
   c.n++

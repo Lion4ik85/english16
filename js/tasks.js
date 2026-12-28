@@ -210,10 +210,26 @@ export function wordPlan(maxLesson) {
 }
 // Чотири способи вчити слова, як на канікулярному сайті.
 export const WORD_MODES = { cards: 'Картки', quiz: 'Вікторина', pairs: 'Пари', build: 'Склади слово' }
+// Чотири вправи блоку слів. Поступ у кожній свій.
+export const GAMES = {
+  pics: ['🖼️', 'Картинки', 'Запам\'ятайте слово з малюнком'],
+  quiz: ['❓', 'Вікторина', 'Виберіть переклад із чотирьох'],
+  pairs: ['🔗', 'Пари', 'З\'єднайте слова з перекладами'],
+  build: ['🔤', 'Склади слово', 'Зберіть слово з літер']
+}
+export const canBuild = w => w.en.replace(/[^a-zé]/gi, '').length <= 14
+export const gameWords = (game, words) => game === 'build' ? words.filter(canBuild) : words
+export const gameDone = (game, w) => !!state.games[game]?.[w.key] || game === 'pics' && !!state.srs[w.key]
+export function gameQueue(game, words) {
+  const one = (w, mode) => ({ ...card(w.key), mode, game })
+  if (game === 'pics') return mixWords(words).map(w => ({ ...card(w.key, true), solo: true, game }))
+  if (game === 'pairs') return groups(shuffle(words)).flatMap(g => g.length < 3 ? g.map(w => one(w, 'quiz')) : [{ kind: 'pairs', keys: g.map(w => w.key), game }])
+  return shuffle(words).map(w => one(w, game))
+}
 // Довгу фразу по літерах не складаємо, пара для одного слова не має сенсу: тоді вікторина.
 export function wordMode(w) {
   const m = state.settings.words
-  return m === 'cards' ? m : m === 'build' && w.en.replace(/[^a-zé]/gi, '').length <= 14 ? m : 'quiz'
+  return m === 'cards' ? m : m === 'build' && canBuild(w) ? m : 'quiz'
 }
 const meanings = s => s.toLowerCase().replace(/\(.*?\)/g, '').split(/[,;!?]/).map(x => x.trim()).filter(Boolean)
 const clash = (a, b) => a.en.toLowerCase() === b.en.toLowerCase() || meanings(a.uk).some(m => meanings(b.uk).includes(m))
