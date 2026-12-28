@@ -205,8 +205,8 @@ export function mixWords(words) {
 }
 export function wordPlan(maxLesson) {
   const due = WORDS.filter(w => isDue(w.key)).sort((a, b) => state.srs[a.key].d < state.srs[b.key].d ? -1 : 1)
-  const fresh = WORDS.filter(w => w.lesson <= maxLesson && !state.srs[w.key]).slice(0, newLeft())
-  return { due: due.slice(0, MAX_REVIEW), allDue: due.length, fresh: mixWords(fresh) }
+  const fresh = LESSONS.slice(0, maxLesson).flatMap(l => portions(l.id).flat()).filter(w => !state.srs[w.key]).slice(0, newLeft())
+  return { due: due.slice(0, MAX_REVIEW), allDue: due.length, fresh }
 }
 // Чотири способи вчити слова, як на канікулярному сайті.
 export const WORD_MODES = { cards: 'Картки', quiz: 'Вікторина', pairs: 'Пари', build: 'Склади слово' }
@@ -220,10 +220,28 @@ export const GAMES = {
 export const canBuild = w => w.en.replace(/[^a-zé]/gi, '').length <= 14
 export const gameWords = (game, words) => game === 'build' ? words.filter(canBuild) : words
 export const gameDone = (game, w) => !!state.games[game]?.[w.key] || game === 'pics' && !!state.srs[w.key]
+// Слова уроку порціями приблизно по 7. Порядок перемішаний, але завжди той самий, щоб порції не змінювалися.
+// Минула форма йде після свого дієслова.
+const portionCache = {}
+export function portions(id) {
+  if (portionCache[id]) return portionCache[id]
+  let seed = id * 7919
+  const rand = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * n) }
+  const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]] } return a }
+  const all = LESSONS[id - 1].topics.flatMap(t => t.words), out = mix(all.filter(w => !w.base))
+  for (const w of mix(all.filter(w => w.base))) {
+    const at = out.findIndex(x => x.en === w.base && !x.base) + 1
+    out.splice(at + rand(out.length - at + 1), 0, w)
+  }
+  const n = Math.max(1, Math.round(out.length / 7))
+  return portionCache[id] = Array.from({ length: n }, (_, i) => out.slice(Math.round(i * out.length / n), Math.round((i + 1) * out.length / n)))
+}
+export const portionDone = words => Object.keys(GAMES).every(g => gameWords(g, words).every(w => gameDone(g, w)))
+export const nextPortion = id => { const i = portions(id).findIndex(p => !portionDone(p)); return i < 0 ? 0 : i }
 export function gameQueue(game, words) {
   const one = (w, mode) => ({ ...card(w.key), mode, game })
   if (game === 'pics') return mixWords(words).map(w => ({ ...card(w.key, true), solo: true, game }))
-  if (game === 'pairs') return groups(shuffle(words)).flatMap(g => g.length < 3 ? g.map(w => one(w, 'quiz')) : [{ kind: 'pairs', keys: g.map(w => w.key), game }])
+  if (game === 'pairs') return groups(shuffle(words), words.length > 6 && words.length < 9 ? 4 : 6).flatMap(g => g.length < 3 ? g.map(w => one(w, 'quiz')) : [{ kind: 'pairs', keys: g.map(w => w.key), game }])
   return shuffle(words).map(w => one(w, game))
 }
 // Довгу фразу по літерах не складаємо, пара для одного слова не має сенсу: тоді вікторина.
@@ -242,10 +260,10 @@ export function wordOptions(w) {
   return shuffle(out)
 }
 // Групи до 6 слів без однакових значень. Слово, якому немає пари, піде окремо.
-function groups(words) {
+function groups(words, max = 6) {
   const out = []
   for (const w of words) {
-    const g = out.find(g => g.length < 6 && !g.some(x => clash(x, w)))
+    const g = out.find(g => g.length < max && !g.some(x => clash(x, w)))
     g ? g.push(w) : out.push([w])
   }
   return out

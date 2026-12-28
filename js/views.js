@@ -6,7 +6,7 @@ import {
 } from './store.js'
 import {
   TENSE_UK, TYPE_UK, SIGN, COLS, form, enOf, ukOf, soundOf, sentence, makeForms, verbGroups, groupName, verbPool, weakVerbs, weakForms, weakWords,
-  isDue, wordPlan, cardQueue, WORD_MODES, GAMES, gameWords, gameDone, gameQueue, progress, currentLesson, stepOf, todayStep, summaryQueue
+  isDue, wordPlan, cardQueue, WORD_MODES, GAMES, gameWords, gameDone, gameQueue, portions, portionDone, nextPortion, progress, currentLesson, stepOf, todayStep, summaryQueue
 } from './tasks.js'
 import { mini, forRule } from './mini.js'
 import { drills, dueRules } from './tasks.js'
@@ -186,8 +186,8 @@ export function lesson(id) {
     <div class="fix" id="l-table">${mini({})}</div>
     <section id="s-rules"><div class="sec"><h2>Правила</h2><div class="row"><button type="button" class="link" id="tr" aria-pressed="false">Сховати переклад</button><button type="button" data-go="rules">Усі впереміш</button></div></div>
       <div class="rules">${l.rules.map((r, i) => `<article>${ruleHtml(r)}<div class="btns"><button type="button" class="${state.rules[`${id}/${i}`] ? '' : 'main'}" data-go="rule/${i}">${state.rules[`${id}/${i}`] ? 'Вправа ще раз' : 'Вправа'}</button>${s.r[i] ? '<span class="passed">✓ пройдено</span>' : ''}</div></article>`).join('')}</div></section>
-    ${l.topics.length ? `<section id="s-words"><h2>Слова</h2><p>Чотири вправи на всі слова уроку. Починайте з картинок. Вийти можна будь-коли, пройдене збережеться.</p>
-      ${gamesHtml(l.topics.flatMap(t => t.words), `lesson/${id}/game`)}
+    ${l.topics.length ? `<section id="s-words"><h2>Слова</h2><p>Малими порціями: картинки, потім три вправи на ці самі слова, потім наступна порція.</p>
+      <div id="ports">${portionsHtml(id, `lesson/${id}/game`)}</div>
       <details class="wlist"><summary>Список слів (${p.words[1]})</summary><ul class="words">${l.topics.flatMap(t => t.words).map(wordRow).join('')}</ul></details></section>` : ''}
     <section id="s-verbs"><h2>Дієслова</h2><p>По чотири разом. За українським реченням згадайте, яке дієслово потрібне й у якій формі.</p>
       ${verbGroups(l.verbs).map((g, i) => `<div class="sec group"><h3>${esc(groupName(g))}</h3><button type="button" class="${g.every(v => s.v[v.en]) ? '' : 'main'}" data-go="group/${i}">${g.every(v => s.v[v.en]) ? 'Ще раз' : 'Тренувати'}</button></div>
@@ -218,6 +218,7 @@ export function lesson(id) {
 
   app.firstChild.onclick = e => {
     const b = e.target.closest('button')
+    if (b?.dataset.port) { openPortion[id] = Number(b.dataset.port); $('#ports').innerHTML = portionsHtml(id, `lesson/${id}/game`) }
     if (b?.dataset.game) go(b.dataset.game)
     if (b?.dataset.go) go(`lesson/${id}/${b.dataset.go}`)
     if (b?.dataset.to) $('#s-' + b.dataset.to).scrollIntoView({ block: 'start' })
@@ -236,7 +237,7 @@ export function lessonGo(id, what, arg) {
   if (what === 'next') return runSteps(stepOf(id), exit, () => result({ title: 'Крок зроблено', text: `Урок пройдено на ${progress(id).pct}%.`, buttons: [{ text: 'До уроку', go: exit }] }))
   if (what === 'rule' && l.rules[arg]) return run({ queue: drills(`${id}/${arg}`), exit, onDone: end(l.rules[arg].title, () => lessonGo(id, 'rule', arg)) })
   if (what === 'rules') return run({ queue: shuffle(l.rules.flatMap((_, i) => drills(`${id}/${i}`, 3))), exit, onDone: end('Правила уроку', () => lessonGo(id, 'rules')) })
-  if (what === 'game') return playGame(arg, l.topics.flatMap(t => t.words), exit, g => go(`lesson/${id}/game/${g}`))
+  if (what === 'game') return playPortion(id, arg, exit, `lesson/${id}/game`)
   if (what === 'group' && verbGroups(l.verbs)[arg]) return groupSheet(verbGroups(l.verbs), Number(arg), exit)
   if (what === 'verb' && VERB[arg]) return verbSheet(VERB[arg], exit, l.verbs)
   if (what === 'practice') {
@@ -272,25 +273,48 @@ function verbSheet(verb, exit, list) {
 }
 
 // Блок із чотирьох вправ на одні й ті самі слова. path — адреса, до якої додається назва вправи.
-function gamesHtml(words, path) {
+// Порції уроку: вибір порції, її слова й чотири вправи на них.
+const openPortion = {} // яку порцію людина відкрила сама
+function portionsHtml(id, path) {
+  const all = portions(id), i = openPortion[id] ?? nextPortion(id), words = all[i], done = portionDone(words)
+  return `<div class="ports" role="group" aria-label="Порції слів">${all.map((p, n) => `<button type="button" data-port="${n}" aria-pressed="${n === i}" aria-label="Порція ${n + 1}${portionDone(p) ? ', пройдено' : ''}">${n + 1}${portionDone(p) ? ' ✓' : ''}</button>`).join('')}</div>
+    <p class="port-words"><b>Порція ${i + 1} з ${all.length}${done ? ', пройдено' : ''}:</b> ${words.map(w => esc(w.en)).join(', ')}</p>
+    ${done ? '' : `<button type="button" class="main port-go" data-game="${path}/${firstGame(words)}-${i}">${words.some(w => state.srs[w.key]) ? 'Продовжити порцію' : 'Почати порцію'}</button>`}
+    ${gamesHtml(words, path, '-' + i)}`
+}
+const firstGame = words => Object.keys(GAMES).find(g => gameWords(g, words).some(w => !gameDone(g, w))) ?? 'pics'
+// arg — «quiz-2»: вправа й номер порції. Після четвертої вправи йдемо до наступної порції.
+function playPortion(id, arg, exit, path) {
+  const [game, n] = String(arg).split('-'), i = Number(n) || 0, all = portions(id)
+  if (!all[i]) return exit()
+  openPortion[id] = i
+  playGame(game, all[i], () => { if (portionDone(all[i])) delete openPortion[id]; exit() }, g => go(`${path}/${g}-${i}`), () => {
+    if (!portionDone(all[i])) return null
+    const next = all.findIndex((p, k) => k > i && !portionDone(p)), to = next < 0 ? all.findIndex(p => !portionDone(p)) : next
+    return to < 0 ? null : { text: `Далі: порція ${to + 1}`, go: () => go(`${path}/${firstGame(all[to])}-${to}`) }
+  })
+}
+function gamesHtml(words, path, tail = '') {
   return `<div class="games">${Object.entries(GAMES).map(([k, [icon, title, text]]) => {
     const list = gameWords(k, words), n = list.filter(w => gameDone(k, w)).length, all = list.length > 0 && n === list.length
-    return `<button type="button" data-game="${path}/${k}" class="${all ? 'done' : ''}"${list.length ? '' : ' disabled'}><span class="pic" aria-hidden="true">${icon}</span><b>${title}</b><span class="tr">${text}</span>
+    return `<button type="button" data-game="${path}/${k}${tail}" class="${all ? 'done' : ''}"${list.length ? '' : ' disabled'}><span class="pic" aria-hidden="true">${icon}</span><b>${title}</b><span class="tr">${text}</span>
       ${bar(list.length ? n / list.length * 100 : 0)}<small>${all ? '✓ пройдено, ще раз' : `${n} з ${list.length}`}</small></button>`
   }).join('')}</div>`
 }
 // Спершу слова, яких у цій вправі ще не було. Коли пройдено всі — усе коло знову.
-function playGame(game, words, exit, open) {
+function playGame(game, words, exit, open, after = () => null) {
   const list = GAMES[game] ? gameWords(game, words) : []
   if (!list.length) return exit()
   const left = list.filter(w => !gameDone(game, w))
   run({
     queue: gameQueue(game, left.length ? left : list), exit,
     onDone(stats) {
-      const names = Object.keys(GAMES), next = names[names.indexOf(game) + 1]
+      // наступна вправа, де ще є непройдені слова, а коли пройдено всі — наступна порція
+      const names = Object.keys(GAMES), at = names.indexOf(game), onward = after()
+      const next = onward ? null : [...names.slice(at + 1), ...names.slice(0, at)].find(g => gameWords(g, words).some(w => !gameDone(g, w)))
       result({
         title: GAMES[game][1], text: `Пройдено слів: ${list.filter(w => gameDone(game, w)).length} з ${list.length}.`, stats,
-        buttons: [...next ? [{ text: `Далі: ${GAMES[next][1]}`, go: () => open(next) }] : [], { text: 'Готово', go: exit }, { text: 'Ще раз', go: () => playGame(game, words, exit, open) }]
+        buttons: [...onward ? [onward] : next ? [{ text: `Далі: ${GAMES[next][1]}`, go: () => open(next) }] : [], { text: 'Готово', go: exit }, { text: 'Ще раз', go: () => playGame(game, words, exit, open, after) }]
       })
     }
   })
@@ -396,6 +420,8 @@ export function trainerGo(what, arg) {
 // ---------- Слова ----------
 
 const wf = { q: '', lesson: null, status: '' }
+// Порції показуємо для цілого уроку. Для пошуку чи фільтра вправи беруть саме знайдені слова.
+const byPortion = () => wf.lesson && !wf.q.trim() && !wf.status
 const STATUS = { '': 'Усі', new: 'Ще не вчили', due: 'Пора повторити', learning: 'У роботі', known: 'Вивчені' }
 const statusOf = w => { const c = state.srs[w.key]; return !c ? 'new' : isDue(w.key) ? 'due' : c.b === 5 ? 'known' : 'learning' }
 const found = () => {
@@ -416,18 +442,19 @@ export function words() {
   const draw = () => {
     const f = found()
     $('#w-n').textContent = f.length ? `Показано ${num(f.length, ...WORD_F)}, пройдено ${f.filter(w => state.srs[w.key]).length}.` : 'Нічого не знайшлося. Спробуйте інше слово або зніміть фільтр.'
-    $('#w-games').innerHTML = f.length ? gamesHtml(f, 'words') : ''
+    $('#w-games').innerHTML = byPortion() ? portionsHtml(Number(wf.lesson), 'words') : f.length ? gamesHtml(f, 'words') : ''
     $('#w-list').innerHTML = f.map(wordRow).join('')
   }
   $('.filters').oninput = () => { wf.q = $('#w-q').value; wf.lesson = $('#w-lesson').value; wf.status = $('#w-status').value; draw() }
   if (due) $('#w-due').onclick = () => go('words/due')
-  app.firstChild.onclick = e => { const b = e.target.closest('[data-game]'); if (b) go(b.dataset.game) }
+  app.firstChild.onclick = e => { const b = e.target.closest('[data-game], [data-port]'); if (b?.dataset.port) { openPortion[wf.lesson] = Number(b.dataset.port); draw() } else if (b) go(b.dataset.game) }
   draw()
 }
 export function wordsGo(what) {
   wf.lesson ??= String(currentLesson())
   const exit = () => go('words')
   if (what === 'due') return run({ queue: cardQueue(wordPlan(0).due, []), exit, onDone: stats => result({ title: 'Повторення зроблено', stats, buttons: [{ text: 'Готово', go: exit }] }) })
+  if (what.includes('-')) return playPortion(Number(wf.lesson) || currentLesson(), what, exit, 'words')
   playGame(what, wf.lesson ? found() : found().slice(0, 60), exit, g => go('words/' + g))
 }
 // ---------- Дієслова ----------
