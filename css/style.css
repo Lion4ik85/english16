@@ -136,6 +136,8 @@ kbd { font: 13px var(--font); border: 1px solid currentColor; border-radius: 4px
 
 /* Головна таблиця, закріплена вгорі */
 .fix { position: sticky; top: 0; z-index: 4; background: var(--bg); padding-bottom: 6px }
+#l-table.away { visibility: hidden }
+#s-words { scroll-margin-top: 80px !important }
 #l-table { top: 60px; padding-top: 8px; margin-top: 18px }
 .lesson > section { scroll-margin-top: 260px }
 .lesson .rules { grid-template-columns: minmax(0, 1fr) }

@@ -204,6 +204,9 @@ export function lesson(id) {
     const top = table.getBoundingClientRect().bottom + 50
     const i = cards.findIndex(c => c.getBoundingClientRect().bottom > top)
     const now = i >= 0 && cards[i].getBoundingClientRect().top < innerHeight * .7 ? i : -1
+    // біля слів таблиця не потрібна
+    const ws = $('#s-words')?.getBoundingClientRect()
+    table.classList.toggle('away', !!ws && ws.top < top && ws.bottom > top)
     if (now === shown) return
     shown = now
     cards.forEach((c, n) => c.classList.toggle('cur', n === now))

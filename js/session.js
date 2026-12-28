@@ -249,6 +249,8 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     box.el.hidden = isCard
     cardEl.hidden = !isCard
     prompt.innerHTML = isCard ? '' : promptHtml(cur)
+    // таблиця потрібна для форм і правил, а для слів лише займає місце
+    $('#run-t').hidden = isCard && cur.kind !== 'drill'
     if (isCard) { sh.table({}); showCard() } else box.ask(cur)
     scrollTo(0, 0)
   }
