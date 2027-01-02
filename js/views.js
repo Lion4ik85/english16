@@ -292,7 +292,7 @@ function playPortion(id, arg, exit, path) {
     if (!portionDone(all[i])) return null
     const next = all.findIndex((p, k) => k > i && !portionDone(p)), to = next < 0 ? all.findIndex(p => !portionDone(p)) : next
     return to < 0 ? null : { text: `Далі: порція ${to + 1}`, go: () => go(`${path}/${firstGame(all[to])}-${to}`) }
-  })
+  }, true) // порція мала, тому щоразу йде вся, навіть якщо частина слів уже знайома
 }
 function gamesHtml(words, path, tail = '') {
   return `<div class="games">${Object.entries(GAMES).map(([k, [icon, title, text]]) => {
@@ -302,19 +302,19 @@ function gamesHtml(words, path, tail = '') {
   }).join('')}</div>`
 }
 // Спершу слова, яких у цій вправі ще не було. Коли пройдено всі — усе коло знову.
-function playGame(game, words, exit, open, after = () => null) {
+function playGame(game, words, exit, open, after = () => null, whole = false) {
   const list = GAMES[game] ? gameWords(game, words) : []
   if (!list.length) return exit()
   const left = list.filter(w => !gameDone(game, w))
   run({
-    queue: gameQueue(game, left.length ? left : list), exit,
+    queue: gameQueue(game, left.length && !whole ? left : list), exit,
     onDone(stats) {
       // наступна вправа, де ще є непройдені слова, а коли пройдено всі — наступна порція
       const names = Object.keys(GAMES), at = names.indexOf(game), onward = after()
       const next = onward ? null : [...names.slice(at + 1), ...names.slice(0, at)].find(g => gameWords(g, words).some(w => !gameDone(g, w)))
       result({
         title: GAMES[game][1], text: `Пройдено слів: ${list.filter(w => gameDone(game, w)).length} з ${list.length}.`, stats,
-        buttons: [...onward ? [onward] : next ? [{ text: `Далі: ${GAMES[next][1]}`, go: () => open(next) }] : [], { text: 'Готово', go: exit }, { text: 'Ще раз', go: () => playGame(game, words, exit, open, after) }]
+        buttons: [...onward ? [onward] : next ? [{ text: `Далі: ${GAMES[next][1]}`, go: () => open(next) }] : [], { text: 'Готово', go: exit }, { text: 'Ще раз', go: () => playGame(game, words, exit, open, after, whole) }]
       })
     }
   })

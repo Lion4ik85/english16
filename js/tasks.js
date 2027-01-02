@@ -219,7 +219,7 @@ export const GAMES = {
 }
 export const canBuild = w => w.en.replace(/[^a-zé]/gi, '').length <= 14
 export const gameWords = (game, words) => game === 'build' ? words.filter(canBuild) : words
-export const gameDone = (game, w) => !!state.games[game]?.[w.key] || game === 'pics' && !!state.srs[w.key]
+export const gameDone = (game, w) => !!state.games[game]?.[w.key]
 // Слова уроку порціями приблизно по 7. Порядок перемішаний, але завжди той самий, щоб порції не змінювалися.
 // Минула форма йде після свого дієслова.
 const portionCache = {}
