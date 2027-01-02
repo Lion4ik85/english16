@@ -148,6 +148,9 @@ export function verbGroups(verbs) {
   }
   return out.filter(g => g.length)
 }
+// Українською ці дієслова звучать майже однаково, тому без підказки завдання мало б дві правильні відповіді.
+const HINT = { learn: 'засвоїти щось нове', study: 'займатися предметом', teach: 'навчати інших' }
+export const hintOf = k => k.group && HINT[k.verb.en] ? `(${HINT[k.verb.en]})` : ''
 export const groupName = g => g.map(v => v.en).join(', ')
 // 18 речень: кожна форма двічі, дієслова порівну й ніколи те саме двічі поспіль.
 export function groupTasks(group) {
@@ -165,7 +168,7 @@ export function groupTasks(group) {
 // Варіанти стовпця: потрібне дієслово й форма, інші дієслова в тій самій формі, потрібне дієслово в хибній формі.
 export function groupChoices(k, y) {
   const { verb: v, p, t, group } = k, P = cap(p)
-  const say = (verb, tense) => ({ t: tense, text: enOf(form(verb, p, tense, y, verb === v ? k.x : undefined)) })
+  const say = (verb, tense) => ({ t: tense, v: verb.en, text: enOf(form(verb, p, tense, y, verb === v ? k.x : undefined)) })
   const near = [...shuffle(group), ...shuffle(LESSONS[v.lesson - 1].verbs), ...shuffle(VERBS)]
   const others = near.filter((x, i) => meaning(x) !== meaning(v) && near.findIndex(z => meaning(z) === meaning(x)) === i).slice(0, 3)
   const tenses = shuffle(TENSES.filter(x => x !== t))

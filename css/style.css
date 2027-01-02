@@ -215,6 +215,9 @@ body:has(.hero) main { padding-bottom: 0 }
 .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 0 48px }
 .words li { display: grid; grid-template-columns: 44px minmax(0, 1.15fr) minmax(0, 1fr) 84px; gap: 4px 8px; align-items: center; min-height: 54px; padding: 4px 0; border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 54px }
 .words .ipa { display: inline-block; font-size: 14px }
+.differ { display: grid; gap: 8px; margin: 12px auto 0; padding: 12px 14px; max-width: 560px; background: var(--soft); border-left: 4px solid var(--acc-t); border-radius: 4px; text-align: left; font-size: 15px; line-height: 1.4 }
+.rows .differ li { padding: 0; border: 0; order: 0 }
+.differ i { color: var(--dim); display: block }
 .ports { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
 .ports button { min-width: 48px; padding-inline: 12px }
 .ports [aria-pressed=true] { background: var(--acc); border-color: var(--acc); color: #fff }

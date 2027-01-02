@@ -1,8 +1,9 @@
 // Екрани занять: черга завдань, аркуш «дев'ять речень», правила по одному, підсумки.
-import { $, $$, ipaHtml, picHtml, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
+import { $, $$, VERB, ipaHtml, picHtml, esc, shuffle, onKey, onLeave, leave, say, autoSay, speaker, WORD, pastSound, LESSONS } from './core.js'
+import { difference, beware } from './confuse.js'
 import { mini, forRule } from './mini.js'
 import { state, save, recordDrill, recordGame, gradeRule, secs, median, GOAL_MS, introduce, gradeCard, lessonState } from './store.js'
-import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, drillOf, ruleTitle, nineForms, groupTasks, groupChoices, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
+import { answersOf, isRight, record, accept, reason, choices, wordsOf, COLS, promptHtml, signHtml, askFor, same, hasCyrillic, soundOf, drillOf, ruleTitle, hintOf, nineForms, groupTasks, groupChoices, ukOf, gap, card, cardSide, wordMode, wordOptions } from './tasks.js'
 
 const isEnter = e => e.key === 'Enter' && !e.isComposing && !e.repeat
 // Місце для повтору: через 3–5 завдань і після попередніх повторів, щоб їх не відсунути далі.
@@ -73,7 +74,7 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
     const rows = task.group ? null : choices(task)
     const cols = COLS.map(y => task.group ? groupChoices(task, y).map(o => ({ ...o, y })) : shuffle(rows).map(r => ({ t: r.t, y, text: r.cells[y] })))
     pick.className = 'pick table'
-    pick.innerHTML = cols[0].map((_, i) => cols.map(c => c[i]).map(c => `<button type="button" class="${c.t}" data-y="${c.y}" data-o="${esc(c.text)}"><kbd>${i + 1}</kbd><span>${esc(task.verb.en === 'be' && !task.group ? c.text.replace(' at home', '') : c.text)}</span></button>`).join('')).join('')
+    pick.innerHTML = cols[0].map((_, i) => cols.map(c => c[i]).map(c => `<button type="button" class="${c.t}" data-y="${c.y}" data-o="${esc(c.text)}" data-v="${c.v ?? ''}"><kbd>${i + 1}</kbd><span>${esc(task.verb.en === 'be' && !task.group ? c.text.replace(' at home', '') : c.text)}</span></button>`).join('')).join('')
   }  function drawWords() {
     pick.className = 'pick words-pick'
     pick.innerHTML = `<p class="line">${built.map((b, n) => `<button type="button" data-back="${n}">${esc(bank[b])}</button>`).join('') || '<span>Натискайте слова по черзі</span>'}</p>
@@ -114,6 +115,7 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
       return
     }
     phase = 'done'
+    const chosen = given && task.group && VERB[$$('[data-v]', pick).find(b => b.dataset.o === given)?.dataset.v]
     tools.hidden = true
     go.textContent = 'Далі'
     fb.className = 'fb ' + (ok ? 'ok' : 'no')
@@ -121,7 +123,7 @@ function answerBox({ onShow, onResult, onFlip, onNext, quick = false, instantOk 
       <p class="right ${isForm() ? task.t : ''}"><span>${esc(best)}</span>${speaker(isForm() ? soundOf(task) : best, best)}</p>
       ${isForm() ? `<p class="tr">${esc(ukOf(task))}</p>` : ''}
       ${!ok && right.length > 1 ? `<p>Або: ${right.filter(a => a !== best).map(esc).join(' / ')}</p>` : ''}
-      ${!ok && isForm() ? `${task.group ? `<p><b>${esc(task.verb.en)}</b> – ${esc(task.verb.uk)}</p>` : ''}<p>${esc(reason(task))}</p>` : ''}
+      ${!ok && isForm() ? `${task.group ? (chosen && chosen !== task.verb ? difference(task.verb, chosen) : `<p><b>${esc(task.verb.en)}</b> – ${esc(task.verb.uk)}</p>`) : ''}<p>${esc(reason(task))}</p>` : ''}
       ${!ok && given && !(picking() && isForm()) ? `<p class="yours">Ваша відповідь: <s>${esc(given)}</s></p>` : ''}
       ${!ok && given && !isForm() ? '<button type="button" id="mine">Мій варіант теж правильний</button>' : ''}`
     if (picking()) {
@@ -288,7 +290,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     if (cur.kind === 'new') {
       const k = cur
       autoSay(w.en)
-      cardEl.innerHTML = `${where}<div class="bigpic">${picHtml(w)}</div>${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}<div class="btns"></div>`
+      cardEl.innerHTML = `${where}<div class="bigpic">${picHtml(w)}</div>${cardHtml(w, 'en')}<p class="big uk">${esc(w.uk)}</p>${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}${beware(w)}<div class="btns"></div>`
       return button('Далі', () => { introduce(w.key); if (k.game) recordGame(k.game, w.key); if (!k.solo) pend.splice(slot(pend), 0, { ...card(w.key), back: true }); next() })
     }
     ({ cards: showFlip, quiz: showQuiz, build: showBuild })[cur.mode ?? wordMode(w)](w, where)
@@ -346,7 +348,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
       const ok = opts[i] === w
       if (side === 'uk' || !ok) autoSay(w.en)
       bs.forEach((b, n) => { b.disabled = true; if (opts[n] === w) b.classList.add('ok'); else if (n === i) b.classList.add('no') })
-      $('.fb', cardEl).innerHTML = full(w)
+      $('.fb', cardEl).innerHTML = full(w) + (ok ? '' : difference(w, opts[i]))
       graded(w, ok)
     }
     bs.forEach((b, i) => { b.onclick = () => choose(i) })
@@ -384,7 +386,7 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
     const { game } = cur, ws = cur.keys.map(k => WORD[k]), missed = new Set(), en = shuffle(ws), uk = shuffle(ws)
     let sel = null, left = ws.length
     onCardKey = () => {}
-    cardEl.innerHTML = `<p class="ask-top">З'єднайте слово з перекладом</p><div class="quiz pairs">${ws.map((_, i) => [[en[i], 'en'], [uk[i], 'uk']].map(([w, side]) => `<button type="button" data-k="${esc(w.key)}" data-side="${side}">${side === 'uk' ? picHtml(w) : ''}<span>${esc(w[side])}</span></button>`).join('')).join('')}</div>`
+    cardEl.innerHTML = `<p class="ask-top">З'єднайте слово з перекладом</p><div class="quiz pairs">${ws.map((_, i) => [[en[i], 'en'], [uk[i], 'uk']].map(([w, side]) => `<button type="button" data-k="${esc(w.key)}" data-side="${side}">${side === 'uk' ? picHtml(w) : ''}<span>${esc(w[side])}</span></button>`).join('')).join('')}</div><div class="fb" aria-live="polite"></div>`
     $('.pairs', cardEl).onclick = e => {
       const b = e.target.closest('button')
       if (!b) return
@@ -400,6 +402,9 @@ export function run({ queue = [], make, seconds = 0, spent = 0, speed = false, e
       a.classList.remove('sel')
       if (a.dataset.k !== b.dataset.k) {
         missed.add(a.dataset.k)
+        // слово, яке шукали, і слово, чий переклад натиснули
+        const [e, u] = a.dataset.side === 'en' ? [a, b] : [b, a]
+        $('.fb', cardEl).innerHTML = difference(WORD[e.dataset.k], WORD[u.dataset.k])
         for (const x of [a, b]) { x.classList.add('no'); setTimeout(() => x.classList.remove('no'), 500) }
         return
       }
@@ -450,7 +455,7 @@ export function sheet({ verb, group, exit, skip, onDone }) {
     <details><summary>Підглянути форми</summary><p>${[verb.en, verb.past, verb.participle].filter(Boolean).map(esc).join(' – ')} ${speaker(pastSound(verb), verb.past)}</p></details></div>
     <ol class="rows"></ol>`
   const list = $('.rows', sh.body)
-  const row = k => { const li = document.createElement('li'); li.innerHTML = `<p class="uk">${signHtml(k)}<span>${esc(ukOf(k))}</span></p>`; k.li = li; return li }
+  const row = k => { const li = document.createElement('li'); li.innerHTML = `<p class="uk">${signHtml(k)}<span>${esc(ukOf(k))}${hintOf(k) ? ` <small>${esc(hintOf(k))}</small>` : ''}</span></p>`; k.li = li; return li }
   list.append(...tasks.map(row))
 
   const box = answerBox({
